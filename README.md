@@ -83,7 +83,7 @@ Windows 桌面版 · 当前版本 <b>V4.09</b>（2026-12-28）
 | --- | --- |
 | `src/流云族谱.html` | **主源码**：单文件，含全部界面、样式与脚本（约 4 MB） |
 | `src/version.txt` | 版本号唯一来源，程序启动时读取 |
-| `src/update清单_4.08.txt` | 「检查更新」用的更新清单 |
+| `src/update清单_4.09.txt` | 「检查更新」用的更新清单 |
 | `server/` | 本地服务端（Python + SQLite）：`lyp_app.py` 启动器、`lyp_db.py` 数据层、`lyp_api.py` 接口、`migrate_page.py` 迁移页 |
 | `installer/` | 安装包构建脚本（`build_setup.ps1`）、安装器源码（`Setup.cs`）、图标、打包约定 |
 | `docs/` | 各版本源码说明与改版记录 |
