@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2412">
-<title>流云族谱 V4.08 · 免费族谱编辑系统</title>
+<title>流云族谱 V4.09 · 免费族谱编辑系统</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhMjQxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM5YTRhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzI2YTM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjM3IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI0LjUiIHk9IjQuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGM5YTgiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjgyIi8+CiAgPHBhdGggZD0iTTIwIDEwdjEzIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDE0LjVMMTIuNSAxMC44TTIwIDE4TDI3LjUgMTIuOCIgc3Ryb2tlPSIjZmZmM2RmIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iOS4yIiByPSIxLjgiIGZpbGw9IiNmZmZhZjAiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMTAuNyIgcj0iMS41IiBmaWxsPSIjZjhkY2I4Ii8+CiAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjEyLjUiIHI9IjEuNSIgZmlsbD0iI2Y4ZGNiOCIvPgogIDxwYXRoIGQ9Ik0xMC41IDI0LjVxNC41IDMuMiA5LjUgMy4ydDkuNS0zLjJNMTAuNSAyNC41djQuNnE0LjUgMi45IDkuNSAyLjl0OS41LTIuOXYtNC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTIwIDI3Ljd2My44IiBzdHJva2U9IiNmOGRjYjgiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTguNSA3LjJxMy42LTIuNCA3LjItLjhNMjcuNSAzM3EzLjItMS43IDUuMi4yIiBzdHJva2U9IiNlM2E4NmEiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOSIvPgo8L3N2Zz4=">
 <style>
 :root{
@@ -880,6 +880,298 @@ const FONTS = {
   li: { label: '隶书（系统）', css: '"LiSu","隶书","STLiti",serif' },
   xing: { label: '行楷（系统）', css: '"STXingkai","华文行楷","KaiTi","楷体",cursive' }
 };
+
+/* ============================================================
+   V4.09 · 本机字体
+   ------------------------------------------------------------
+   内置只有系统那六体，可修谱的人电脑里往往还装了方正、汉仪、思源
+   等字体。这里把本机已装字体一并接进 FONTS：键名统 sys:<字体族名>，
+   css 取该族名并以宋体兜底 —— 换台电脑没装这个字体时自动退回宋体，
+   不会排成方框或空白。
+   字体来源的优先次序：
+     A. navigator.queryLocalFonts()：Chromium 103+ 的字体枚举接口。
+        本程序的页面由 127.0.0.1 的本地服务提供，属安全上下文，可直接调；
+     B. 不支持、或用户没授权时，按内置候选表逐个探测（字宽比对法）；
+     C. 两条都不通时，仍可在「族谱设置 → 版面与文字」里手写字体名。
+   ============================================================ */
+const SYS_FONT_PREFIX = 'sys:';
+const SYS_FONT_LIST = [];                                   // 已识别的本机字体族名
+const SYS_FONT_STATE = { ready: 0, source: '', busy: 0 };
+const isSysFontKey = k => typeof k === 'string' && k.indexOf(SYS_FONT_PREFIX) === 0;
+const sysFontKey = f => SYS_FONT_PREFIX + f;
+const sysFontFamily = k => String(k || '').slice(SYS_FONT_PREFIX.length);
+const cssFontFamily = name => '"' + String(name || '').replace(/["\\]/g, '').trim() + '"';
+/* 内置六体已经覆盖的族名，本机列表里不再重复列出 */
+const BUILTIN_FAMILIES = new Set();
+Object.keys(FONTS).forEach(k => {
+  const fam = String(FONTS[k].css || '').split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+  if (fam) BUILTIN_FAMILIES.add(fam);
+});
+/* 探测候选：Windows 自带 + 常见中文商业字体与开源字体 + 常见西文。
+   浏览器不给「全部字体清单」时按这张表逐个量字宽，命中即为已装。 */
+const SYS_FONT_PROBE = [
+  '阿里巴巴普惠体 2.0 105 Heavy', '阿里巴巴普惠体 2.0 115 Black', '阿里巴巴普惠体 2.0 35 Thin', '阿里巴巴普惠体 2.0 45 Light', '阿里巴巴普惠体 2.0 55 Regular',
+  '阿里巴巴普惠体 2.0 65 Medium', '阿里巴巴普惠体 2.0 75 SemiBold', '阿里巴巴普惠体 2.0 95 ExtraBold', '阿里巴巴普惠体 3.0 105 Heavy', '阿里巴巴普惠体 3.0 115 Black',
+  '阿里巴巴普惠体 3.0 35 Thin', '阿里巴巴普惠体 3.0 45 Light', '阿里巴巴普惠体 3.0 55 Regular', '阿里巴巴普惠体 3.0 55 Regular L3', '阿里巴巴普惠体 3.0 65 Medium',
+  '阿里巴巴普惠体 3.0 75 SemiBold', '阿里巴巴普惠体 3.0 95 ExtraBold', '阿里巴巴普惠体 B', '阿里巴巴普惠体 H', '阿里巴巴普惠体 L',
+  '阿里巴巴普惠体 M', '阿里巴巴普惠体 R', '草檀斋毛泽东字体', '方正粗黑宋简体', '方正仿宋_GBK',
+  '方正仿宋简体', '方正黑体_GBK', '方正黑体简体', '方正楷体_GBK', '方正楷体简体',
+  '方正兰亭大黑_GBK', '方正兰亭大黑简体', '方正隶书_GBK', '方正隶书简体', '方正书宋_GBK',
+  '方正书宋简体', '方正舒体', '方正魏碑_GBK', '方正魏碑简体', '方正小标宋_GBK',
+  '方正小标宋简体', '方正姚体', '仿宋', '仿宋_GB2312', '汉仪叶叶相思体简',
+  '汉仪中圆B5', '黑体', '华文彩云', '华文仿宋', '华文琥珀',
+  '华文楷体', '华文隶书', '华文宋体', '华文细黑', '华文新魏',
+  '华文行楷', '华文中宋', '楷体', '楷体_GB2312', '隶书',
+  '宋体', '微软雅黑', '微软雅黑 Light', '微軟正黑體', '微軟正黑體 Light',
+  '細明體_HKSCS-ExtB', '細明體-ExtB', '新宋体', '新細明體-ExtB', '幼圆',
+  'Agency FB', 'Algerian', 'Alibaba Sans', 'Alibaba Sans Black', 'Alibaba Sans Heavy',
+  'Alibaba Sans Light', 'Alibaba Sans Medium', 'Arial', 'Arial Black', 'Arial Narrow',
+  'Arial Rounded MT Bold', 'Arial Unicode MS', 'Bahnschrift', 'Bahnschrift Condensed', 'Bahnschrift Light',
+  'Bahnschrift Light Condensed', 'Bahnschrift Light SemiCondensed', 'Bahnschrift SemiBold', 'Bahnschrift SemiBold Condensed', 'Bahnschrift SemiBold SemiConden',
+  'Bahnschrift SemiCondensed', 'Bahnschrift SemiLight', 'Bahnschrift SemiLight Condensed', 'Bahnschrift SemiLight SemiConde', 'BarCode',
+  'Baskerville Old Face', 'Bauhaus 93', 'Bell MT', 'Berlin Sans FB', 'Berlin Sans FB Demi',
+  'Bernard MT Condensed', 'Blackadder ITC', 'Bodoni Bd BT', 'Bodoni Bk BT', 'Bodoni MT',
+  'Bodoni MT Black', 'Bodoni MT Condensed', 'Bodoni MT Poster Compressed', 'Book Antiqua', 'Bookman Old Style',
+  'Bookshelf Symbol 7', 'Bradley Hand ITC', 'Britannic Bold', 'Broadway', 'Brush Script MT',
+  'Calibri', 'Calibri Light', 'Californian FB', 'Calisto MT', 'Cambria',
+  'Cambria Math', 'Candara', 'Candara Light', 'Castellar', 'Centaur',
+  'CentSchbkCyrill BT', 'Century', 'Century Gothic', 'Century Schoolbook', 'Century725 Cn BT',
+  'Century751 BT', 'Century751 No2 BT', 'Century751 SeBd BT', 'Chiller', 'Clarendon Blk BT',
+  'Clarendon BT', 'Clarendon Lt BT', 'Colonna MT', 'Comic Sans MS', 'Consolas',
+  'Constantia', 'Cooper Black', 'Copperplate Gothic Bold', 'Copperplate Gothic Light', 'Corbel',
+  'Corbel Light', 'Courier New', 'Curlz MT', 'DejaVu Math TeX Gyre', 'Depu IRO OMR',
+  'DeVinne Txt BT', 'DIN Next LT Pro', 'DIN Next LT Pro Light', 'DIN Next LT Pro Medium', 'Dubai',
+  'Dubai Light', 'Dubai Medium', 'Ebrima', 'Edwardian Script ITC', 'Elephant',
+  'Embassy BT', 'Engravers MT', 'EngraversGothic BT', 'Eras Bold ITC', 'Eras Demi ITC',
+  'Eras Light ITC', 'Eras Medium ITC', 'Exotc350 Bd BT', 'Exotc350 DmBd BT', 'Felix Titling',
+  'Footlight MT Light', 'Forte', 'Franklin Gothic Book', 'Franklin Gothic Demi', 'Franklin Gothic Demi Cond',
+  'Franklin Gothic Heavy', 'Franklin Gothic Medium', 'Franklin Gothic Medium Cond', 'Freehand521 BT', 'Freestyle Script',
+  'French Script MT', 'Futura Bk BT', 'Futura Md BT', 'Gabriola', 'Gadugi',
+  'Garamond', 'Geometr212 BkCn BT', 'Geometr415 Blk BT', 'Geometr706 BlkCn BT', 'Georgia',
+  'GeoSlab703 Md BT', 'GeoSlab703 MdCn BT', 'Gigi', 'Gill Sans MT', 'Gill Sans MT Condensed',
+  'Gill Sans MT Ext Condensed Bold', 'Gill Sans Ultra Bold', 'Gill Sans Ultra Bold Condensed', 'Gloucester MT Extra Condensed', 'Goudy Old Style',
+  'Goudy Stout', 'GWZT-EN', 'Haettenschweiler', 'Harlow Solid Italic', 'Harrington',
+  'High Tower Text', 'HoloLens MDL2 Assets', 'Humanst521 BT', 'Humanst521 Lt BT', 'Humnst777 Blk BT',
+  'Humnst777 BlkCn BT', 'Humnst777 BT', 'Humnst777 Cn BT', 'Humnst777 Lt BT', 'Impact',
+  'Imprint MT Shadow', 'Informal Roman', 'Ink Free', 'Javanese Text', 'Jokerman',
+  'Juice ITC', 'KaiXinSong', 'Kaufmann BT', 'Kingsoft UE', 'Kristen ITC',
+  'Kunstler Script', 'Leelawadee UI', 'Leelawadee UI Semilight', 'Lucida Bright', 'Lucida Calligraphy',
+  'Lucida Console', 'Lucida Fax', 'Lucida Handwriting', 'Lucida Sans', 'Lucida Sans Typewriter',
+  'Lucida Sans Unicode', 'Magneto', 'Maiandra GD', 'Malgun Gothic', 'Malgun Gothic Semilight',
+  'Marlett', 'Matura MT Script Capitals', 'MayStarFont1', 'MayStarFont2', 'MayStarFont3',
+  'Meiryo', 'Meiryo UI', 'Microsoft Himalaya', 'Microsoft JhengHei UI', 'Microsoft JhengHei UI Light',
+  'Microsoft New Tai Lue', 'Microsoft PhagsPa', 'Microsoft Sans Serif', 'Microsoft Tai Le', 'Microsoft YaHei UI',
+  'Microsoft YaHei UI Light', 'Microsoft Yi Baiti', 'Mistral', 'Modern No. 20', 'Mongolian Baiti',
+  'Monotype Corsiva', 'MS Gothic', 'MS Outlook', 'MS PGothic', 'MS Reference Sans Serif',
+  'MS Reference Specialty', 'MS UI Gothic', 'MT Extra', 'MV Boli', 'Myanmar Text',
+  'News701 BT', 'News706 BT', 'NewsGoth BT', 'NewsGoth Lt BT', 'Niagara Engraved',
+  'Niagara Solid', 'Nirmala UI', 'Nirmala UI Semilight', 'NumberOnly', 'OCR A Extended',
+  'OCR-A BT', 'OCR-A-Seagull', 'OCR-B 10 BT', 'OCR-B-Seagull', 'Old English Text MT',
+  'Onyx', 'Palace Script MT', 'Palatino Linotype', 'Papyrus', 'Parchment',
+  'Perpetua', 'Perpetua Titling MT', 'Playbill', 'Poor Richard', 'Pristina',
+  'Rage Italic', 'Ravie', 'Rockwell', 'Rockwell Condensed', 'Rockwell Extra Bold',
+  'Schadow BT', 'Script MT Bold', 'Seagull: ADR v1.0', 'Seagull: Electrical v1.0', 'Seagull: Emergency v1.0',
+  'Seagull: Hazard v1.0', 'Seagull: Logos v1.0', 'Seagull: Packaging v1.0', 'Seagull: Paint v1.0', 'Seagull: Recycling v1.0',
+  'Seagull: Risk Phrases v1.0', 'Seagull: Textile Care v1.0', 'Seagull: Warning v1.0', 'Segoe MDL2 Assets', 'Segoe Print',
+  'Segoe Script', 'Segoe UI', 'Segoe UI Black', 'Segoe UI Emoji', 'Segoe UI Historic',
+  'Segoe UI Light', 'Segoe UI Semibold', 'Segoe UI Semilight', 'Segoe UI Symbol', 'Showcard Gothic',
+  'SimSun-ExtB', 'SimSun-ExtG', 'Sitka Banner', 'Sitka Display', 'Sitka Heading',
+  'Sitka Small', 'Sitka Subheading', 'Sitka Text', 'Snap ITC', 'Square721 BT',
+  'Square721 Cn BT', 'Stencil', 'Swis721 Blk BT', 'Swis721 BlkCn BT', 'Swis721 BT',
+  'Swis721 Cn BT', 'Swis721 Hv BT', 'Swis721 Lt BT', 'Swis721 LtEx BT', 'Swis721 WGL4 BT',
+  'Sylfaen', 'Symbol', 'Tahoma', 'Tempus Sans ITC', 'Times New Roman',
+  'Trebuchet MS', 'Tw Cen MT', 'Tw Cen MT Condensed', 'Tw Cen MT Condensed Extra Bold', 'TypoUpright BT',
+  'Verdana', 'Viner Hand ITC', 'Vivaldi', 'Vladimir Script', 'Webdings',
+  'Wide Latin', 'Wingdings', 'Wingdings 2', 'Wingdings 3', 'Yu Gothic',
+  'Yu Gothic Light', 'Yu Gothic Medium', 'Yu Gothic UI', 'Yu Gothic UI Light', 'Yu Gothic UI Semibold',
+  'Yu Gothic UI Semilight', 'ZWAdobeF', '阿里巴巴普惠体 2.0 105', '阿里巴巴普惠体 2.0', '阿里巴巴普惠体',
+  '阿里巴巴普惠体 2.0 115', '阿里巴巴普惠体 2.0 35', '阿里巴巴普惠体 2.0 45', '阿里巴巴普惠体 2.0 55', '阿里巴巴普惠体 2.0 65',
+  '阿里巴巴普惠体 2.0 75', '阿里巴巴普惠体 2.0 95', '阿里巴巴普惠体 3.0 105', '阿里巴巴普惠体 3.0', '阿里巴巴普惠体 3.0 115',
+  '阿里巴巴普惠体 3.0 35', '阿里巴巴普惠体 3.0 45', '阿里巴巴普惠体 3.0 55', '阿里巴巴普惠体 3.0 65', '阿里巴巴普惠体 3.0 75',
+  '阿里巴巴普惠体 3.0 95', 'Arial Rounded MT', 'Bauhaus', 'Bernard MT', 'Bodoni MT Poster',
+  'Bookshelf Symbol', 'Britannic', 'Cooper', 'Copperplate Gothic', 'Footlight MT',
+  'Franklin Gothic', 'Gill Sans MT Ext Condensed', 'Gill Sans MT Ext', 'Gill Sans Ultra', 'Gloucester MT Extra',
+  'Harlow Solid', 'High Tower', 'Javanese', 'Modern No.', 'Myanmar',
+  'Rage', 'Rockwell Extra', 'Script MT', 'Sitka', 'Tw Cen MT Condensed Extra',
+  '方正大黑简体', '方正大黑_GBK', '方正粗黑_GBK', '方正中等线简体', '方正综艺简体',
+  '方正兰亭黑简体', '方正兰亭细黑_GBK', '方正兰亭刊宋_GBK', '方正兰亭中黑_GBK', '方正大标宋简体',
+  '方正宋黑简体', '方正宋三_GBK', '方正宋一_GBK', '方正报宋简体', '方正新书宋简体',
+  '方正黄草简体', '方正硬笔楷书简体', '方正硬笔行书简体', '方正启体简体', '方正行楷简体',
+  '方正水柱简体', '方正清刻本悦宋简体', '方正风雅宋简体', '方正悠黑_GBK', '方正悠宋_GBK',
+  '方正雅宋_GBK', '方正盛世楷书_GBK', '汉仪中黑简', '汉仪中黑_GBK', '汉仪书宋一简',
+  '汉仪书宋二简', '汉仪楷体简', '汉仪旗黑', '汉仪大黑简', '汉仪文黑',
+  '汉仪雅酷黑', '汉仪润圆', '汉仪小麦体', '汉仪尚巍手书', '汉仪程行简',
+  '汉仪白棋黑', '汉仪字典宋', '汉仪仿宋简', '汉仪篆书', '汉仪菱心体简',
+  '思源宋体', '思源黑体', '思源宋体 CN', '思源黑体 CN', 'Source Han Serif SC',
+  'Source Han Sans SC', 'Source Han Serif CN', 'Source Han Sans CN', 'Noto Serif SC', 'Noto Sans SC',
+  'Noto Serif CJK SC', 'Noto Sans CJK SC', '霞鹜文楷', 'LXGW WenKai', '霞鹜新晰黑',
+  '霞鹜文楷屏幕阅读版', '更纱黑体 SC', 'Sarasa Gothic SC', '文泉驿微米黑', '文泉驿正黑',
+  '站酷高端黑', '站酷快乐体', '站酷庆科黄油体', '站酷文艺体', '站酷小薇LOGO体',
+  '优设标题黑', '优设好身材', '阿里妈妈东方大楷', '阿里妈妈数黑体', '得意黑',
+  'Smiley Sans', '未来荧黑', '仓耳今楷', 'MiSans', 'HarmonyOS Sans SC',
+  'OPPO Sans', '京东朗正体', '腾讯体', '鸿蒙黑体', '字魂镇魂手书',
+  '字魂白鸽天行体', '叶根友毛笔行书', '叶根友疾风草书', '叶根友特楷简体', '南构王天喜行书',
+  '三极行楷', '三极榜书', '锐字真言体', '汉鼎简中黑', '书体坊兰亭体',
+  '苹方', 'PingFang SC', 'Hiragino Sans GB', '华康少女', '华康娃娃体',
+  '蒙纳简黑', '文鼎细黑', '冬青黑体简体中文', '濑户字体', 'SetoFont',
+  '邓文辉', '庞中华钢笔字帖', '腾祥伯当行楷', '腾祥相思简', '腾祥铁山楷书简',
+  '腾祥睿黑简', '昆仑字库', '清松手写体', '源泉圆体', '黄引齐行书',
+  '演示悠然小楷', '演示春风楷', '演示秋鸿楷', '演示夏行楷', 'CangerJinKai02'
+];
+/* 把一个字体族名登记进字体表，返回可落库的键（sys:<族名>） */
+function registerSysFont(family, hint) {
+  const fam = String(family || '').replace(/[\r\n\t]/g, ' ').trim();
+  if (!fam) return '';
+  const key = sysFontKey(fam);
+  if (!FONTS[key]) FONTS[key] = { label: fam + (hint ? '（' + hint + '）' : ''), css: cssFontFamily(fam) + ',' + SYS_SONG, sys: 1 };
+  if (SYS_FONT_LIST.indexOf(fam) < 0) {
+    SYS_FONT_LIST.push(fam);
+    SYS_FONT_LIST.sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'));
+  }
+  return key;
+}
+/* 取字体项：谱里存着本机字体键、而这台机器刚打开还没登记时，就地补登记 */
+function fontOf(k) {
+  let f = FONTS[k];
+  if (!f && isSysFontKey(k)) { registerSysFont(sysFontFamily(k)); f = FONTS[k]; }
+  return f || FONTS.song;
+}
+/* 打开一本旧谱时，把设置里存过的本机字体键全部补登记，免得被当成无效字体清掉 */
+function reviveSysFontKeys() {
+  const seen = new Set();
+  const walk = (o, depth) => {
+    if (!o || typeof o !== 'object' || depth > 6) return;
+    Object.keys(o).forEach(k => {
+      let v;
+      try { v = o[k]; } catch (e) { return; }
+      if (typeof v === 'string') {
+        if (isSysFontKey(v) && !seen.has(v)) { seen.add(v); registerSysFont(sysFontFamily(v)); }
+      } else if (v && typeof v === 'object') walk(v, depth + 1);
+    });
+  };
+  try { walk((S.doc && S.doc.settings) || {}, 0); } catch (e) {}
+}
+/* 字宽比对法：字体不存在时会落到兜底族 serif，宽度与兜底一致 */
+function fontInstalled(name) {
+  try {
+    const c = mctx(), t = '汉国永東书體あAWMmwiIl1|';
+    const w = f => { c.font = f; return c.measureText(t).width; };
+    const ws = w('48px serif');
+    const hit = w('48px ' + cssFontFamily(name) + ', serif');
+    return Math.abs(hit - ws) > 0.02;
+  } catch (e) { return false; }
+}
+/* 本机字体清单的授权记忆：允许过一次之后，以后启动直接静读，不再弹提示 */
+const SYS_FONT_CONF = 'lyzp.sysfont.allowed';
+const sysFontAllowed = () => { try { return localStorage.getItem(SYS_FONT_CONF) === '1'; } catch (e) { return false; } };
+const setSysFontAllowed = v => { try { localStorage.setItem(SYS_FONT_CONF, v ? '1' : '0'); } catch (e) {} };
+/* 带超时的字体清单请求：没授权时浏览器会挂着等用户点「允许」，不能让它把首屏卡住 */
+async function queryLocalFontsQuick(ms) {
+  if (!navigator.queryLocalFonts) return null;
+  try {
+    return await Promise.race([
+      navigator.queryLocalFonts(),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms || 8000))
+    ]);
+  } catch (e) { return null; }
+}
+/* 读取本机字体（force=true 时重新扫一遍） */
+async function initLocalFonts(force) {
+  if (SYS_FONT_STATE.busy) return SYS_FONT_LIST.slice();
+  if (SYS_FONT_STATE.ready && !force) return SYS_FONT_LIST.slice();
+  SYS_FONT_STATE.busy = 1;
+  try {
+    let fromList = 0;
+    if (navigator.queryLocalFonts && (force || sysFontAllowed())) {
+      const arr = await queryLocalFontsQuick(force ? 12000 : 5000);
+      if (arr && arr.length) {
+        setSysFontAllowed(1);
+        const seen = new Set(SYS_FONT_LIST.map(f => f.toLowerCase()));
+        (arr || []).forEach(f => {
+          const fam = String((f && (f.family || f.fullName)) || '').replace(/[\r\n\t]/g, ' ').trim();
+          if (!fam) return;
+          const low = fam.toLowerCase();
+          if (seen.has(low) || BUILTIN_FAMILIES.has(low)) return;
+          seen.add(low);
+          registerSysFont(fam);
+          fromList++;
+        });
+        if (fromList) SYS_FONT_STATE.source = 'list';
+      }
+    }
+    if (!fromList) {
+      const seen = new Set(SYS_FONT_LIST.map(f => f.toLowerCase()));
+      let n = 0;
+      SYS_FONT_PROBE.forEach(fam => {
+        const low = fam.toLowerCase();
+        if (seen.has(low) || BUILTIN_FAMILIES.has(low)) return;
+        if (fontInstalled(fam)) { seen.add(low); registerSysFont(fam); n++; }
+      });
+      if (n && SYS_FONT_STATE.source !== 'list') SYS_FONT_STATE.source = 'probe';
+    }
+    SYS_FONT_STATE.ready = 1;
+  } finally { SYS_FONT_STATE.busy = 0; }
+  return SYS_FONT_LIST.slice();
+}
+function sysFontStatusText() {
+  if (SYS_FONT_STATE.busy) return '正在读取本机字体…';
+  if (!SYS_FONT_STATE.ready) return '尚未读取本机字体';
+  const n = SYS_FONT_LIST.length;
+  if (!n) return '没识别到额外的本机字体，可点「重新扫描本机字体」或「手写字体名」';
+  if (SYS_FONT_STATE.source === 'list') return '已读取本机字体 ' + n + ' 种（系统字体清单）';
+  return '已识别本机字体 ' + n + ' 种（点「重新扫描本机字体」可读全，识别不到的可手写字体名）';
+}
+/* 统一的字体下拉：内置一组、本机一组 */
+function fontOptionHTML(k, cur) {
+  return '<option value="' + esc(k) + '"' + (cur === k ? ' selected' : '') + '>' + esc((FONTS[k] && FONTS[k].label) || k) + '</option>';
+}
+function fontSelectOptions(cur, inheritLabel) {
+  const out = [];
+  if (inheritLabel) out.push('<option value=""' + (!cur ? ' selected' : '') + '>' + esc(inheritLabel) + '</option>');
+  out.push('<optgroup label="内置字体（系统六体）">' +
+    Object.keys(FONTS).filter(k => !isSysFontKey(k)).map(k => fontOptionHTML(k, cur)).join('') + '</optgroup>');
+  out.push('<optgroup label="本机字体' + (SYS_FONT_LIST.length ? '（' + SYS_FONT_LIST.length + ' 种）' : '（在「族谱设置」里可重新扫描）') + '">' +
+    SYS_FONT_LIST.map(f => fontOptionHTML(sysFontKey(f), cur)).join('') + '</optgroup>');
+  /* 换台电脑没装这个字体时，保留原值，别让下拉框显示成第一个而误改设置 */
+  if (cur && !FONTS[cur]) out.push('<option value="' + esc(cur) + '" selected>' + esc(sysFontFamily(cur) || cur) + '（本机未安装，导出仍按原名）</option>');
+  return out.join('');
+}
+/* 换字后自动适配：等字体就绪 → 清字宽缓存 → 重建整谱 → 按当前视图重排 */
+function relayoutForFont() {
+  try { LAYOUT_REV++; } catch (e) {}
+  try { _cwCache.clear(); } catch (e) {}
+  rebuildDoc();
+  if (typeof TreeView !== 'undefined' && S.view === 'tree') {
+    try { TreeView.rebuild(); TreeView.fitView(); } catch (e) {}
+  } else if (S.view === 'chron' || S.view === 'preview') {
+    try { const host = $('#view'); if (host) viewPages(host, S.view === 'chron' ? 'chron' : 'all'); } catch (e) {}
+  }
+}
+/* 换了字体先等它可用再量字，否则会用兜底字体的字宽排一遍、版面白排 */
+function applyFontRefit(extra) {
+  const st = S.doc && S.doc.settings ? S.doc.settings : null;
+  if (!st) { relayoutForFont(); return; }
+  const keys = [st.font && st.font.body, st.font && st.font.title, st.font && st.font.name,
+    st.tree && st.tree.noteFont, st.tree && st.tree.genFont, st.tree && st.tree.attachFont, extra];
+  const faces = [];
+  keys.forEach(k => {
+    const f = FONTS[k];
+    if (!f || !f.css) return;
+    const s = '16px ' + f.css;
+    if (faces.indexOf(s) < 0) faces.push(s);
+  });
+  if (document.fonts && document.fonts.load && faces.length) {
+    let done = false;
+    const go = () => { if (!done) { done = true; relayoutForFont(); } };
+    try {
+      Promise.all(faces.map(f => document.fonts.load(f, '汉国永').catch(() => null))).then(go, go);
+      setTimeout(go, 1200);            // 兜底：个别浏览器 load 不回调
+      return;
+    } catch (e) {}
+  }
+  relayoutForFont();
+}
+
 const PT = 0.352778; // 1pt -> mm
 
 /* 成员字段的中文默认名称；设置中可逐项改名，导出与界面统一取此处 */
@@ -1623,7 +1915,7 @@ function normalizeDoc(d) {
   st.tree.gapY = clamp(+gapYRaw, 0, 20);
   /* V3.19：首代注记的字体、字号、颜色；noteSize 0＝按字带自动，其余按 pt 夹在 3～20。
      旧档没有这三项，补默认（黑体宋体随正文、自动字号、黑色），不动其它已有值 */
-  if (!st.tree.noteFont || !FONTS[st.tree.noteFont]) st.tree.noteFont = '';
+  if (!st.tree.noteFont || !fontOf(st.tree.noteFont)) st.tree.noteFont = '';
   st.tree.noteSize = clamp(+st.tree.noteSize || 0, 0, 20);
   if (!/^#[0-9a-fA-F]{6}$/.test(String(st.tree.noteColor || ''))) st.tree.noteColor = '#000000';
   st.tree.spine = Object.assign({}, def.settings.tree.spine, ((d.settings || {}).tree || {}).spine || {});
@@ -4266,7 +4558,7 @@ function partFont(k, kind) {
   if (!partStyleUnified(kk)) {
     const ps = partStyleCfg(kk);
     const v = kind === 'title' ? ps.tFont : ps.font;
-    if (v && FONTS[v]) return v;
+    if (v) { fontOf(v); if (FONTS[v]) return v; }
   }
   return kind === 'title' ? st.font.title : st.font.body;
 }
@@ -4296,10 +4588,10 @@ function partLh(k) {
   }
   return st.size.lh;
 }
-const FONT_BY_KEY = k => (FONTS[k] || FONTS.song).css;
+const FONT_BY_KEY = k => fontOf(k).css;
 /* 字重：显式传入优先，否则取字体自带的字重（思源宋体/黑体各六档） */
 const fontStr = (size, key, weight) => {
-  const f = FONTS[key] || FONTS.song;
+  const f = fontOf(key);
   let w = f.w || 400;
   const k = String(weight == null ? '' : weight);
   if (k && k !== '400' && k !== 'normal') w = k;
@@ -15515,6 +15807,11 @@ function viewFSettings(el) {
     '<div class="f"><label>正文字号(pt)</label><input type="number" step="0.5" data-sz="body" value="' + st.size.body + '"></div>' +
     '</div><div class="grid g4" style="margin-top:10px"><div class="f"><label>人名字号</label><input type="number" step="0.5" data-sz="name" value="' + st.size.name + '"></div><div class="f"><label>标题字号</label><input type="number" step="0.5" data-sz="chapter" value="' + st.size.chapter + '"></div><div class="f"><label>行距</label><input type="number" step="0.05" data-sz="lh" value="' + st.size.lh + '"></div></div>' +
     '<div class="grid g4" style="margin-top:10px"><div class="f"><label>正文字体</label><select data-ft="body">' + fontOptions(st.font.body) + '</select></div><div class="f"><label>标题字体</label><select data-ft="title">' + fontOptions(st.font.title) + '</select></div><div class="f"><label>世系图文字</label><select data-tt="vertical"><option value="0"' + (!st.tree.vertical ? ' selected' : '') + '>横排</option><option value="1"' + (st.tree.vertical ? ' selected' : '') + '>竖排</option></select></div></div>' +
+    /* V4.09：字体下拉里除了系统六体，还列出本机已装的字体；换字后自动重排 */
+    '<div class="row" style="gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">' +
+    '<button type="button" class="btn sm" data-sysfont-refresh title="重新读取本机已装的字体">重新扫描本机字体</button>' +
+    '<button type="button" class="btn sm" data-sysfont-manual title="字体没列出时，直接输入字体名">＋ 手写字体名</button>' +
+    '<span class="hint" data-sysfont-status style="margin:0"></span></div>' +
     '<div class="grid g4" style="margin-top:10px"><div class="f"><label>上边距(mm)</label><input type="number" data-mg="mt" value="' + st.page.mt + '"></div><div class="f"><label>下边距(mm)</label><input type="number" data-mg="mb" value="' + st.page.mb + '"></div><div class="f"><label>左边距(mm)</label><input type="number" data-mg="ml" value="' + st.page.ml + '"></div><div class="f"><label>右边距(mm)</label><input type="number" data-mg="mr" value="' + st.page.mr + '"></div></div>' +
     '<div class="grid g4" style="margin-top:10px"><div class="f"><label>整谱大外框</label><select data-sh="pageFrame"><option value="1"' + (st.show.pageFrame ? ' selected' : '') + '>显示</option><option value="0"' + (!st.show.pageFrame ? ' selected' : '') + '>隐藏</option></select></div>' +
     '<div class="f"><label>外框线型</label><select data-fr="style">' + [['double', '双线'], ['single', '单线'], ['dashed', '虚线'], ['dotted', '点线'], ['none', '无']].map(([v, l]) => '<option value="' + v + '"' + ((st.show.frame.style || 'double') === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
@@ -15539,14 +15836,45 @@ function viewFSettings(el) {
     const k = inp.dataset.ccol, f = inp.dataset.ccf;
     st.chron.cols[k] = st.chron.cols[k] || { w: 0, font: '', size: 0 };
     st.chron.cols[k][f] = f === 'font' ? inp.value : Math.max(0, parseFloat(inp.value) || 0);
-    scheduleSave(); rebuildDoc();
+    scheduleSave();
+    if (f === 'font') applyFontRefit(inp.value); else rebuildDoc();
   }));
   $$('[data-st]', el).forEach(s => s.addEventListener('change', () => {
     const [a, b] = s.dataset.st.split('.');
     st[a][b] = s.value; if (a === 'page' && b === 'size') syncExportModeFromPaper(); scheduleSave(); rebuildDoc();
   }));
   $$('[data-sz]', el).forEach(s => s.addEventListener('change', () => { st.size[s.dataset.sz] = Math.max(4, parseFloat(s.value) || 10); scheduleSave(); rebuildDoc(); }));
-  $$('[data-ft]', el).forEach(s => s.addEventListener('change', () => { st.font[s.dataset.ft] = s.value; scheduleSave(); rebuildDoc(); }));
+  $$('[data-ft]', el).forEach(s => s.addEventListener('change', () => {
+    /* 换字体：先登记（手写字体名可能是 sys: 键），再保存并整套重排 */
+    if (s.value && !FONTS[s.value]) registerSysFont(sysFontFamily(s.value));
+    st.font[s.dataset.ft] = s.value; scheduleSave(); applyFontRefit(s.value);
+    if (isSysFontKey(s.value) && !fontInstalled(sysFontFamily(s.value))) toast('本机好像没装「' + sysFontFamily(s.value) + '」，先按宋体显示，装好字体后重开即可');
+  }));
+  /* V4.09：本机字体的状态、重新扫描、手写字体名 */
+  const sysStatEl = $('[data-sysfont-status]', el);
+  const paintSysStat = () => { if (sysStatEl) sysStatEl.textContent = sysFontStatusText(); };
+  paintSysStat();
+  const sysRf = $('[data-sysfont-refresh]', el);
+  if (sysRf) sysRf.addEventListener('click', async () => {
+    if (sysStatEl) sysStatEl.textContent = '正在读取本机字体…';
+    if (navigator.queryLocalFonts) toast('若弹出「允许查看本机字体」，请点允许');
+    await initLocalFonts(true);
+    paintSysStat();
+    const n = SYS_FONT_LIST.length;
+    toast(SYS_FONT_STATE.source === 'list'
+      ? '已读取本机字体 ' + n + ' 种'
+      : (n ? '已识别本机字体 ' + n + ' 种（浏览器没给完整清单，可用「＋ 手写字体名」补）' : '没读到本机字体，可用「＋ 手写字体名」直接输入'));
+    renderView();
+  });
+  const sysMan = $('[data-sysfont-manual]', el);
+  if (sysMan) sysMan.addEventListener('click', () => {
+    const name = prompt('输入本机已安装的字体名（与字体文件里的名称一致，例如：方正小标宋简体）');
+    if (name == null) return;
+    const key = registerSysFont(name);
+    if (!key) return;
+    renderView();
+    toast('已加入字体列表：' + sysFontFamily(key) + '，可在上面的「正文字体 / 标题字体」里选它');
+  });
   $$('[data-tt]', el).forEach(s => s.addEventListener('change', () => { st.tree.vertical = s.value === '1'; scheduleSave(); if (S.view === 'tree') renderView(); }));
   $$('[data-sh]', el).forEach(s => s.addEventListener('change', () => {
     st.show[s.dataset.sh] = (s.dataset.sh === 'treeBox' || s.dataset.sh === 'treeSpouse') ? (s.value === '1' ? 1 : 0) : s.value;
@@ -15566,8 +15894,7 @@ function viewFSettings(el) {
   $$('[data-pt]', el).forEach(inp => inp.addEventListener('change', () => { st.parts[inp.dataset.pt] = inp.checked ? 1 : 0; scheduleSave(); rebuildDoc(); }));
 }
 function fontOptions(cur, inheritLabel) {
-  return (inheritLabel ? '<option value=""' + (!cur ? ' selected' : '') + '>' + inheritLabel + '</option>' : '') +
-    Object.keys(FONTS).map(k => '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + esc(FONTS[k].label) + '</option>').join('');
+  return fontSelectOptions(cur, inheritLabel);
 }
 /* ---------------- 世系图 / 世系表排版方案：统一取自上面的「排版方案」注册表（两类四种） ---------------- */
 const TREE_PRESETS = {};
@@ -17905,8 +18232,7 @@ function partStyleDialog(k, onDone) {
   const def = PART_STYLE_DEFS.filter(x => x[0] === k)[0] || [k, k, 1];
   const ps = partStyleCfg(k);
   const st = S.doc.settings;
-  const fontOpts = (cur, follow) => '<option value=""' + (!cur ? ' selected' : '') + '>跟随版面（' + esc(((FONTS[follow] || FONTS.song).label || '').replace(/（.*）$/, '')) + '）</option>' +
-    Object.keys(FONTS).map(x => '<option value="' + x + '"' + (cur === x ? ' selected' : '') + '>' + esc(FONTS[x].label) + '</option>').join('');
+  const fontOpts = (cur, follow) => fontSelectOptions(cur, '跟随版面（' + ((FONTS[follow] || FONTS.song).label || '').replace(/（.*）$/, '') + '）');
   const colorRow = (key, label, dflt) => {
     const on = !!ps[key];
     return '<div class="f"><label>' + label + '</label><div class="row" style="gap:6px;align-items:center;margin-top:4px">' +
@@ -17936,6 +18262,7 @@ function partStyleDialog(k, onDone) {
         ps[key] = inp.type === 'number' ? (Math.max(0, +inp.value || 0)) : inp.value;
         if (ps[key] === 0 || ps[key] === '') delete ps[key];
         save();
+        if (key === 'font' || key === 'tFont') applyFontRefit(ps[key]);
       }));
       $$('[data-pscoloron]', w).forEach(chk => chk.addEventListener('change', () => {
         const key = chk.dataset.pscoloron;
@@ -18042,7 +18369,7 @@ function genPlatePickerHtml(cur) {
 let _setModalClose = null;
 function openSettings(tabId) {
   const st = S.doc.settings;
-  const fkey = sel => Object.keys(FONTS).map(k => '<option value="' + k + '"' + (sel === k ? ' selected' : '') + '>' + esc(FONTS[k].label) + '</option>').join('');
+  const fkey = sel => fontSelectOptions(sel);
   const fieldOpts = sel => Object.keys(FIELD_DEFS).map(k => '<option value="' + k + '"' + (sel === k ? ' selected' : '') + '>' + esc(fieldDefLabel(k)) + '</option>').join('');
   let genB = ((S.doc.branches || [])[0] || {}).id || '';
   /* V3.06：从功能按钮进来只显示当前这一项的内容，不再把整排设置按钮都摆在弹窗里 */
@@ -18477,9 +18804,11 @@ function openSettings(tabId) {
               }
             }
             if (path[0] === 'page' && path[1] === 'size') syncExportModeFromPaper();
-            if (path[0] === 'font' || path[0] === 'size' || path[0] === 'page' || path[0] === 'dir' || path[0] === 'tree' || path[0] === 'show') rebuildDoc();
+            if (path[0] === 'font') { applyFontRefit(inp.value); }
+            else if (path[0] === 'size' || path[0] === 'page' || path[0] === 'dir' || path[0] === 'tree' || path[0] === 'show') rebuildDoc();
+            if (path[0] === 'tree' && /Font$/.test(String(path[1] || ''))) applyFontRefit(inp.value);
             if (path[0] === 'chron' && (path[1] === 'photoW' || path[1] === 'photoH' || path[1] === 'pageRefs' || path[1] === 'sortMode' || path[1] === 'dir' || path[1] === 'ouLeftRel' || path[1] === 'showHead' || path[1] === 'nameSide')) rebuildDoc();
-            if (path[0] === 'tree' && S.view === 'tree') { TreeView.rebuild(); TreeView.fitView(); }
+            if (path[0] === 'tree' && S.view === 'tree' && !/Font$/.test(String(path[1] || ''))) { TreeView.rebuild(); TreeView.fitView(); }
             scheduleSave();
           };
           inp.addEventListener('change', handler);
@@ -18581,7 +18910,8 @@ function openSettings(tabId) {
             st.chron.cols[k] = st.chron.cols[k] || { w: 0, font: '', size: 0 };
             st.chron.cols[k][f] = f === 'font' ? inp.value : Math.max(0, parseFloat(inp.value) || 0);
           }
-          rebuildDoc(); scheduleSave();
+          scheduleSave();
+          if (f === 'font') applyFontRefit(inp.value); else rebuildDoc();
         }));
         /* V3.93：世系表各栏编辑（放几列、放哪几列） */
         const colRowEl = el => el.closest('[data-col-row]');
@@ -18617,7 +18947,8 @@ function openSettings(tabId) {
             const key = colRowEl(inp).dataset.colRow;
             st.chron.cols[key] = st.chron.cols[key] || { w: 0, font: '', size: 0, lh: 0 };
             st.chron.cols[key][f] = f === 'font' ? inp.value : Math.max(0, parseFloat(inp.value) || 0);
-            rebuildDoc(); scheduleSave();
+            scheduleSave();
+            if (f === 'font') applyFontRefit(inp.value); else rebuildDoc();
           }));
         });
         $$('[data-col-up]', p).forEach(b => b.addEventListener('click', () => {
@@ -19596,7 +19927,7 @@ function openHelp() {
     '<p>宗族相册以「文件夹」分册：左侧可新建文件夹，选中后可重命名、复制或删除；复制会连同文件夹内照片与图注一起复制，删除前弹窗确认，仅移除文件夹和目录记录，不删除原始图片。</p>' +
     '「文章」为富文本编辑器，可改字号、上色、加粗；点「段首空两格」可为选中的段落设置两字首行缩进；点「插图」即刻弹出文件选择，插入后马上显示并随文保存；点「表格」可指定行列数与首行是否表头，插入后拖动单元格右边线或下边线即可调整列宽、行高，改动自动保存并带入 PDF。' +
     '相册中每张照片可单独设「整页 / 半页 / 四分之一页」与页面「竖排 / 横排」，图注不限字数。封面、封底的全部设置（题字、版式花纹、组件位置、字体、字号、颜色）都集中在「封面、扉页与封底」的「封面设置 / 扉页设置 / 封底设置」三个界面，左侧设置、右上整页大预览，互不影响。封面、封底的「版式与花纹」页可选择整页背景图片：点「选择系统图片」从系统内全部图片中挑选，或点「从外部上传」直接上传本地图片，上传后即写入系统图片库；点「清除背景图」恢复底色 / 底纹。名称边框花纹新增内置「回纹团花边框」，封面竖排谱名默认使用该花纹，也可在「名称边框花纹」下拉中换回其它花纹，并用「花纹颜色」单独着色。顶栏「设置」是全局设置入口，分七类：谱头信息（谱名、姓氏、修谱人员、堂号、郡望、地址等）、书脊（书脊内容字体字号颜色、上下鱼尾样式、A3 两栏字宽、装订线）、批量修改（按全体或指定显示范围统一设置状态、出生地、卒地、葬地）、字辈诗、版块开关、版块名称（统一修改封面扉页、目录、文章、世系图、世系表、宗族相册、余庆录、封底的显示名称）、族姓开关（人名中是否显示共同族姓）；V3.50 起「版面与页面」合并成一页，挪到「文章」菜单的「设置」，「世系图」挪到「世系图」菜单的「设置」；装订顺序与内容在顶栏「导出」。世系表的字段勾选、四栏字体字号与列宽、照片大小、页码标注和排序口径（传统苏式 / 树视图）集中在「世系表」菜单的「设置」按钮里，同一行按钮还能把整部世系表导出为 Excel 或 PDF。各处设置页（文章菜单的版面与页面、世系图菜单的世系图设置、世系表菜单的世系表设置、顶栏设置里的书脊、字段名称、版块开关、版块名称等）底部各有「保存」按钮：把本页当前设置固定为本机默认，之后新建族谱、重装软件都自动沿用同一套版面；旁边的「恢复软件默认」只清掉本页保存过的默认，当前谱的设置不变。首次启动新版本时，会把当时打开的这套谱的版面设置直接写成默认；设置首页顶部另有「保存当前设置为默认设置」，V3.19 起一次把整份设置（版面与文字、书脊 A4 与 A3 两栏、世系图含首代注记字体字号、世系表、字段名、版块、导出、自定义字段等全部项目）固定为本机默认，旁边「恢复软件出厂默认」清空这些默认；保存后会显示固化了多少项、上次何时保存。相册编辑器支持按文件夹批量设置照片版面。</p>' +
-    '<p>字体统一使用操作系统自带中文字体：宋体（SimSun）、黑体（微软雅黑，含细体与粗体）、楷体、仿宋、隶书、行楷（华文行楷）。程序不再随包携带字体文件，安装体积更小、启动更快，也不会因字体文件缺失而出现空白等待。六种字体在全部字体下拉中均可选用；宋体系的特细、细、中三档在系统字体下与常规同貌，粗与特粗由系统字体合成加粗。正文字体颜色、封面文字边框花纹颜色都可单独设置。</p>' +
+    '<p>字体分两组：<b>内置字体</b>为操作系统自带中文字体（宋体 SimSun、黑体/微软雅黑、楷体、仿宋、隶书、华文行楷），<b>本机字体</b>为这台电脑上另外装的字体（方正、华文、汉仪、思源、阿里巴巴普惠体、DIN 等，启动时自动识别，实测可列出 300 余种）。程序不随包携带字体，安装体积小、启动快。换字体后程序会自动重新测量字宽、重排并重新分页；谱里保存的是字体族名，换台没装该字体的电脑会自动退回宋体显示，装好字体再打开即恢复原样。识别不到的字体可在「族谱设置 → 版面与文字」里点「＋ 手写字体名」直接输入。宋体系的特细、细、中三档在系统字体下与常规同貌，粗与特粗由系统字体合成加粗。正文字体颜色、封面文字边框花纹颜色都可单独设置。</p>' +
     '「文章 → 设置」的「页面外框」中可勾选<b>页面大外框</b>：正文、目录、世系表、相册等各页紧贴版心加双线加粗大框，可设线型、外框颜色、内线颜色与四向外扩毫米数（默认 0 即刚好贴住内芯，内线与表格最外缘重合）。封面与封底沿用各自的封面模板边框，不加大外框。</p>' +
     '<p>书脊与装订线统一在「设置 → 书脊」中设置，对整本族谱生效。族谱名称、目录/版块名、堂号、页码可分别设置字体、字号、颜色；族谱名可设超过多少字自动分列，上下鱼尾可分别选择对鱼尾、单鱼尾、顺鱼尾、黑鱼尾、白鱼尾、花鱼尾、线鱼尾、如意鱼尾等常见样式。A3 两栏合版中，谱名与堂号各有专有设置：距上（下）框线留白、字间距（mm，0 为按可用高度自动铺满）、横向拉伸（占书脊内宽的百分比，100% 即把字拉满整个书脊宽度），另可手填字宽（mm）与字高。A4 默认单数页书脊在右、双数页书脊在左；书脊位置也可切为自动（单数左 / 双数右）、全部居左或全部居右。装订线始终画在书脊对面，不再单独选左右，单数页在左、双数页在右。奇数页与偶数页的上下左右页边距分别独立设置。导出 A4 PDF 时，自动封面之后与封底之前各插入一张空白页，使正文第 1 页落在奇数页。</p>' +
     '<h4 style="margin:12px 0 6px">五、世系图</h4>' +
@@ -19609,6 +19940,7 @@ function openHelp() {
     '「流云族谱数据包（.zip）」默认打包全谱文字、表格、图片、声音与视频，可按类别取消；包内为 family_data.json、photos/、audio/、video/ 与 readme.txt，文件名一律用英文，方便其它软件读取，可完整还原（声音视频会自动回到程序目录的 sound\\ 与 video\\）。' +
     '页数超过 1200 时自动按卷拆分下载，超过 2000 页自动降低清晰度以保证速度。GEDCOM 与 CSV 可回灌到市面常见族谱软件，备份 .json 含全部人员、版块与设置。</p>' +
     '<p><b>导出范围（V3.40）</b>：导出弹窗「导出范围」里可把世系图、世系表分别限定为「第一世至第 N 世」，超出的世代不建节点、不排版、不占页，也不计入目录与页码。范围一经选定即记住，之后无论是整谱预览、世系分页导出、世系表分页导出还是「世系 → 出图」，都默认沿用同一范围；「出图」会先弹出范围确认并按该范围裁图，导出完成的提示里会注明止于第几世。要恢复全谱，在各范围框里选「全部（至第 N 世）」即可。</p>' +
+'<p><b>V4.09 字体可选本机装的全部字体，换字后版面自动适配</b>：<br>① <b>字体下拉分两组</b>——内置的宋黑楷仿隶行仍在最上面，下面新开「本机字体」一组，把电脑里装的中文/西文字体一并列进来（本机实测识别 300 余种：方正、华文、汉仪、思源、阿里巴巴普惠体、DIN、Adobe 系列等），正文字体、标题字体、姓名字体、世系表各栏字体、版块单独字体、富文本字体全部可选；<br>② <b>字体清单怎么来的</b>——程序装在本地、页面由本机服务提供，启动时自动读一次本机字体；浏览器不给清单时按常见字体逐个个量字宽探测；仍没有的字体，可在「族谱设置 → 版面与文字」点「＋ 手写字体名」直接输入（如「方正小标宋简体」）；<br>③ <b>换字即重排</b>——选定字体后先等该字体就绪，再清字宽缓存、重建整谱、按当前视图（世系图 / 世系表 / 预览）重新测量与分页，不用手动点「重新生成」；<br>④ <b>换电脑不乱</b>——字体按族名存进谱里，换台没装该字体的电脑自动退回宋体显示，不会排成方框；字体名仍按原名保留，装好字体再打开即恢复原样；<br>⑤ <b>状态可见</b>——字体区下方显示「已识别本机字体 N 种（来源）」，随时可点「重新扫描本机字体」重读。</p>' +
 '<p><b>V4.08 版本号只认 version.txt，「检查更新」与版权页不再出现旧版本</b>：<br>① <b>版本号单一来源</b>——「帮助 → 检查更新」与版权说明里的当前版本，改为启动时读取安装目录的 version.txt，不再把版本号写死在脚本里；<br>② <b>读不到不乱报</b>——version.txt 缺失或读取超时，自动退回页面标题里的版本号，界面不会出现空版本、也不会报错；<br>③ <b>修正 V4.07 遗留</b>——V4.07 发布时版本文件与版权页已是 4.07，「检查更新」仍显示 4.06，现从机制上消除这类漏改：以后改版只改 version.txt 一处；<br>④ <b>更新清单同步</b>——安装目录 update.txt 同步为 V4.08 清单，版本号、日期与更新说明一致。</p>' +
 '<p><b>V4.07 宝塔式、现代书籍式、牒记式世系图与世系表恢复正常显示</b>：<br>① <b>宝塔式世系图不再只剩一条</b>——原先谱书式缩放把大塔硬压到 32%，又限定「一条世代带只出一页」，三十页里二十五页只剩页眉页脚；现改为与本谱其它版式相同的做法：整塔按 100% 铺开、按人名墨迹的空档逐列切页，一本谱从 30 页（25 页空白）恢复为 145 页满幅，世代带、竖排名讳、圆圈接点、世代牌齐备；<br>② <b>现代书籍式不再被压成细线</b>——缩放下限由 45% 提到 100%，并按整列对齐分页（每页排满整数列），不再把第四列从中间劈开；竖排名讳按真实字高逐人分行，相邻两人不再叠字；<br>③ <b>世系图屏幕倍率可读</b>——现代书籍式、宝塔式打开即给到能看清名讳的倍率（原宝塔式只有 12%，一片墨点）；<br>④ <b>世系表与预览里套用方案立即生效</b>——原先站在「世系表」或「预览」里点版式方案（宝塔式、现代书籍式、牒记式等），画面停在上一套苏式表格不动；现在套用后当场按新方案重排，预览页数同步刷新。</p>' +
 '<p><b>V4.06 欧式世系图长附注不再叠字、不再截字；预览第一个选择框改为纸张 A4 / A3</b>：<br>① <b>名讳与附注顶对齐</b>——人名左侧选「生平简介」等长文时，名讳压在世代带上沿、垂珠与名讳同列，附注自名讳左侧往下折行，不再把名讳挤到半空、线与字脱节；<br>② <b>附注按版心截取</b>——左右附注按当前纸张版心的宽高自动收口，超出部分在末行收成「……」，一个世代带绝不高过一页；全文仍完整保留在世系表与成员详情里；<br>③ <b>按墨迹实宽分列</b>——分页切列、裁切判定改用节点真实左右边界，长附注不再被分页窗口从中间切掉左半边；兄弟间距也按左右伸出量计算，长传不会压到相邻兄弟的名讳；<br>④ <b>字号不再被硬缩</b>——按本书实际世代数估算缩放，最小只缩到 85%；旧版为凑「每页十世」会把整幅缩到一半，字小得像叠在一起；<br>⑤ <b>预览纸张选择</b>——预览工具条第一个选择框改为「A4 单页 / A3 两栏（书脊居中）」，默认 A3；A3＝连续两页 A4 左右拼版、书脊画在中缝，选完即重排预览；九个版式方案移到旁边的「版式…」按钮。</p>' +
@@ -19707,7 +20039,7 @@ function helpDocHTML() {
     '<li>「文章」菜单：<b>设置</b>（版面与页面：纸张、方向、分栏、行距、奇偶页页边距、字体字号与字体颜色、页面外框）、<b>导出 PDF</b>、<b>导出 WORD</b>（V3.50 起：把「文章」下的全部文章导成一个 docx，首行是目录，每篇文章另起一页，图片、表格一并还原；目录在 Word 里点「更新域」即生成页码）。</li>' +
     '<li>所有导出的文件（PDF、WORD、Excel、数据包、世系图整图、自制字库等）文件名最前面都自动加族谱名称。</li>' +
     '<li>数据包（.zip）打包文字、表格、图片、声音视频与 family_data.json（包内文件名全英文：photos/、audio/、video/、readme.txt），默认全部勾选，可逐类取消；声音视频导入后自动回到程序目录 sound\\ 与 video\\，成员身上的引用原样保留。</li>' +
-    '<li>字体采用 Windows 自带宋体、微软雅黑、楷体、仿宋、隶书、华文行楷六种，不随包携带字体文件，离线可用。</li></ul></div>' +
+    '<li>字体可选本机已装的全部字体：内置宋体、微软雅黑、楷体、仿宋、隶书、华文行楷，另在「本机字体」组里列出电脑中安装的其它字体（识别不到的可手写字体名）；不随包携带字体文件，离线可用，换字后版面自动重排。</li></ul></div>' +
     '<div class="card"><h3>五、常见问题</h3><ul>' +
     '<li><b>导入后看不到人？</b>先在“世系”或“成员”里确认起始人物，必要时点“展开全部”。</li>' +
     '<li><b>字打不出来？</b>用“成员”菜单的“造字”手写或上传字形，或用“生僻字”按部件拼字。</li>' +
@@ -19943,6 +20275,9 @@ async function checkUpdateAuto(retry) {
 
 async function boot() {
   await initStore();
+  /* V4.09：先把谱里存过的本机字体补登记，再读一次本机已装的字体（都不挡首屏，失败静默） */
+  try { reviveSysFontKeys(); } catch (e) {}
+  try { initLocalFonts().catch(() => {}); } catch (e) {}
   /* V3.41：启动期谱头（doc）偶尔没读到，页面上谱名、姓氏、堂号、始祖说明会全成默认值，
      用户明明在「设置 → 谱头」填过姓氏却看到空。这里补读一次（只补读谱头，不重载成员）。 */
   if (!S.docLoaded && S.bookId && typeof idbGetDocSafe === 'function') {
@@ -21388,7 +21723,7 @@ function* richPagesOf(sec, firstOfType, catLabel) {
 /* ---------------- 编辑器 ---------------- */
 const RT_SIZES = [['初号', 42], ['小初', 36], ['一号', 26], ['小一', 24], ['二号', 22], ['小二', 18], ['三号', 16], ['小三', 15], ['四号', 14], ['小四', 12], ['五号', 10.5], ['小五', 9], ['六号', 7.5], ['小六', 6.5], ['七号', 5.5], ['八号', 5]];
 function richToolbarHTML() {
-  const fontOpts = Object.keys(FONTS).map(k => '<option value="' + k + '">' + esc(FONTS[k].label.replace(/（[^）]*）/g, '')) + '</option>').join('');
+  const fontOpts = fontSelectOptions('');
   const sizeOpts = RT_SIZES.map(([name, pt]) => '<option value="' + pt + '">' + name + '（' + pt + 'pt）</option>').join('');
   return '<div class="rtbar">' +
     '<button class="btn sm" data-rt-brush title="格式刷：光标放在源段落点一下吸取字体字号，再点目标段落即套用（按 Esc 取消）">格式刷</button>' +

@@ -1,0 +1,98 @@
+流云族谱 V4.09 源码说明（2026-12-28 · 字体可选本机全部字体，换字自动适配版面）
+================================================================
+
+一、这一版做了什么
+------------------
+用户要求：各项字体设置要能选择电脑上装的「所有」字体，且选定字体后版面
+自动适配（重新测量、重排、重新分页）。本版只改前端单文件
+（流云族谱.html），Python 服务端与安装器未动。
+
+A. 本机字体模块（脚本前部，FONTS 定义之后、PT 常量之前）
+   新增约 200 行，全部是新增函数/常量，不改动既有逻辑：
+   · SYS_FONT_PREFIX / SYS_FONT_LIST / SYS_FONT_STATE：本机字体清单与状态
+   · registerSysFont(族名)：把一个族名登记进 FONTS，键名 sys:<族名>，
+     css 取 "族名","SimSun","宋体",…,serif —— 换台没装该字体自动退回宋体
+   · fontOf(k)：取字体项，遇到库里的 sys: 键还没登记时就地补登记
+   · reviveSysFontKeys()：打开旧谱时，把设置里存过的 sys: 键全部补登记，
+     避免被 normalizeDoc 当成无效字体清空
+   · fontInstalled(名)：字宽比对法（与 serif 兜底族比较宽度差）
+   · SYS_FONT_PROBE：候选表（493 项 = 本机已装 372 种真实族名 + 权威补充
+     140 项；并对带字重后缀的名字做了逐层剥离，如
+     「阿里巴巴普惠体 2.0 55 Regular」→「阿里巴巴普惠体 2.0」）
+   · initLocalFonts(force)：先试 navigator.queryLocalFonts()（Chromium 103+
+     的字体枚举接口，本程序页面由 127.0.0.1 本地服务提供，属安全上下文），
+     12 秒超时兜底；不支持/未授权则按候选表逐个探测
+   · 授权记忆：lyzp.sysfont.allowed，允许过一次后启动时静默直读，不再弹提示
+   · fontSelectOptions(cur, inheritLabel)：统一的字体下拉，两组 optgroup
+     （内置字体 / 本机字体），并保留「本机未安装」的旧值不被顶掉
+   · relayoutForFont()：LAYOUT_REV++ → 清 _cwCache → rebuildDoc() →
+     树视图 TreeView.rebuild()+fitView()，世系表/预览 viewPages()
+     （与 applyLayoutPreset 里既有范本一致）
+   · applyFontRefit(extra)：先 document.fonts.load('16px <css>','汉国永')
+     等字体就绪（1.2 秒兜底），再 relayoutForFont()，避免用兜底字宽白排一遍
+
+B. 全部字体下拉统一到一处实现
+   · fontOptions(cur, inheritLabel) → fontSelectOptions(...)
+   · fkey(sel)（文章设置三项字体）→ fontSelectOptions(sel)
+   · fontOpts(cur, follow)（版块单独设置）→ fontSelectOptions(cur, '跟随版面…')
+   · 富文本工具栏 fontOpts → fontSelectOptions('')
+   受影响的下拉：正文字体、标题字体、姓名字体、世系表各栏字体、版块单独
+   字体、富文本字体、世代注记字体 —— 共 4 个生成点、十余处调用。
+
+C. 换字体 → 自动重排（接线点）
+   · [data-ft]（族谱设置的正/标题字体）：applyFontRefit(新值)
+   · [data-ccol] 两处（族谱设置世系表列、世系表设置对话框）：字体走
+     applyFontRefit，其余字段保持 rebuildDoc
+   · [data-col-font]（世系表各栏编辑）：字体走 applyFontRefit
+   · [data-ps]（版块单独设置 font / tFont）：applyFontRefit
+   · [data-s] 通用处理器：path[0]==='font' 或 tree.*Font → applyFontRefit，
+     其余（字号/纸张/方向等）仍 rebuildDoc；避免字体改动被重复重建
+   · boot()：await initStore() 之后先 reviveSysFontKeys()，再
+     initLocalFonts()（不挡首屏，失败静默）
+
+D. 界面入口（族谱设置 → 版面与文字）
+   字体三下拉下方新增一行：
+   · 「重新扫描本机字体」：initLocalFonts(true)，扫完提示识别数量并重绘
+   · 「＋ 手写字体名」：prompt 输入族名 → registerSysFont → 立即可选
+   · 状态提示：「已识别本机字体 N 种（来源：系统清单/常见字体探测）」
+   选到本机没装的字体时，额外提示「先按宋体显示，装好字体后重开即可」
+
+E. 帮助与版本
+   · 帮助文档、功能清单里的字体说明改为「本机字体可选」口径
+   · 帮助「最近更新」加 V4.09 条目；页面标题、version.txt、
+     安装目录 update.txt 同步为 V4.09
+
+二、验证（均为实测）
+--------------------
+1. 语法：抽出页面内联脚本（1 个 script 块、约 350 万字符），node --check 退出码 0。
+2. 精度：在无头 Edge（同 Chromium 内核）里加载页面并与系统真实字体清单
+   （.NET InstalledFontCollection，372 种）逐条比对——
+   候选表覆盖全部 372 种；实际识别 312 种；未识别的 74 项都是
+   「族名+字重」的 .NET 风格名（CSS 无法直接寻址），其基础族名已识别；
+   误报 14 项均为 Chromium 可解析的别名（如 Franklin Gothic → Franklin Gothic Book）。
+3. 换字重排：设定正文为 sys:Arial 后等 1.5 秒，
+   LAYOUT_REV 1→2、_cwCache 重新积累、fontStr() 已变为 "Arial"，
+   charW('A',20) 宋体 3.530mm / Arial 4.709mm（字宽随字体变化），
+   charW('国',20) = 7.056mm = 20pt 方阵（全角占位正确）。
+4. 界面：CDP 打开族谱设置 → viewFSettings 渲染出「重新扫描本机字体」
+   「＋ 手写字体名」与状态文字；正文字体下拉 328 个选项、2 个 optgroup；
+   切换字体后 S.doc.settings.font.body 落库为新值。各设置标签页
+   （版面与页面 3 个、书脊 4 个、世系图 5 个）分组字体下拉均在，无异常。
+5. 真机：V4.09 静默安装到 D:\liuyunsoft\lyzp，version.txt=V4.09，
+   程序自启服务 127.0.0.1:8971 返回标题「流云族谱 V4.09 · 免费族谱编辑系统」，
+   /version.txt 返回 V4.09。
+
+三、兼容与注意
+--------------
+1. 谱里存的是字体族名（sys:<族名>），不是字体文件；对方电脑没装即回退宋体，
+   不会出现方框或空白，字体名仍按原名保留，装好字体再打开即恢复。
+2. WebView2/Edge 目前不暴露 navigator.queryLocalFonts，此时走候选表探测：
+   本机实测可命中 312 种，覆盖面已含方正、华文、汉仪、思源、阿里巴巴普惠体、
+   DIN、Adobe 系列等；清单外的字体请用「＋ 手写字体名」补。
+3. 字宽缓存 _cwCache 的键含字体键，换字体本身不会串味；relayoutForFont 仍
+   主动 clear 一次作兜底。
+4. 安装包构建与以前一致：installer\build_setup.ps1 -Version 4.09
+   （载荷 LYP1：exe + html + ico + 流云媒体.exe + version.txt，
+   不含浏览器 runtime、不含族谱数据），安装目录 D:\liuyunsoft\lyzp，
+   升级只覆盖程序文件，bak 内数据与备份不动。
+5. 云盘《流云谱》按惯例保留最近 5 版；桌面只留最新一份安装包。
