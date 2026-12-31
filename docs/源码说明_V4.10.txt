@@ -1,0 +1,39 @@
+流云族谱 V4.10 源码说明
+========================
+
+一、本版改了什么
+----------------
+「世系表 → 设置」里原来只有一个「子女、父母姓名后标注所在页码（阿拉伯数字）」开关，
+本版按你的要求拆成「子女」「父母」两个勾选项，各自独立，出厂两项都勾选。
+
+二、两项各管什么
+----------------
+1. 子女：勾上后，世系表「生平」栏里的子女姓名各自带自己的页码——
+   例：生子二：陈某某（第12页）、陈某某（第15页）。
+2. 父母：勾上后，父母姓名各自带自己的页码——
+   例：父陈某某（第12页）、母王氏（第9页）。
+3. 「人物关系」栏仍只写「某某之子 / 之女」，不出现页码。
+
+三、设置项与内部开关
+--------------------
+- chron.pageRefsChild   子女页码，1 开 / 0 关，默认 1
+- chron.pageRefsParent  父母页码，1 开 / 0 关，默认 1
+- chron.pageRefs        两项的合并开关（任一项开着即为 1），排版流程仍读它决定是否计算页码映射
+- 旧档只有 chron.pageRefs：升级时按它原来的值同时迁移到两项（原来关着→两项都关）
+
+四、代码位置（src\流云族谱.html）
+--------------------------------
+- 默认值：settings.chron（photoW / photoH 一行）
+- 归一化：normalizeSettings 里 ch.pageRefs 一段
+- 取页码文本：chronPageRefsOn / chronPageNoText / chronChildNameWithPage / chronParentNameWithPage
+- 子女姓名：chronFieldGetters 的 g.children
+- 父母姓名：chronFieldParts 里 fatherRel / motherRel 分支
+- 设置界面：世系表设置页（data-s="chron.pageRefsChild" / "chron.pageRefsParent"）
+- 勾选联动：bindDataS 的 handler（合并 pageRefs 并 rebuildDoc）
+
+五、打包
+--------
+installer\build_setup.ps1 -Version 4.10
+产物：发布包\流云族谱_V4.10_安装包.exe（同时复制一份到桌面，桌面只留最新一份）
+静默安装：流云族谱_V4.10_安装包.exe /S /D=D:\liuyunsoft\lyzp（保留 bak 内数据）
+安装后把 src\update清单_4.10.txt 复制为安装目录的 update.txt。

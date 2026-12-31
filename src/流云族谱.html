@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2412">
-<title>流云族谱 V4.09 · 免费族谱编辑系统</title>
+<title>流云族谱 V4.10 · 免费族谱编辑系统</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhMjQxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM5YTRhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzI2YTM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjM3IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI0LjUiIHk9IjQuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGM5YTgiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjgyIi8+CiAgPHBhdGggZD0iTTIwIDEwdjEzIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDE0LjVMMTIuNSAxMC44TTIwIDE4TDI3LjUgMTIuOCIgc3Ryb2tlPSIjZmZmM2RmIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iOS4yIiByPSIxLjgiIGZpbGw9IiNmZmZhZjAiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMTAuNyIgcj0iMS41IiBmaWxsPSIjZjhkY2I4Ii8+CiAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjEyLjUiIHI9IjEuNSIgZmlsbD0iI2Y4ZGNiOCIvPgogIDxwYXRoIGQ9Ik0xMC41IDI0LjVxNC41IDMuMiA5LjUgMy4ydDkuNS0zLjJNMTAuNSAyNC41djQuNnE0LjUgMi45IDkuNSAyLjl0OS41LTIuOXYtNC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTIwIDI3Ljd2My44IiBzdHJva2U9IiNmOGRjYjgiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTguNSA3LjJxMy42LTIuNCA3LjItLjhNMjcuNSAzM3EzLjItMS43IDUuMi4yIiBzdHJva2U9IiNlM2E4NmEiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOSIvPgo8L3N2Zz4=">
 <style>
 :root{
@@ -1554,7 +1554,9 @@ function factorySettings() {
       fields: defaultChronFields(),
       fieldOrder: CHRON_FIELD_KEYS.slice(),
       genPage: 0, colRel: 27, colGen: 13, colName: 31,
-      photoW: 0, photoH: 0, pageRefs: 1, showHead: 0, style: 'su', eu: 0, preset: 'su-chron-a4',
+      /* V4.10：姓名后标注页码拆成「子女」「父母」两项，出厂都勾选；
+         pageRefs 只作两项的合并开关（任一项开就算开），内部排版流程仍读它 */
+      photoW: 0, photoH: 0, pageRefs: 1, pageRefsChild: 1, pageRefsParent: 1, showHead: 0, style: 'su', eu: 0, preset: 'su-chron-a4',
       /* V3.49：世系表排序口径。su＝传统苏式（按世代、房序排行），tree＝照树视图自上而下 */
       sortMode: 'su',
       cols: {
@@ -1840,6 +1842,15 @@ function normalizeDoc(d) {
   ['rel', 'gen', 'name', 'life'].forEach(k => { if (typeof ch.colLabels[k] !== 'string' || !ch.colLabels[k].trim()) ch.colLabels[k] = def.settings.chron.colLabels[k]; });
   ['photoW', 'photoH'].forEach(k => { const v = +ch[k]; ch[k] = Number.isFinite(v) && v > 0 ? clamp(v, 4, 80) : 0; });
   ch.pageRefs = (ch.pageRefs === 0 || ch.pageRefs === '0' || ch.pageRefs === false) ? 0 : 1;
+  /* V4.10：页码标注拆成「子女」「父母」两项，缺省都勾选。旧档只有单一 pageRefs，
+     按它原来的值同时迁移到两项——当初关了，两项都关；当初开着，两项都开。 */
+  const _pageRefsOff = v => (v === 0 || v === '0' || v === false);
+  const _chRaw = (d.settings || {}).chron || {};
+  ['pageRefsChild', 'pageRefsParent'].forEach(k => {
+    ch[k] = (_chRaw[k] == null) ? ch.pageRefs : (_pageRefsOff(_chRaw[k]) ? 0 : 1);
+  });
+  /* 合并开关：任一项开着，整部谱就要算一遍页码映射 */
+  ch.pageRefs = (ch.pageRefsChild || ch.pageRefsParent) ? 1 : 0;
   ch.dir = (ch.dir === 'v') ? 'v' : 'h';
   ch.ouLeftRel = (ch.ouLeftRel === 0 || ch.ouLeftRel === false || ch.ouLeftRel === '0') ? 0 : 1;
   ch.showHead = (ch.showHead === 1 || ch.showHead === '1' || ch.showHead === true) ? 1 : 0;
@@ -5872,7 +5883,7 @@ function chronFieldGetters(p, isSpouse, nameOf) {
   g.children = () => {
     if (isSpouse) return '';
     const kids = coupleChildren(p);
-    return kids.length ? '生子' + cnNum(kids.length) + '：' + kids.map(chronNameWithPage).join('、') : '';
+    return kids.length ? '生子' + cnNum(kids.length) + '：' + kids.map(chronChildNameWithPage).join('、') : '';
   };
   g.biog = () => p.biog ? String(p.biog).replace(/\n+/g, ' ').replace(/[ \t　]+$/, '') : '';
   g.note = () => p.note ? String(p.note).replace(/\n+/g, ' ').replace(/[ \t　]+$/, '') : '';
@@ -5891,8 +5902,8 @@ function chronFieldParts(p, isSpouse) {
       if (v != null && String(v).trim() !== '') parts.push(String(v).trim());
     }
     if (!isSpouse) {
-      if (k === 'fatherRel' && fa && chronPageRefText(fa.id)) parts.push('父' + chronNameWithPage(fa));
-      if (k === 'motherRel' && mo && chronPageRefText(mo.id)) parts.push('母' + chronNameWithPage(mo));
+      if (k === 'fatherRel' && fa && chronPageNoText(fa.id, chronPageRefsOn('parent'))) parts.push('父' + chronParentNameWithPage(fa));
+      if (k === 'motherRel' && mo && chronPageNoText(mo.id, chronPageRefsOn('parent'))) parts.push('母' + chronParentNameWithPage(mo));
     }
   });
   chronFieldKeysAll().forEach(k => {
@@ -5925,14 +5936,26 @@ function chronGenCharOf(p) {
   return p.genChar || '';
 }
 let CHRON_PAGE_MAP = null;
-function chronPageRefText(id) {
-  if (!S.doc.settings.chron.pageRefs || !CHRON_PAGE_MAP) return '';
+/* V4.10：页码标注分「子女」「父母」两项，各自独立开关，默认都开。
+   CHRON_PAGE_MAP 仍是整部世系表「人 → 页码」的映射，由排版迭代算出。 */
+function chronPageRefsOn(kind) {
+  const ch = ((S.doc.settings || {}).chron) || {};
+  return kind === 'child' ? !!ch.pageRefsChild : !!ch.pageRefsParent;
+}
+function chronPageNoText(id, on) {
+  if (!on || !CHRON_PAGE_MAP) return '';
   const n = CHRON_PAGE_MAP[id];
   return n ? '（第' + n + '页）' : '';
 }
-function chronNameWithPage(p) {
-  return p ? pname(p) + chronPageRefText(p.id) : '';
+/* 兼容旧调用：一律按「父母」一项判断 */
+function chronPageRefText(id) { return chronPageNoText(id, chronPageRefsOn('parent')); }
+function chronChildNameWithPage(p) {
+  return p ? pname(p) + chronPageNoText(p.id, chronPageRefsOn('child')) : '';
 }
+function chronParentNameWithPage(p) {
+  return p ? pname(p) + chronPageNoText(p.id, chronPageRefsOn('parent')) : '';
+}
+function chronNameWithPage(p) { return chronParentNameWithPage(p); }
 /* V3.50 「人物关系」的某某取谁：以血脉传承为准，不分男女。
    ①② 父母只有一方承继本族血脉（另一方是婚入配偶），就写承继血脉的那一位——
        女性承继血脉时写母亲的名字，不再一律挂在父亲名下；
@@ -6901,6 +6924,7 @@ function* chronPagesVertical() {
   let page = null, used = 0;
   const makePage = () => {
     const pg = newPage(); pg.type = 'chron'; pg.geom = g;
+    pg.chronIds = [];   /* V4.10：记下本页起笔的成员，供「子女 / 父母所在页码」引用 */
     pg.contentTitle = partName('chron', S.doc.meta.chronTitle || '世系表');
     pg.cols = [];
     return pg;
@@ -7032,6 +7056,8 @@ function* chronPagesVertical() {
     }
     if (!canPlace(2)) { yield finalize(page); turnPage(); }
     const col = takeCol(2, 'cell');
+    if (!page.chronIds) page.chronIds = [];
+    page.chronIds.push(p.id);   /* 本人（含配偶）起笔页，续页不算 */
     /* 行一：父名一栏、关系一栏，两栏合并在整格居中 */
     putGroup(col, [it.head, it.word], perRel, cc.rel.size, cc.rel.font, top + 1.2, yA - 1.0, pRel);
     /* 行二：名讳整格居中，三字一栏，多出续栏 */
@@ -18520,10 +18546,12 @@ function openSettings(tabId) {
             '<div class="f" style="display:flex;align-items:end"><button class="btn sm" data-photo-auto>恢复自动大小</button></div></div>' +
             '<p class="hint" style="margin-top:4px">只影响世系表中勾选「' + esc(fieldName("photo", "照片")) + '」字段的人物照片。选择「半寸 / 一寸 / 二寸」会自动填入标准尺寸，也可选「人工尺寸」或直接改宽高；宽或高填 0 时该方向按正文字号自动计算。照片只排进「' + esc(chronColLabel('name')) + '」栏：在本栏内水平居中、名前像后，任何版式都不占「生平简介」的位置。</p></div>' +
             '<div class="row" style="margin-top:12px;gap:18px;flex-wrap:wrap"><label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-s="chron.genPage"' + (st.chron.genPage ? ' checked' : '') + '> 每世另起新页</label>' +
-            '<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-s="chron.pageRefs"' + (st.chron.pageRefs ? ' checked' : '') + '> 子女、父母姓名后标注所在页码（阿拉伯数字）</label>' +
+            '<span style="font-size:13px;color:var(--ui-ink2)">姓名后标注所在页码（阿拉伯数字）：</span>' +
+            '<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-s="chron.pageRefsChild"' + (st.chron.pageRefsChild ? ' checked' : '') + '> 子女</label>' +
+            '<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-s="chron.pageRefsParent"' + (st.chron.pageRefsParent ? ' checked' : '') + '> 父母</label>' +
             '<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-s="chron.ouLeftRel"' + (st.chron.ouLeftRel !== 0 ? ' checked' : '') + '> 欧式左侧附「人物关系」</label>' +
             '<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-s="chron.showHead"' + (st.chron.showHead ? ' checked' : '') + '> 显示每页表头栏名</label></div>' +
-            '<p class="hint" style="margin-top:6px">开启后，页码只在第四栏「世系表」中显示：父母姓名写作“父陈某某（第12页）”“母王氏（第9页）”，子女写作“陈某某（第12页）”；「人物关系」栏只写“某某之子/之女”，不显示页码。页码与排版导出、打印的页脚阿拉伯数字一致；关闭则不显示。增删内容导致重新排版时页码会自动更新。</p>';
+            '<p class="hint" style="margin-top:6px">「子女」「父母」两项各自独立，默认都勾选。勾「子女」：子女姓名后写作“陈某某（第12页）”，整串写成“生子二：陈某某（第12页）、陈某某（第15页）”。勾「父母」：父母姓名写作“父陈某某（第12页）”“母王氏（第9页）”。页码只在「' + esc(chronColLabel('life')) + '」栏中显示，「人物关系」栏只写“某某之子/之女”，不带页码。页码与排版导出、打印的页脚阿拉伯数字一致；两项都不勾则不显示，也不再为算页多排一遍。增删内容导致重新排版时页码会自动更新。</p>';
         } else if (id === 'spine') {
           p.innerHTML = '<p class="hint" style="margin:0 0 8px">书脊内容与样式对整本族谱生效：族谱名称、目录/版块名、堂号、页码均可单独设置字体、字号、颜色；上下鱼尾可分别选择古籍常见样式。</p>' + spineSettingsHtml(st);
         } else if (id === 'tree') {
@@ -18804,10 +18832,14 @@ function openSettings(tabId) {
               }
             }
             if (path[0] === 'page' && path[1] === 'size') syncExportModeFromPaper();
+            /* V4.10：子女、父母两个页码开关合并成 pageRefs，排版流程据此决定要不要算页码映射 */
+            if (path[0] === 'chron' && (path[1] === 'pageRefsChild' || path[1] === 'pageRefsParent')) {
+              st.chron.pageRefs = (st.chron.pageRefsChild || st.chron.pageRefsParent) ? 1 : 0;
+            }
             if (path[0] === 'font') { applyFontRefit(inp.value); }
             else if (path[0] === 'size' || path[0] === 'page' || path[0] === 'dir' || path[0] === 'tree' || path[0] === 'show') rebuildDoc();
             if (path[0] === 'tree' && /Font$/.test(String(path[1] || ''))) applyFontRefit(inp.value);
-            if (path[0] === 'chron' && (path[1] === 'photoW' || path[1] === 'photoH' || path[1] === 'pageRefs' || path[1] === 'sortMode' || path[1] === 'dir' || path[1] === 'ouLeftRel' || path[1] === 'showHead' || path[1] === 'nameSide')) rebuildDoc();
+            if (path[0] === 'chron' && (path[1] === 'photoW' || path[1] === 'photoH' || path[1] === 'pageRefs' || path[1] === 'pageRefsChild' || path[1] === 'pageRefsParent' || path[1] === 'sortMode' || path[1] === 'dir' || path[1] === 'ouLeftRel' || path[1] === 'showHead' || path[1] === 'nameSide')) rebuildDoc();
             if (path[0] === 'tree' && S.view === 'tree' && !/Font$/.test(String(path[1] || ''))) { TreeView.rebuild(); TreeView.fitView(); }
             scheduleSave();
           };
@@ -19940,6 +19972,7 @@ function openHelp() {
     '「流云族谱数据包（.zip）」默认打包全谱文字、表格、图片、声音与视频，可按类别取消；包内为 family_data.json、photos/、audio/、video/ 与 readme.txt，文件名一律用英文，方便其它软件读取，可完整还原（声音视频会自动回到程序目录的 sound\\ 与 video\\）。' +
     '页数超过 1200 时自动按卷拆分下载，超过 2000 页自动降低清晰度以保证速度。GEDCOM 与 CSV 可回灌到市面常见族谱软件，备份 .json 含全部人员、版块与设置。</p>' +
     '<p><b>导出范围（V3.40）</b>：导出弹窗「导出范围」里可把世系图、世系表分别限定为「第一世至第 N 世」，超出的世代不建节点、不排版、不占页，也不计入目录与页码。范围一经选定即记住，之后无论是整谱预览、世系分页导出、世系表分页导出还是「世系 → 出图」，都默认沿用同一范围；「出图」会先弹出范围确认并按该范围裁图，导出完成的提示里会注明止于第几世。要恢复全谱，在各范围框里选「全部（至第 N 世）」即可。</p>' +
+'<p><b>V4.10「子女」「父母」页码分开管，默认都标</b>：<br>① <b>拆成两个勾选</b>——「世系表 → 设置」里原「子女、父母姓名后标注所在页码」一个开关，拆成「子女」「父母」两项，各管各的；出厂两项都勾选，打开谱就能看到页码，不想标哪一项就把那一项取消；<br>② <b>子女</b>——“生子二：陈某某（第12页）、陈某某（第15页）”，每个子女名后各带自己所在页；<br>③ <b>父母</b>——“父陈某某（第12页）”“母王氏（第9页）”，按父母各自所在页标注；<br>④ <b>老谱不改样</b>——旧谱里原来那个开关开着，升级后两项都开着，版式与页码不变；原来是关着的，两项都关，仍然不带页码；<br>⑤ <b>省排版</b>——两项都取消后，整部世系表不再为算页码多排一遍，大谱出页更快。</p>' +
 '<p><b>V4.09 字体可选本机装的全部字体，换字后版面自动适配</b>：<br>① <b>字体下拉分两组</b>——内置的宋黑楷仿隶行仍在最上面，下面新开「本机字体」一组，把电脑里装的中文/西文字体一并列进来（本机实测识别 300 余种：方正、华文、汉仪、思源、阿里巴巴普惠体、DIN、Adobe 系列等），正文字体、标题字体、姓名字体、世系表各栏字体、版块单独字体、富文本字体全部可选；<br>② <b>字体清单怎么来的</b>——程序装在本地、页面由本机服务提供，启动时自动读一次本机字体；浏览器不给清单时按常见字体逐个个量字宽探测；仍没有的字体，可在「族谱设置 → 版面与文字」点「＋ 手写字体名」直接输入（如「方正小标宋简体」）；<br>③ <b>换字即重排</b>——选定字体后先等该字体就绪，再清字宽缓存、重建整谱、按当前视图（世系图 / 世系表 / 预览）重新测量与分页，不用手动点「重新生成」；<br>④ <b>换电脑不乱</b>——字体按族名存进谱里，换台没装该字体的电脑自动退回宋体显示，不会排成方框；字体名仍按原名保留，装好字体再打开即恢复原样；<br>⑤ <b>状态可见</b>——字体区下方显示「已识别本机字体 N 种（来源）」，随时可点「重新扫描本机字体」重读。</p>' +
 '<p><b>V4.08 版本号只认 version.txt，「检查更新」与版权页不再出现旧版本</b>：<br>① <b>版本号单一来源</b>——「帮助 → 检查更新」与版权说明里的当前版本，改为启动时读取安装目录的 version.txt，不再把版本号写死在脚本里；<br>② <b>读不到不乱报</b>——version.txt 缺失或读取超时，自动退回页面标题里的版本号，界面不会出现空版本、也不会报错；<br>③ <b>修正 V4.07 遗留</b>——V4.07 发布时版本文件与版权页已是 4.07，「检查更新」仍显示 4.06，现从机制上消除这类漏改：以后改版只改 version.txt 一处；<br>④ <b>更新清单同步</b>——安装目录 update.txt 同步为 V4.08 清单，版本号、日期与更新说明一致。</p>' +
 '<p><b>V4.07 宝塔式、现代书籍式、牒记式世系图与世系表恢复正常显示</b>：<br>① <b>宝塔式世系图不再只剩一条</b>——原先谱书式缩放把大塔硬压到 32%，又限定「一条世代带只出一页」，三十页里二十五页只剩页眉页脚；现改为与本谱其它版式相同的做法：整塔按 100% 铺开、按人名墨迹的空档逐列切页，一本谱从 30 页（25 页空白）恢复为 145 页满幅，世代带、竖排名讳、圆圈接点、世代牌齐备；<br>② <b>现代书籍式不再被压成细线</b>——缩放下限由 45% 提到 100%，并按整列对齐分页（每页排满整数列），不再把第四列从中间劈开；竖排名讳按真实字高逐人分行，相邻两人不再叠字；<br>③ <b>世系图屏幕倍率可读</b>——现代书籍式、宝塔式打开即给到能看清名讳的倍率（原宝塔式只有 12%，一片墨点）；<br>④ <b>世系表与预览里套用方案立即生效</b>——原先站在「世系表」或「预览」里点版式方案（宝塔式、现代书籍式、牒记式等），画面停在上一套苏式表格不动；现在套用后当场按新方案重排，预览页数同步刷新。</p>' +

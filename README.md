@@ -4,7 +4,11 @@
 
 <p align="center">
 一个完全开源、完全免费的中文族谱（家谱）编辑与排版软件<br>
-Windows 桌面版 · 当前版本 <b>V4.09</b>（2026-12-28）
+Windows 桌面版 · 当前版本 <b>V4.10</b>（2026-12-29）
+</p>
+
+<p align="center">
+<b>⬇ 下载最新版安装包：<a href="https://github.com/csy40746132/lyzp/releases/latest">releases/latest</a> ｜ <a href="https://csy40746132.github.io/lyzp/">图文下载页</a> ｜ <a href="https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj">网盘备用（密码 dgjj）</a></b>
 </p>
 
 ---
@@ -41,7 +45,16 @@ Windows 桌面版 · 当前版本 <b>V4.09</b>（2026-12-28）
 
 ## 四、下载与安装
 
-安装包在仓库里：**[`release/流云族谱_V4.09_安装包.exe`](release/流云族谱_V4.09_安装包.exe)**（约 16 MB）
+**推荐：**
+
+| 下载方式 | 地址 | 说明 |
+| --- | --- | --- |
+| 最新版（发布页） | <https://github.com/csy40746132/lyzp/releases/latest> | 点 `流云族谱_V4.10_安装包.exe` 直接下载，另附源码包 |
+| 图文下载页 | <https://csy40746132.github.io/lyzp/> | 版本说明、安装步骤、常见问题一页看完 |
+| 网盘备用 | <https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj> | 提取码 `dgjj`，GitHub 打不开时用这个 |
+| 仓库内文件 | [`release/流云族谱_V4.10_安装包.exe`](release/流云族谱_V4.10_安装包.exe) | 约 16.3 MB，需先点 `Download` |
+
+安装步骤：
 
 1. 双击安装包，按向导逐步确认：欢迎 → 附加选项 → 安装位置 → 安装信息确认 → 安装进度 → 完成
 2. 默认安装到 `D:\liuyunsoft\lyzp`，可以自己改
@@ -49,6 +62,8 @@ Windows 桌面版 · 当前版本 <b>V4.09</b>（2026-12-28）
 4. 升级安装只覆盖程序文件，`bak` 目录里的设置、数据库和备份**不会被删除**
 
 > 安装包**不含任何族谱数据**：装好是空谱，需要自己新建或导入。
+>
+> 装上打不开、或想先看看界面，见下载页「安装与排错」一节。
 
 ## 五、运行环境
 
@@ -83,10 +98,10 @@ Windows 桌面版 · 当前版本 <b>V4.09</b>（2026-12-28）
 | --- | --- |
 | `src/流云族谱.html` | **主源码**：单文件，含全部界面、样式与脚本（约 4 MB） |
 | `src/version.txt` | 版本号唯一来源，程序启动时读取 |
-| `src/update清单_4.09.txt` | 「检查更新」用的更新清单 |
+| `src/update清单_4.10.txt` | 「检查更新」用的更新清单 |
 | `server/` | 本地服务端（Python + SQLite）：`lyp_app.py` 启动器、`lyp_db.py` 数据层、`lyp_api.py` 接口、`migrate_page.py` 迁移页 |
 | `installer/` | 安装包构建脚本（`build_setup.ps1`）、安装器源码（`Setup.cs`）、图标、打包约定 |
-| `docs/` | 各版本源码说明与改版记录 |
+| `docs/` | 各版本源码说明与改版记录；`docs/index.html` 为图文下载页（GitHub Pages 首页） |
 | `release/` | 已构建好的安装包 |
 | `assets/` | 图标 |
 
@@ -102,7 +117,7 @@ pip install pyinstaller
 pyinstaller --onefile --noconsole --name 流云族谱 server\lyp_app.py
 
 # 2. 构建安装包（需 Windows 自带的 csc.exe）
-pwsh installer\build_setup.ps1 -Version 4.09
+pwsh installer\build_setup.ps1 -Version 4.10
 ```
 
 产物在 `发布包\` 下，命名规则 `流云族谱_V<版本>_安装包.exe`。构建脚本会做体积校验（暂存目录超限即失败），并在成功后把最新安装包复制到桌面、清掉桌面的旧版安装包。
@@ -113,7 +128,9 @@ pwsh installer\build_setup.ps1 -Version 4.09
 
 ## 十一、版本记录
 
-见 [CHANGELOG.md](CHANGELOG.md)。最近的两次：
+见 [CHANGELOG.md](CHANGELOG.md)。最近的几次：
+
+- **V4.10**：世系表「子女」「父母」姓名后的页码拆成两个勾选，各管各的，出厂都开；旧谱按原开关迁移，版式不变
 
 - **V4.09**：字体可选本机装的全部字体（本机实测识别 312 种），换字后自动重测字宽、重排重分页；换机器没装该字体自动退回宋体
 - **V4.08**：版本号改为只读安装目录 `version.txt`，「检查更新」与版权说明不再把版本写死在脚本里

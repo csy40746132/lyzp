@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>下载 流云族谱 V4.10 · 免费中文族谱（家谱）编辑排版软件</title>
+<meta name="description" content="流云族谱 V4.10 官方下载页。完全免费、完全离线的中文族谱（家谱）编辑与排版软件，录入世系、排版成书、导出 PDF / Word / Excel。Windows 桌面版，安装包约 16 MB。">
+<style>
+  :root{
+    --paper:#f7f2e8;
+    --paper-2:#fffdf8;
+    --ink:#22201d;
+    --ink-2:#4d4842;
+    --ink-3:#8a8275;
+    --line:#e0d6c4;
+    --seal:#a8321f;
+    --seal-2:#8e2a1a;
+    --gold:#a8874a;
+    --shadow:0 1px 2px rgba(60,45,25,.06), 0 8px 24px rgba(60,45,25,.08);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:radial-gradient(circle at 50% 0, rgba(255,255,255,.85), rgba(255,255,255,0) 60%);
+    color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,"Times New Roman",serif;
+    line-height:1.75;
+    font-size:16px;
+  }
+  a{color:var(--seal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* ===== 顶部 ===== */
+  header{padding:52px 0 30px;text-align:center}
+  .icon{width:84px;height:84px;border-radius:16px;box-shadow:var(--shadow);background:#fff}
+  h1{font-size:34px;letter-spacing:.12em;margin:16px 0 6px;font-weight:700}
+  .sub{color:var(--ink-2);letter-spacing:.06em;margin:0}
+  .pills{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:13px}
+  .pill{border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);border-radius:999px;padding:3px 12px}
+  .pill b{color:var(--seal)}
+
+  /* ===== 下载卡 ===== */
+  .download{
+    margin:22px 0 40px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:14px;padding:26px 26px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  }
+  .download::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--seal),var(--gold))}
+  .dl-title{font-size:15px;color:var(--ink-3);letter-spacing:.08em;margin:0 0 12px}
+  .btn-main{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--seal);color:#fff;border-radius:10px;padding:16px 20px;
+    font-size:19px;font-weight:700;letter-spacing:.06em;box-shadow:0 6px 18px rgba(168,50,31,.22);
+    transition:transform .12s ease, background .12s ease;
+  }
+  .btn-main:hover{background:var(--seal-2);text-decoration:none;transform:translateY(-1px)}
+  .btn-main small{font-weight:400;font-size:13px;opacity:.9}
+  .btn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .btn-sub{
+    display:block;text-align:center;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:10px;padding:11px 8px;font-size:14px;line-height:1.5;
+  }
+  .btn-sub:hover{border-color:var(--seal);color:var(--seal);text-decoration:none}
+  .btn-sub span{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
+  .meta{margin-top:14px;font-size:12.5px;color:var(--ink-3);line-height:1.9}
+  .meta code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#f1ead9;padding:1px 5px;border-radius:4px;word-break:break-all;color:var(--ink-2)}
+  .tip{margin-top:12px;padding:10px 12px;border-left:3px solid var(--gold);background:#fbf6ea;font-size:13.5px;color:var(--ink-2);border-radius:0 8px 8px 0}
+
+  /* ===== 通用区块 ===== */
+  section{margin:44px 0}
+  h2{font-size:21px;letter-spacing:.1em;margin:0 0 18px;padding-left:12px;border-left:4px solid var(--seal);line-height:1.3}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--ink)}
+  p{margin:0 0 12px;color:var(--ink-2)}
+  ul,ol{margin:0 0 12px;padding-left:22px;color:var(--ink-2)}
+  li{margin:5px 0}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+
+  /* 版本要点 */
+  .ver{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .ver:last-child{border-bottom:0;padding-bottom:0}
+  .ver .tag{
+    flex:0 0 62px;text-align:center;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;
+    color:#fff;background:var(--ink);border-radius:6px;padding:3px 0;margin-top:4px;
+  }
+  .ver.new .tag{background:var(--seal)}
+  .ver .txt{font-size:14.5px;color:var(--ink-2)}
+  .ver .txt b{color:var(--ink)}
+  .ver .date{font-family:system-ui,sans-serif;font-size:12px;color:var(--ink-3);margin-left:6px;font-weight:400}
+
+  /* 功能格 */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .feat{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .feat b{display:block;font-size:15px;margin-bottom:4px}
+  .feat span{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+
+  /* 步骤 */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding-left:40px;margin:14px 0;color:var(--ink-2)}
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;
+    background:var(--paper);border:1px solid var(--seal);color:var(--seal);
+    font-family:system-ui,sans-serif;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* 问答 */
+  details{border-bottom:1px dashed var(--line);padding:12px 0}
+  details:last-child{border-bottom:0}
+  summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink);outline:none}
+  summary::marker{color:var(--seal)}
+  details p{margin:8px 0 0;font-size:14.5px}
+
+  footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;line-height:1.9}
+  footer b{color:var(--ink-2)}
+  .seal{
+    display:inline-block;border:2px solid var(--seal);color:var(--seal);border-radius:4px;
+    padding:2px 8px;font-size:12px;letter-spacing:.2em;margin-left:6px;vertical-align:2px;
+    font-family:system-ui,sans-serif;
+  }
+
+  @media (max-width:680px){
+    header{padding:36px 0 20px}
+    h1{font-size:27px}
+    .btn-row{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .download{padding:20px 16px 16px}
+    .btn-main{font-size:17px;padding:14px 12px}
+    .ver{gap:10px}
+    .ver .tag{flex-basis:56px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部标识 ===== -->
+<header class="wrap">
+  <img class="icon" src="assets/icon.png" alt="流云族谱图标">
+  <h1>流云族谱</h1>
+  <p class="sub">中文族谱（家谱）编辑与排版软件 · 完全免费 · 完全离线</p>
+  <div class="pills">
+    <span class="pill">当前版本 <b>V4.10</b></span>
+    <span class="pill">2026-12-29 发布</span>
+    <span class="pill">Windows 10 / 11 64 位</span>
+    <span class="pill">安装包 16.3 MB</span>
+  </div>
+</header>
+
+<!-- ===== 下载区 ===== -->
+<div class="wrap">
+  <div class="download">
+    <p class="dl-title">下 载 最 新 版</p>
+    <a class="btn-main" href="https://github.com/csy40746132/lyzp/releases/latest/download/%e6%b5%81%e4%ba%91%e6%97%8f%e8%b0%b1_V4.10_%e5%ae%89%e8%a3%85%e5%8c%85.exe">
+      ⬇ 下载流云族谱 V4.10 安装包 <small>16.3 MB · Windows</small>
+    </a>
+    <div class="btn-row">
+      <a class="btn-sub" href="https://github.com/csy40746132/lyzp/releases/latest" target="_blank" rel="noopener">发布页<span>看全部版本与附件</span></a>
+      <a class="btn-sub" href="https://github.com/csy40746132/lyzp/releases/latest/download/%e6%b5%81%e4%ba%91%e6%97%8f%e8%b0%b1_V4.10_%e9%a1%b9%e7%9b%ae%e6%ba%90%e7%a0%81.zip">源码包<span>1.2 MB · 含服务端与打包脚本</span></a>
+      <a class="btn-sub" href="https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj" target="_blank" rel="noopener">网盘备用<span>提取码 dgjj</span></a>
+    </div>
+    <div class="meta">
+      文件名 <code>流云族谱_V4.10_安装包.exe</code>　大小 <code>17,039,872 字节</code><br>
+      SHA256 <code>01406EF25DF14A76617DE3B8B4E9F91E063F7FC37B6CAFD391DA9C2DF77D25BB</code>
+    </div>
+    <div class="tip">
+      GitHub 在国内有时打不开：先试网盘备用（提取码 <b>dgjj</b>）；也可以先登录 GitHub 再打开本页。三个入口拿到的都是同一个 V4.10 安装包。
+    </div>
+  </div>
+</div>
+
+<!-- ===== 这一版改了什么 ===== -->
+<section class="wrap">
+  <h2>这一版改了什么</h2>
+  <div class="card">
+    <div class="ver new">
+      <div class="tag">V4.10</div>
+      <div class="txt">
+        <b>世系表里「子女」「父母」姓名后的页码，改成两个勾选分开管，出厂都勾上。</b>
+        勾「子女」：<i>生子二：陈某某（第12页）、陈某某（第15页）</i>，每个子女名后各带自己那一页；勾「父母」：<i>父陈某某（第12页）、母王氏（第9页）</i>。
+        旧谱打开不改样——原来开关开着两项都开、关着两项都关，页码与版式一律照旧；两项都不勾时不再为算页码多排一遍，大谱出页更快。
+        <span class="date">2026-12-29</span>
+      </div>
+    </div>
+    <div class="ver">
+      <div class="tag">V4.09</div>
+      <div class="txt">
+        <b>字体可以选电脑里装的全部字体，换字后版面自动重排。</b>
+        字体下拉分「内置字体」与「本机字体」两组（本机实测识别 312 种，含方正、华文、汉仪、思源、阿里巴巴普惠体等）；换字后自动重测字宽、重排重分页。谱里按字体名保存，换台没装的电脑自动退回宋体，装好再打开即恢复。
+        <span class="date">2026-12-28</span>
+      </div>
+    </div>
+    <div class="ver">
+      <div class="tag">V4.08</div>
+      <div class="txt">
+        <b>版本号只认安装目录的 version.txt。</b>「检查更新」与版权说明不再把版本写死在脚本里，界面也不会出现空版本。
+        <span class="date">2026-12-24</span>
+      </div>
+    </div>
+    <div class="ver">
+      <div class="tag">V4.07</div>
+      <div class="txt">
+        <b>宝塔式、现代书籍式、牒记式世系图与世系表恢复正常显示。</b>修掉导出只剩一条边、竖排名讳叠字、套用版式方案画面不动等问题。
+        <span class="date">2026-12-23</span>
+      </div>
+    </div>
+    <p style="margin:16px 0 0;font-size:13.5px">逐版细节见 <a href="https://github.com/csy40746132/lyzp/blob/main/CHANGELOG.md" target="_blank" rel="noopener">版本记录</a>，源码改动见 <a href="https://github.com/csy40746132/lyzp/tree/main/docs" target="_blank" rel="noopener">各版源码说明</a>。</p>
+  </div>
+</section>
+
+<!-- ===== 它能做什么 ===== -->
+<section class="wrap">
+  <h2>它能做什么</h2>
+  <div class="grid">
+    <div class="feat"><b>录入世系</b><span>成员树按世代缩进，改动即时保存；支持造字、生僻字拼字、检查断链与性别。</span></div>
+    <div class="feat"><b>画世系图</b><span>苏式、欧式、宝塔式、现代书籍式；整图导出、分页导出，横排竖排随时切换。</span></div>
+    <div class="feat"><b>排世系表</b><span>苏式、宝塔式、现代书籍式、牒记式；可导出 PDF，也可按四栏导出 Excel。</span></div>
+    <div class="feat"><b>排成一本谱</b><span>封面、扉页、封底、文章、相册、余庆录各有独立设置，A4 单页或 A3 两栏，按装订顺序排。</span></div>
+    <div class="feat"><b>导出与导入</b><span>整谱导出 PDF / Word / Excel / 数据包；可导入 GEDCOM、CSV、Excel 及各谱牒软件数据。</span></div>
+    <div class="feat"><b>照片声音视频</b><span>每位成员可挂照片、录音、录像，改编号、重设编号、导入导出都不断链。</span></div>
+  </div>
+</section>
+
+<!-- ===== 安装 ===== -->
+<section class="wrap">
+  <h2>安装步骤</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>点上面的红色按钮下载 <code>流云族谱_V4.10_安装包.exe</code>（约 16 MB）。</li>
+      <li>双击运行，按向导逐步确认：欢迎 → 附加选项 → 安装位置 → 安装信息确认 → 安装进度 → 完成。</li>
+      <li>默认装到 <code>D:\liuyunsoft\lyzp</code>，可以自己改；桌面与开始菜单快捷方式由向导里的选项决定。</li>
+      <li>第一次启动会先弹「版权说明」，关掉就进入主界面。升级安装只覆盖程序文件，<code>bak</code> 里的设置、数据库和备份不会被删除。</li>
+    </ol>
+    <div class="tip" style="font-family:system-ui,sans-serif">安装包<b>不含任何族谱数据</b>：装好是空谱，需要自己新建或从旧谱导入。</div>
+  </div>
+</section>
+
+<!-- ===== 运行环境 ===== -->
+<section class="wrap">
+  <h2>运行环境</h2>
+  <div class="card">
+    <ul>
+      <li>Windows 10 / 11（64 位）为推荐环境，更老的系统未做完整验证。</li>
+      <li>系统里有 Microsoft Edge 或 Google Chrome（Win10/11 自带 Edge 即可）；程序用它开一个无地址栏的应用窗口。</li>
+      <li>不需要 .NET、Java、Python 等运行库，也不需要联网——断网照常用。</li>
+      <li>字体可选本机已装的全部字体，不随包携带字体文件。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 安装与排错 ===== -->
+<section class="wrap">
+  <h2>安装与排错</h2>
+  <div class="card">
+    <details open>
+      <summary>双击安装包没反应，或被杀毒软件拦下？</summary>
+      <p>本软件由个人独立制作、没有商业数字签名，个别安全软件会先报「未知程序」。选择「允许运行 / 仍要运行」即可。安装包 SHA256 见上方，可自行核对是否被篡改。</p>
+    </details>
+    <details>
+      <summary>装好打开是一片空白？</summary>
+      <p>多数是没装 Edge 或 Chrome，或系统里浏览器版本过旧。装一个 Microsoft Edge 再打开；仍空白就关掉程序，删掉 <code>安装目录\bak\liuyunpu.db</code> 之外的东西没用，请直接把安装目录的 <code>bak</code> 备份好后重装。</p>
+    </details>
+    <details>
+      <summary>升级会不会把谱弄丢？</summary>
+      <p>不会。安装、升级、卸载都不会动 <code>bak</code> 目录，数据库 <code>bak\liuyunpu.db</code> 与自动备份 <code>bak\备份\</code> 原样保留。仍建议定期用「数据 → 导出 → 完整备份」另存一份到 U 盘或网盘。</p>
+    </details>
+    <details>
+      <summary>想先看看界面再决定装不装？</summary>
+      <p>仓库里的 <code>src\流云族谱.html</code> 是单文件主源码，用浏览器直接打开就能试（数据存在浏览器里，正式修谱请用安装版）。</p>
+    </details>
+    <details>
+      <summary>换电脑怎么搬？</summary>
+      <p>新电脑装同一个版本，然后把旧电脑整个安装目录里的 <code>bak</code>、<code>sound</code>、<code>video</code> 三个文件夹盖过去即可。</p>
+    </details>
+    <details>
+      <summary>发现 bug 或想提建议？</summary>
+      <p>发邮件到 <a href="mailto:40746132@qq.com">40746132@qq.com</a>，写清软件版本、操作步骤和现象；也可以在 <a href="https://github.com/csy40746132/lyzp/issues" target="_blank" rel="noopener">Issues</a> 里留言。</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 源码 ===== -->
+<section class="wrap">
+  <h2>源码与许可</h2>
+  <div class="card">
+    <p>源码全部公开在 <a href="https://github.com/csy40746132/lyzp" target="_blank" rel="noopener">github.com/csy40746132/lyzp</a>：<code>src\流云族谱.html</code> 是单文件主源码，<code>server\</code> 是本地服务端（Python + SQLite），<code>installer\</code> 是安装包构建脚本。</p>
+    <p style="margin-bottom:0">软件免费使用、免费分发，可自行修改；按现状提供，作者不对使用结果承担责任。完整条款见 <a href="https://github.com/csy40746132/lyzp/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>。</p>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="wrap">
+  <b>流云族谱</b> V4.10 · 制作人 陈流云 · <a href="mailto:40746132@qq.com">40746132@qq.com</a><span class="seal">免费使用</span><br>
+  本页随仓库一起发布，版本更新时同步更新；仅供下载与了解软件之用。
+</footer>
+
+</body>
+</html>
