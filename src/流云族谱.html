@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2412">
-<title>流云族谱 V4.11 · 免费族谱编辑系统</title>
+<title>流云族谱 V4.12 · 免费族谱编辑系统</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhMjQxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM5YTRhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzI2YTM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjM3IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI0LjUiIHk9IjQuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGM5YTgiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjgyIi8+CiAgPHBhdGggZD0iTTIwIDEwdjEzIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDE0LjVMMTIuNSAxMC44TTIwIDE4TDI3LjUgMTIuOCIgc3Ryb2tlPSIjZmZmM2RmIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iOS4yIiByPSIxLjgiIGZpbGw9IiNmZmZhZjAiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMTAuNyIgcj0iMS41IiBmaWxsPSIjZjhkY2I4Ii8+CiAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjEyLjUiIHI9IjEuNSIgZmlsbD0iI2Y4ZGNiOCIvPgogIDxwYXRoIGQ9Ik0xMC41IDI0LjVxNC41IDMuMiA5LjUgMy4ydDkuNS0zLjJNMTAuNSAyNC41djQuNnE0LjUgMi45IDkuNSAyLjl0OS41LTIuOXYtNC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTIwIDI3Ljd2My44IiBzdHJva2U9IiNmOGRjYjgiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTguNSA3LjJxMy42LTIuNCA3LjItLjhNMjcuNSAzM3EzLjItMS43IDUuMi4yIiBzdHJva2U9IiNlM2E4NmEiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOSIvPgo8L3N2Zz4=">
 <style>
 :root{
@@ -3621,6 +3621,15 @@ const CSV_SYN = {
   title: ['职称', '技术职称', '专业技术职称', 'jobtitle'],
   duty: ['单位职务', '工作单位及职务', '单位及职务'],
   honor: ['荣誉', '荣誉称号', '获奖', 'honor', 'honour'],
+  /* V4.12：本软件导出的「编号型」列过去没有同义词，导回来时这 7 列全是红的、默认不导入，
+     父子/母子/配偶只能靠姓名猜，遇到同名或世代错乱就会断链——这里补齐，按编号直连 */
+  fatherNo: ['父亲编号', '父编号', '父亲成员编号', '父亲序号', 'fatherno', 'father no', 'fatherid'],
+  motherNo: ['母亲成员编号', '母亲编号', '母编号', '母亲序号', 'motherno', 'mother no', 'motherid'],
+  spouseNoList: ['配偶成员编号列表', '配偶编号列表', '配偶成员编号', '配偶编号', '配偶序号列表', 'spousenos', 'spouse nos', 'spouseids'],
+  spouseRelType: ['配偶关系类型', '配偶关系', '婚姻关系类型', 'spousereltype', 'spouse rel type'],
+  otherKin: ['其他亲属关系', '其它亲属关系', '其他亲属', 'otherkin', 'other kin'],
+  photoNo: ['成员照片编号', '照片编号', 'photonumber', 'photono', 'photo no'],
+  photoAddr: ['成员主照片地址', '主照片地址', '照片地址', 'photoaddr', 'photo address'],
   branch: ['支派', '分支', '房', '房份', 'branch']
 };
 function normFieldKey(v) {
@@ -3634,8 +3643,20 @@ function mapCsvHeader(header) {
   const map = {};
   const usedCols = new Set();
   const builtin = [];
-  Object.keys(CSV_SYN).forEach(f => {
-    const keys = CSV_SYN[f].concat([String(fieldName(f, CSV_SYN[f][0]) || '')]).map(normFieldKey).filter(Boolean);
+  /* V4.12：同义表没列到的系统字段也要参与匹配——直接用「字段默认中文名」当匹配词，
+     保证本软件自己导出的表头（父亲编号 / 母亲成员编号 / 配偶成员编号列表 / 成员照片编号……）
+     导回来时全部认得，不再出现「同名却匹配不上」。
+     photo 是文件型字段，CSV 里只有文件名，不参与自动对应，避免误建空照片。 */
+  const keyList = Object.keys(CSV_SYN);
+  (typeof IMPORT_FIELD_KEYS !== 'undefined' ? IMPORT_FIELD_KEYS : []).forEach(k => { if (keyList.indexOf(k) < 0) keyList.push(k); });
+  keyList.forEach(f => {
+    if (f === 'photo') return;
+    const words = (CSV_SYN[f] || []).slice();
+    let lbl = '';
+    try { lbl = String(fieldName(f, '') || '').trim(); } catch (e) { lbl = ''; }
+    if (lbl && lbl !== f) words.push(lbl);
+    const keys = words.map(normFieldKey).filter(Boolean);
+    if (!keys.length) return;
     builtin.push({ f, keys, order: builtin.length });
   });
   const custom = customFields().map(cf => ({
@@ -3844,6 +3865,10 @@ function personsFromRows(rows, map) {
        模板里不填世代也能排出正确的世系，不必手工一世一世补 */
     p._genGiven = !!get(r, 'gen');
     p._fName = get(r, 'father'); p._mName = get(r, 'mother'); p._sName = get(r, 'spouse'); p._sTypeText = get(r, 'spouseType'); p._branchName = get(r, 'branch');
+    /* V4.12：同时记住「编号」型的父母、配偶引用——同名的人可以按编号精确挂接，
+       不必再靠世代±1 猜父辈，世代写错也不会把整支人断开 */
+    p._fNo = get(r, 'fatherNo'); p._mNo = get(r, 'motherNo');
+    p._sNos = get(r, 'spouseNoList'); p._sRelTypeText = get(r, 'spouseRelType');
     const bn = p._branchName ? branchByName(p._branchName) : null;
     if (bn) p.branchId = bn.id;
     const extra = {};
@@ -3987,6 +4012,7 @@ function importPersons(rawList, opts) {
       gen: genToNum(p.gen) + (Number(o.genOffset) || 0)
     });
     delete np._fName; delete np._mName; delete np._sName; delete np._sTypeText; delete np._branchName; delete np._genGiven;
+    delete np._fNo; delete np._mNo; delete np._sNos; delete np._sRelTypeText;
     idMap.set(rawId, nid);
     created.push({ np, rp: p });
   });
@@ -4016,6 +4042,63 @@ function importPersons(rawList, opts) {
   normalizeGenScale();
   return { idMap, created: list };
 }
+/* V4.12：按「编号」挂接亲属——本软件导出的 CSV/Excel 带 父亲编号 / 母亲成员编号 / 配偶成员编号列表，
+   同名成员（如多个「*失攷」「云祥」）也只有编号能分清；世代列写错也不影响挂接。
+   返回挂上的条数，供导入完成后回报。 */
+function linkByRefs(rawList) {
+  const list = rawList || [];
+  const clean = v => String(v == null ? '' : v).trim().replace(/[（(][^）)]*[）)]\s*$/g, '').trim();
+  const byNo = new Map();
+  list.forEach(p => {
+    const k = clean(p.no);
+    if (!k) return;
+    if (!byNo.has(k)) byNo.set(k, []);
+    byNo.get(k).push(p);
+  });
+  const splitNos = v => String(v == null ? '' : v).split(/[、,，;；|/\s]+/).map(clean).filter(Boolean);
+  const find = (no, selfId) => {
+    const arr = byNo.get(clean(no)) || [];
+    return arr.find(x => x.id !== selfId) || null;
+  };
+  let hit = 0;
+  list.forEach(p => {
+    if (p._fNo) {
+      const f = find(p._fNo, p.id);
+      if (f && f.id !== p.id) {
+        if (p.fatherId !== f.id) hit++;
+        p.fatherId = f.id;
+        if (f.childIds.indexOf(p.id) < 0) f.childIds.push(p.id);
+      }
+    }
+    if (p._mNo) {
+      const m = find(p._mNo, p.id);
+      if (m && m.id !== p.id) {
+        if (p.motherId !== m.id) hit++;
+        p.motherId = m.id;
+        if (m.childIds.indexOf(p.id) < 0) m.childIds.push(p.id);
+      }
+    }
+    const sNos = splitNos(p._sNos);
+    if (sNos.length) {
+      const types = splitNos(p._sRelTypeText.replace(/[（(][^）)]*[）)]/g, ''));
+      sNos.forEach((no, i) => {
+        const sp = find(no, p.id);
+        if (!sp || sp.id === p.id) return;
+        if (p.spouseIds.indexOf(sp.id) < 0) { p.spouseIds.push(sp.id); hit++; }
+        if (sp.spouseIds.indexOf(p.id) < 0) sp.spouseIds.push(p.id);
+        /* 配偶关系类型按顺序回填（原配 / 继配 / 侧室……），对方也写同一类型 */
+        const t = types[i] || '';
+        if (t) {
+          p.spouseTypes = p.spouseTypes || {};
+          if (!p.spouseTypes[sp.id]) p.spouseTypes[sp.id] = t;
+          sp.spouseTypes = sp.spouseTypes || {};
+          if (!sp.spouseTypes[p.id]) sp.spouseTypes[p.id] = t;
+        }
+      });
+    }
+  });
+  return hit;
+}
 function linkByName(rawList) {
   // CSV 中的父/母/配偶按姓名匹配：优先同批次，其次全库
   const norm = s => String(s == null ? '' : s).replace(/[\s　]/g, '').trim();
@@ -4032,16 +4115,40 @@ function linkByName(rawList) {
   rawList.forEach(p => {
     pushAlias(p.name, p); pushAlias(pname(p), p); pushAlias(givenName(p), p);
   });
-  const findCand = (names, gen, selfId) => {
+  /* V4.12：世代不再作为硬门槛。旧版要求候选人世代正好等于「本人-1」，
+     源表某一行的世代写错（如锡光 11 世而其父为 1 世），父子就整支挂不上，
+     世系图只画得出始祖一脉，看起来像「几十人只剩几个」。
+     现在按「同世代 → 世代最接近 → 任一」逐级放宽；同名多人且难分先后时不猜，留给编号列。 */
+  const pickByGen = (arr, gen, dir) => {
+    if (!arr.length) return null;
+    if (gen == null) return arr.length === 1 ? arr[0] : null;
+    const scored = arr.map(p => {
+      let d = Math.abs((p.gen || 1) - gen);
+      /* 父辈必须比本人长一辈，子辈方向相反：世代明显不合的往后排 */
+      if (dir < 0 && (p.gen || 1) >= gen + 1) d += 50;
+      if (dir > 0 && (p.gen || 1) <= gen) d += 50;
+      return { p, d };
+    }).sort((a, b) => a.d - b.d);
+    if (scored.length === 1) return scored[0].p;
+    if (scored[0].d < scored[1].d) return scored[0].p;   /* 世代最近者唯一 → 认定 */
+    return null;                                          /* 同等接近 → 不猜 */
+  };
+  const findCand = (names, gen, selfId, dir) => {
     for (const rawName of splitRefs(names)) {
       const name = norm(rawName);
       if (!name) continue;
-      const pool = (batch.get(name) || []).filter(p => p.id !== selfId && (gen == null || p.gen === gen));
-      if (pool.length) return pool[0];
+      const poolAll = (batch.get(name) || []).filter(p => p.id !== selfId);
+      if (poolAll.length) {
+        const exact = gen == null ? poolAll : poolAll.filter(p => p.gen === gen);
+        const hit = pickByGen(exact.length ? exact : poolAll, gen, dir);
+        if (hit) return hit;
+        if (poolAll.length === 1) return poolAll[0];
+        continue;                       /* 同名多人且分不清：不硬认，避免串支 */
+      }
       const cands = byName(name).filter(p => p.id !== selfId && (gen == null || Math.abs((p.gen || 0) - gen) <= 1));
-      if (cands.length) return cands[0];
+      if (cands.length === 1) return cands[0];
       const all = byName(name).filter(p => p.id !== selfId);
-      if (all.length) return all[0];
+      if (all.length === 1) return all[0];
     }
     return null;
   };
@@ -4049,12 +4156,17 @@ function linkByName(rawList) {
     /* 世代列空着的人（_genGiven 为 false）不再拿 p.gen-1 去卡候选人，
        否则所有人都是 1 世时父子永远配不上；按姓名先挂上，再按父链补世代 */
     const upGen = p._genGiven ? p.gen - 1 : null;
-    const f = findCand(p._fName, upGen, p.id);
-    if (f && f.id !== p.id) { p.fatherId = f.id; if (!f.childIds.includes(p.id)) f.childIds.push(p.id); }
-    const m = findCand(p._mName, upGen, p.id);
-    if (m && m.id !== p.id) { p.motherId = m.id; if (!m.childIds.includes(p.id)) m.childIds.push(p.id); }
+    /* 已经按编号挂上的父子/母子不再让姓名覆盖（编号优先） */
+    if (!p.fatherId) {
+      const f = findCand(p._fName, upGen, p.id, -1);
+      if (f && f.id !== p.id) { p.fatherId = f.id; if (!f.childIds.includes(p.id)) f.childIds.push(p.id); }
+    }
+    if (!p.motherId) {
+      const m = findCand(p._mName, upGen, p.id, -1);
+      if (m && m.id !== p.id) { p.motherId = m.id; if (!m.childIds.includes(p.id)) m.childIds.push(p.id); }
+    }
     splitRefs(p._sName).forEach(rawSpouse => {
-      const sp = findCand(rawSpouse, p._genGiven ? p.gen : null, p.id);
+      const sp = findCand(rawSpouse, p._genGiven ? p.gen : null, p.id, 0);
       if (sp && sp.id !== p.id && !p.spouseIds.includes(sp.id)) { p.spouseIds.push(sp.id); if (!sp.spouseIds.includes(p.id)) sp.spouseIds.push(p.id); }
     });
     /* CSV 的“婚配类型”列形如“李氏=原配；王氏=继配”，配偶匹配完成后按姓名回填 */
@@ -4105,6 +4217,46 @@ function inferBlankGenerations(list) {
   };
   (list || []).forEach(p => resolve(p, new Set()));
   return list;
+}
+/* V4.12：世代自相矛盾的修正。外部表常见的两种错：
+   ① 某人的世代明显偏深（锡光记 11 世，父亲维桑 1 世，子女却是 3 世）；
+   ② 某人的世代不比父亲大。
+   做法：从无父无母的人出发自上而下推「应有世代」＝父（或母）+1，
+   只在「比父辈浅」或「比自己的子女还深」这两种真矛盾处才改，本来顺的世代一律不动。 */
+function repairGenerations(list) {
+  const arr = (list || []).filter(Boolean);
+  if (!arr.length) return 0;
+  const byId = new Map(arr.map(p => [p.id, p]));
+  const kids = new Map();
+  arr.forEach(p => [p.fatherId, p.motherId].forEach(fid => {
+    if (!fid || !byId.has(fid)) return;
+    if (!kids.has(fid)) kids.set(fid, []);
+    kids.get(fid).push(p);
+  }));
+  const want = new Map();
+  const seen = new Set();
+  const roots = arr.filter(p => !(p.fatherId && byId.has(p.fatherId)) && !(p.motherId && byId.has(p.motherId)));
+  const q = [];
+  roots.forEach(r => { want.set(r.id, r.gen || 1); q.push(r); seen.add(r.id); });
+  let fixed = 0;
+  while (q.length) {
+    const p = q.shift();
+    const pg = want.get(p.id) || p.gen || 1;
+    (kids.get(p.id) || []).forEach(k => {
+      if (seen.has(k.id)) return;
+      seen.add(k.id);
+      const expect = pg + 1;
+      const kGen = k.gen || 1;
+      const kk = (kids.get(k.id) || []).map(x => x.gen || 1);
+      const tooShallow = kGen <= pg;
+      const tooDeep = kk.length > 0 && Math.min.apply(null, kk) <= kGen;
+      const g = (tooShallow || tooDeep) ? expect : kGen;
+      if (g !== k.gen) { k.gen = g; fixed++; }
+      want.set(k.id, g);
+      q.push(k);
+    });
+  }
+  return fixed;
 }
 
 /* 合修：把另一部谱的始祖挂到指定编号成员名下 */
@@ -9636,12 +9788,11 @@ function drawTreeEuFrame(ctx, lay, ox, oy, lineColor, lw) {
 }
 
 /* 欧式「世代分格」：每一代带的上沿拉一道横线，诸世自成格，读谱如读表 */
-function drawTreeGenRules(ctx, model, st) {
+function drawTreeGenRules(ctx, model, st, view, view2) {
   const t = (st && st.tree) || {};
   if (!model || !model.nodes || !model.nodes.length) return;
-  /* V3.83：右起左排时世代带在版心右端，格线一律向左延到版心边，才读得成「格」；
-     V3.85：苏式竖排的世代带仍在左端，格线反向，向右延到版心边 */
-  const rtl = t.orderDir === 'rtl' && !treeIsSu(st);
+  /* V4.12：设置里把「世代分格线」关掉的，这里一律不画 */
+  if (t.genRules === 0 || t.genRules === false) return;
   let x0 = 1e9, x1 = -1e9;
   const tops = new Map();
   model.nodes.forEach(n => {
@@ -9651,22 +9802,26 @@ function drawTreeGenRules(ctx, model, st) {
   });
   if (x0 > x1) return;
   const ds = Array.from(tops.keys()).sort((a, b) => a - b);
-  if (ds.length < 2) return;
+  if (!ds.length) return;
+  /* V4.12：格线按「当前页的版心」拉满左右两端。
+     旧版只按本页人物的墨迹左右各外扩 55mm/12mm，一页人物少时线就在半空收住，
+     分页、A3 两栏拼版后看着像断线；现在按页窗口（view..view2）从版心左沿画到右沿。 */
+  const L = (view && isFinite(view.x)) ? view.x : Math.max(0, x0 - 3);
+  const R = (view2 && isFinite(view2.x)) ? view2.x : x1 + 55;
+  if (!(R > L)) return;
   ctx.save();
   /* 格线用灰墨细线：只作「世代分格」的界，不与世系线争墨色 */
   ctx.strokeStyle = '#8a8275';
   ctx.lineWidth = 0.22;
   ctx.beginPath();
-  ds.slice(1).forEach(d => {
+  ds.forEach(d => {
+    /* 第一世带的上沿不画（会压住章节标题）；其余每一代带的上沿都画，
+       分页后接着排的那一页，首代也有格线，翻开是完整的「格」 */
+    if (d <= 0) return;
     const yy = tops.get(d) - 1.3;
     if (!(yy > 0)) return;
-    if (rtl) {
-      ctx.moveTo(x0 - 55, yy);          // 左侧留到版心边（右起左排）
-      ctx.lineTo(x1 + 12, yy);          // 右侧直抵世代带（图块右缘截住）
-    } else {
-      ctx.moveTo(Math.max(0, x0 - 3), yy);
-      ctx.lineTo(x1 + 55, yy);          // 右侧留到版心边，读起来才是「格」而非断线
-    }
+    ctx.moveTo(L + 0.2, yy);
+    ctx.lineTo(R - 0.2, yy);
   });
   ctx.stroke();
   ctx.restore();
@@ -9697,7 +9852,7 @@ function drawTreeBook(ctx, model, settings, view, view2, lod) {
   ctx.lineWidth = lwUse;
   /* V3.99：世代分格横线是欧式（欧阳氏谱图横行体）的笔法，只在欧式世系图出现；
      苏式世系图改回纯垂珠体，不再拉那条贯通版心的横线 */
-  if (treeIsOu(st)) drawTreeGenRules(ctx, model, st);
+  if (treeIsOu(st)) drawTreeGenRules(ctx, model, st, view, view2);
   const inView = n => (!view || !view2) ? true
     : (n.y >= view.y - 0.2 && n.y + n.h <= view2.y + 0.2 && treeNodeX0(n) >= view.x - 0.2 && treeNodeX1(n) <= view2.x + 0.2);
   const nm = treeEl(st, 'name', 'export');
@@ -17633,7 +17788,50 @@ function importRelationText(list) {
   if (s) bits.push('配偶 ' + s);
   return bits.length ? '（自动挂接 ' + bits.join('、') + '）' : '';
 }
+/* V4.12：世代校正与「断链」提示——世系图按始祖一脉绘制，
+   支脉没接上时画面上就只剩几个人，必须明说，别让人以为数据丢了 */
+function importGenFixNote(n) { return n > 0 ? '，并按父子链校正 ' + n + ' 处世代矛盾' : ''; }
+function importRootNote(list) {
+  const arr = (list || []).filter(Boolean);
+  if (arr.length < 2) return '';
+  const byId = new Map(arr.map(p => [p.id, p]));
+  const cands = arr.filter(p => !p.fatherId && !p.motherId);
+  if (cands.length < 2) return '';
+  /* 始祖：无父无母者里世代最早、后人最多、男性优先 */
+  const root = cands.slice().sort((a, b) => ((a.gen || 1) - (b.gen || 1))
+    || ((b.childIds || []).length - (a.childIds || []).length)
+    || ((a.sex === 'M' ? 0 : 1) - (b.sex === 'M' ? 0 : 1)))[0];
+  if (!root) return '';
+  /* 沿「本人与配偶的子女」向下走，口径同世系图（夫妻双方的 childIds 都算） */
+  const reach = new Set([root.id]);
+  const q = [root];
+  while (q.length) {
+    const p = q.shift();
+    const ids = (p.childIds || []).slice();
+    (p.spouseIds || []).map(s => byId.get(s)).filter(Boolean).forEach(sp => {
+      (sp.childIds || []).forEach(id => { if (ids.indexOf(id) < 0) ids.push(id); });
+    });
+    ids.forEach(id => { const k = byId.get(id); if (k && !reach.has(id)) { reach.add(id); q.push(k); } });
+  }
+  const spouseOfReach = new Set();
+  reach.forEach(id => { const p = byId.get(id); if (p) (p.spouseIds || []).forEach(s => spouseOfReach.add(s)); });
+  const lost = arr.filter(p => !reach.has(p.id) && !spouseOfReach.has(p.id));
+  if (!lost.length) return '';
+  const names = lost.slice(0, 3).map(p => pname(p) || p.name).filter(Boolean).join('、');
+  return '；其中 ' + lost.length + ' 人未接入始祖一脉' + (names ? '（' + names + (lost.length > 3 ? '…' : '') + '）' : '')
+    + '，世系图暂画不到，可在「成员 → 检查断链」里查看';
+}
 /* CSV / Excel 共用一套「读表→核对→建人」流程 */
+/* V4.12：读表后的统一预处理——先按编号直连，再按姓名兜底，最后校正世代矛盾。
+   顺序不能反：编号是唯一的，姓名可能同名；世代只用来在同名里挑人，校正放在挂接之后。 */
+function prepareImportedPersons(rows, map) {
+  const persons = personsFromRows(rows, map);
+  const byRef = linkByRefs(persons);
+  linkByName(persons);
+  inferBlankGenerations(persons);
+  const genFixed = repairGenerations(persons);
+  return { persons, byRef, genFixed };
+}
 function runCsvImport(file) {
   return (async () => {
     const txt = await readTextFileSmart(file);
@@ -17641,16 +17839,15 @@ function runCsvImport(file) {
     if (rows.length < 2) { toast('CSV 内容过少：至少要有表头行和一行成员'); return; }
     return reviewCsvImport(rows, 'CSV', map => {
       if (map.name === undefined) { toast('未识别到「姓名」列，请检查表头'); return; }
-      const persons = personsFromRows(rows, map);
-      linkByName(persons);
-      inferBlankGenerations(persons);
-      const rel = importRelationText(persons);
+      const prep = prepareImportedPersons(rows, map);
+      const persons = prep.persons;
+      const rel = importRelationText(persons) + importGenFixNote(prep.genFixed);
       return confirmImport(persons.length, 'CSV（识别列：' + Object.keys(map).length + '）', async (bid) => {
         importPersons(persons, { branchId: bid });
         rebuildDoc(); renderNav(); renderView();
         const saved = await flushSaveNow();
         if (!saved) throw new Error('数据未能写入本地存储');
-        toast('已生成 ' + fmt(persons.length) + ' 位成员' + rel);
+        toast('已生成 ' + fmt(persons.length) + ' 位成员' + rel + importRootNote(persons));
       });
     });
   })();
@@ -17663,16 +17860,15 @@ function runXlsxImport(file) {
     if (rows.length < 2) { toast('Excel 内容过少：至少要有表头行和一行成员'); return; }
     return reviewCsvImport(rows, 'Excel', map => {
       if (map.name === undefined) { toast('未识别到「姓名」列，请检查表头'); return; }
-      const persons = personsFromRows(rows, map);
-      linkByName(persons);
-      inferBlankGenerations(persons);
-      const rel = importRelationText(persons);
+      const prep = prepareImportedPersons(rows, map);
+      const persons = prep.persons;
+      const rel = importRelationText(persons) + importGenFixNote(prep.genFixed);
       return confirmImport(persons.length, 'Excel', async (bid) => {
         importPersons(persons, { branchId: bid });
         rebuildDoc(); renderNav(); renderView();
         const saved = await flushSaveNow();
         if (!saved) throw new Error('数据未能写入本地存储');
-        toast('已生成 ' + fmt(persons.length) + ' 位成员' + rel);
+        toast('已生成 ' + fmt(persons.length) + ' 位成员' + rel + importRootNote(persons));
       });
     });
   })();
@@ -18140,10 +18336,10 @@ function importBranchFlow() {
     } else if (ext === 'csv') {
       const rows = parseCSV(await f.text());
       if (rows.length < 2) return toast('CSV 内容过少');
-      persons = personsFromRows(rows, mapCsvHeader(rows[0]));
+      persons = prepareImportedPersons(rows, mapCsvHeader(rows[0])).persons;
     } else if (ext === 'xlsx') {
       const rows = await readXlsx(f);
-      persons = personsFromRows(rows, mapCsvHeader(rows[0]));
+      persons = prepareImportedPersons(rows, mapCsvHeader(rows[0])).persons;
     } else { toast('不支持的文件类型'); return; }
     modal('导入分支',
       '<div style="line-height:2">识别到 <b>' + fmt(persons.length) + '</b> 人。</div>' +
@@ -19973,6 +20169,7 @@ function openHelp() {
     '「流云族谱数据包（.zip）」默认打包全谱文字、表格、图片、声音与视频，可按类别取消；包内为 family_data.json、photos/、audio/、video/ 与 readme.txt，文件名一律用英文，方便其它软件读取，可完整还原（声音视频会自动回到程序目录的 sound\\ 与 video\\）。' +
     '页数超过 1200 时自动按卷拆分下载，超过 2000 页自动降低清晰度以保证速度。GEDCOM 与 CSV 可回灌到市面常见族谱软件，备份 .json 含全部人员、版块与设置。</p>' +
     '<p><b>导出范围（V3.40）</b>：导出弹窗「导出范围」里可把世系图、世系表分别限定为「第一世至第 N 世」，超出的世代不建节点、不排版、不占页，也不计入目录与页码。范围一经选定即记住，之后无论是整谱预览、世系分页导出、世系表分页导出还是「世系 → 出图」，都默认沿用同一范围；「出图」会先弹出范围确认并按该范围裁图，导出完成的提示里会注明止于第几世。要恢复全谱，在各范围框里选「全部（至第 N 世）」即可。</p>' +
+'<p><b>V4.12 导入不再丢人：本软件导出的 CSV/Excel 字段全部自动对应，亲属按编号直连</b>：<br>① <b>同名字段全认得了</b>——「父亲编号 / 母亲成员编号 / 配偶成员编号列表 / 配偶关系类型 / 其他亲属关系 / 成员照片编号 / 成员主照片地址」这些本软件自己导出的列，过去没有同义词、导入核对时整列标红并默认不导入，现在逐一自动对应；表头只要和系统字段同名（含各字段在「字段名称」里改过的名字），一律自动匹配，不再需要手工挑字段；<br>② <b>亲属按编号直连</b>——表里带编号的，父、母、配偶直接按编号挂接，同名成员（多个「*失攷」「云祥」）也能分清，不再靠姓名猜；按编号挂上的关系不会被姓名匹配覆盖；<br>③ <b>世代写错也断不了支</b>——过去按姓名找父辈时要求「世代正好比本人小一世」，源表某一行世代写错（如始祖之子记成 11 世），整支就挂不上，世系图只画得出始祖一脉，看着像「几十人只剩几个」；现在按「同世代 → 世代最接近 → 任一」逐级放宽，同名多人又分不清时宁可不猜，交给编号；<br>④ <b>世代矛盾自动校正</b>——导入时按父子链自上而下核一遍，只在「比父辈浅」「比自己的子女还深」这两种明显矛盾处改正，本来正确的世代一律不动，导入提示里会写明校正了几处；<br>⑤ <b>漏人会说清</b>——导入完成后若仍有人接不到始祖一脉，提示里直接报出人数与姓名，并指向「成员 → 检查断链」，不再让人对着少了一半的世系图猜；<br>⑥ <b>其它导入格式复核</b>——GEDCOM、青简谱、族脉网、云码宗谱、Gramps 一直按 FAMC / father_uuid / member_id 等编号关联，不走姓名匹配，不受此问题影响；「导入分支」里的 CSV / Excel 也一并接上编号关联与世代校正；<br>⑦ <b>欧式世代分格线贯通</b>——世系图选欧式时，每代带上沿那道横线过去只按本页人物墨迹左右各外扩 55mm，一页人少就在半空收住、分页后像断线，现在按当前页版心从左边线一直画到右边线，接着排的下一页首代也有格线；「世系图 → 设置」里取消「世代分格线」即不再画。</p>' +
 '<p><b>V4.11 检查更新真正联网：自动核对 GitHub 上的最新版本，给出三个国内可达的下载地址</b>：<br>① <b>自动检查</b>——每次开谱后悄悄读一次作者仓库里的版本清单（距上次检查超过 6 小时才读），发现比你新的版本才弹窗，列出「当前版本 / 最新版本 / 发布日期 / 更新说明」；<br>② <b>手动检查</b>——「帮助 → 检查更新」立即核对：有新版本给更新说明，没有就明说「已是最新版本」；断网或访问不了 GitHub 时，直接把三个下载地址摆出来，不再让你自己去猜；<br>③ <b>三个下载地址</b>——GitHub 发布页（官方）、百度网盘（国内备用，提取码 y22b）、夸克网盘（国内备用，提取码 dgjj），弹窗里逐个可点；帮助菜单另加「下载地址」一项，随时可查；<br>④ <b>镜像顺序</b>——清单先读 jsDelivr 国内镜像，再读 GitHub 原始地址，最后读安装目录自带的清单，任何一环不通就自动换下一个；<br>⑤ <b>不打扰</b>——同一版本只提示一次，点「此版本不再提示」后该版本不再弹；读不到清单就安静跳过，绝不误报、不影响开谱；<br>⑥ <b>覆盖安装不丢数据</b>——下载安装包双击覆盖即可，族谱数据在安装目录 bak 里，安装、升级都保留。</p>' +
 '<p><b>V4.10「子女」「父母」页码分开管，默认都标</b>：<br>① <b>拆成两个勾选</b>——「世系表 → 设置」里原「子女、父母姓名后标注所在页码」一个开关，拆成「子女」「父母」两项，各管各的；出厂两项都勾选，打开谱就能看到页码，不想标哪一项就把那一项取消；<br>② <b>子女</b>——“生子二：陈某某（第12页）、陈某某（第15页）”，每个子女名后各带自己所在页；<br>③ <b>父母</b>——“父陈某某（第12页）”“母王氏（第9页）”，按父母各自所在页标注；<br>④ <b>老谱不改样</b>——旧谱里原来那个开关开着，升级后两项都开着，版式与页码不变；原来是关着的，两项都关，仍然不带页码；<br>⑤ <b>省排版</b>——两项都取消后，整部世系表不再为算页码多排一遍，大谱出页更快。</p>' +
 
