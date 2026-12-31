@@ -49,10 +49,10 @@ Windows 桌面版 · 当前版本 <b>V4.10</b>（2026-12-29）
 
 | 下载方式 | 地址 | 说明 |
 | --- | --- | --- |
-| 最新版（发布页） | <https://github.com/csy40746132/lyzp/releases/latest> | 点 `流云族谱_V4.10_安装包.exe` 直接下载，另附源码包 |
+| 最新版（发布页） | <https://github.com/csy40746132/lyzp/releases/latest> | 点 `liuyun-zupu-V4.10-setup.exe` 直接下载，另附源码包（GitHub 附件不支持中文名，此文件即流云族谱 V4.10 安装包） |
 | 图文下载页 | <https://csy40746132.github.io/lyzp/> | 版本说明、安装步骤、常见问题一页看完 |
 | 网盘备用 | <https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj> | 提取码 `dgjj`，GitHub 打不开时用这个 |
-| 仓库内文件 | [`release/流云族谱_V4.10_安装包.exe`](release/流云族谱_V4.10_安装包.exe) | 约 16.3 MB，需先点 `Download` |
+| 仓库内文件 | [`release/流云族谱_V4.10_安装包.exe`](release/流云族谱_V4.10_安装包.exe) | 约 16.3 MB，中文文件名，需先点 `Download` |
 
 安装步骤：
 
