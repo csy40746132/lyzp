@@ -4,11 +4,12 @@
 
 <p align="center">
 一个完全开源、完全免费的中文族谱（家谱）编辑与排版软件<br>
-Windows 桌面版 · 当前版本 <b>V4.10</b>（2026-12-29）
+Windows 桌面版 · 当前版本 <b>V4.11</b>（2026-12-31）
 </p>
 
 <p align="center">
-<b>⬇ 下载最新版安装包：<a href="https://github.com/csy40746132/lyzp/releases/latest">releases/latest</a> ｜ <a href="https://csy40746132.github.io/lyzp/">图文下载页</a> ｜ <a href="https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj">网盘备用（密码 dgjj）</a></b>
+<b>⬇ 下载最新版安装包：<a href="https://github.com/csy40746132/lyzp/releases/latest">releases/latest</a> ｜ <a href="https://csy40746132.github.io/lyzp/">图文下载页</a></b><br>
+<b>国内备用：<a href="https://pan.baidu.com/s/1JgkPfynuJVRzieJkRUcr7A?pwd=y22b">百度网盘（提取码 y22b）</a> ｜ <a href="https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj">夸克网盘（密码 dgjj）</a></b>
 </p>
 
 ---
@@ -49,10 +50,13 @@ Windows 桌面版 · 当前版本 <b>V4.10</b>（2026-12-29）
 
 | 下载方式 | 地址 | 说明 |
 | --- | --- | --- |
-| 最新版（发布页） | <https://github.com/csy40746132/lyzp/releases/latest> | 点 `liuyun-zupu-V4.10-setup.exe` 直接下载，另附源码包（GitHub 附件不支持中文名，此文件即流云族谱 V4.10 安装包） |
+| 最新版（发布页） | <https://github.com/csy40746132/lyzp/releases/latest> | 点 `liuyun-zupu-V4.11-setup.exe` 直接下载，另附源码包（GitHub 附件不支持中文名，此文件即流云族谱 V4.11 安装包） |
 | 图文下载页 | <https://csy40746132.github.io/lyzp/> | 版本说明、安装步骤、常见问题一页看完 |
-| 网盘备用 | <https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj> | 提取码 `dgjj`，GitHub 打不开时用这个 |
-| 仓库内文件 | [`release/流云族谱_V4.10_安装包.exe`](release/流云族谱_V4.10_安装包.exe) | 约 16.3 MB，中文文件名，需先点 `Download` |
+| **百度网盘**（国内备用） | <https://pan.baidu.com/s/1JgkPfynuJVRzieJkRUcr7A?pwd=y22b> | 提取码 `y22b`，GitHub 打不开时用这个 |
+| **夸克网盘**（国内备用，与软件内「检查更新」页同一地址） | <https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj> | 提取码 `dgjj`，另一个国内备用入口 |
+| 仓库内文件 | [`release/流云族谱_V4.11_安装包.exe`](release/流云族谱_V4.11_安装包.exe) | 约 16.3 MB，中文文件名，需先点 `Download` |
+
+> 两个网盘都是同一份 V4.11 安装包，随版本更新替换文件、链接保持不变；网盘失效时以发布页为准。
 
 安装步骤：
 
@@ -98,7 +102,8 @@ Windows 桌面版 · 当前版本 <b>V4.10</b>（2026-12-29）
 | --- | --- |
 | `src/流云族谱.html` | **主源码**：单文件，含全部界面、样式与脚本（约 4 MB） |
 | `src/version.txt` | 版本号唯一来源，程序启动时读取 |
-| `src/update清单_4.10.txt` | 「检查更新」用的更新清单 |
+| `src/update.json` | **联网更新清单**：「检查更新」优先读它（jsDelivr 镜像 / GitHub 原始地址），含版本号、发布日期、三处下载地址与更新说明 |
+| `src/update清单_4.11.txt` | 随包携带的纯文本清单（离线兜底，装成后即安装目录的 `update.txt`） |
 | `server/` | 本地服务端（Python + SQLite）：`lyp_app.py` 启动器、`lyp_db.py` 数据层、`lyp_api.py` 接口、`migrate_page.py` 迁移页 |
 | `installer/` | 安装包构建脚本（`build_setup.ps1`）、安装器源码（`Setup.cs`）、图标、打包约定 |
 | `docs/` | 各版本源码说明与改版记录；`docs/index.html` 为图文下载页（GitHub Pages 首页） |
@@ -117,7 +122,7 @@ pip install pyinstaller
 pyinstaller --onefile --noconsole --name 流云族谱 server\lyp_app.py
 
 # 2. 构建安装包（需 Windows 自带的 csc.exe）
-pwsh installer\build_setup.ps1 -Version 4.10
+pwsh installer\build_setup.ps1 -Version 4.11
 ```
 
 产物在 `发布包\` 下，命名规则 `流云族谱_V<版本>_安装包.exe`。构建脚本会做体积校验（暂存目录超限即失败），并在成功后把最新安装包复制到桌面、清掉桌面的旧版安装包。
@@ -129,6 +134,8 @@ pwsh installer\build_setup.ps1 -Version 4.10
 ## 十一、版本记录
 
 见 [CHANGELOG.md](CHANGELOG.md)。最近的几次：
+
+- **V4.11**：检查更新真正联网——开谱后 6 小时内只查一次 GitHub 上的清单，有新版本才弹窗；「帮助 → 检查更新」立即核对，没新版就明说「已是最新版本」；弹窗与新增的「下载地址」一项同时给出 GitHub 发布页 / 百度网盘（`y22b`）/ 夸克网盘（`dgjj`）三处入口
 
 - **V4.10**：世系表「子女」「父母」姓名后的页码拆成两个勾选，各管各的，出厂都开；旧谱按原开关迁移，版式不变
 

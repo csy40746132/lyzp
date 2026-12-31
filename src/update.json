@@ -1,0 +1,18 @@
+{
+  "version": "V4.11",
+  "date": "2026-12-31",
+  "url": "https://github.com/csy40746132/lyzp/releases/latest",
+  "downloads": [
+    { "name": "GitHub 发布页（官方，最新安装包）", "url": "https://github.com/csy40746132/lyzp/releases/latest" },
+    { "name": "百度网盘（国内备用）", "url": "https://pan.baidu.com/s/1JgkPfynuJVRzieJkRUcr7A", "pwd": "y22b" },
+    { "name": "夸克网盘（国内备用）", "url": "https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj", "pwd": "dgjj" }
+  ],
+  "notes": [
+    "检查更新真正联网：开谱后自动核对 GitHub 上的版本清单，发现新版才弹窗（6 小时内只查一次）",
+    "帮助 →「检查更新」立即核对：有新版本给更新说明，没有就明说「已是最新版本」",
+    "弹窗与「下载地址」里同时给出三处下载：GitHub 发布页、百度网盘（提取码 y22b）、夸克网盘（提取码 dgjj）",
+    "清单先读 jsDelivr 国内镜像，再读 GitHub 原始地址，最后读安装目录自带清单，不通就自动换下一个",
+    "同一版本只提示一次，点「此版本不再提示」后不再打扰；读不到清单静默跳过，绝不误报",
+    "覆盖安装不影响族谱数据：数据在安装目录 bak 里，安装、升级都保留"
+  ]
+}

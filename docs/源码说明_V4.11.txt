@@ -1,0 +1,70 @@
+流云族谱 V4.11 源码说明
+========================
+
+一、本版改了什么
+----------------
+「检查更新」从“点一下打开网盘自己看”改成“真正联网核对版本号”，并把下载地址
+统一成三处：GitHub 发布页 + 百度网盘 + 夸克网盘。
+上一版（V4.10）留下的空壳是：清单只读安装目录的 update.txt、自动检查开关是关的。
+
+二、现在的检查流程
+------------------
+1. 启动（开谱完成）后 1.5 秒，若距上次检查超过 6 小时，读一次远端清单：
+   - https://fastly.jsdelivr.net/gh/csy40746132/lyzp@main/src/update.json
+   - https://raw.githubusercontent.com/csy40746132/lyzp/main/src/update.json
+   - 安装目录 update.json（随包携带）
+   - 安装目录 update.txt（老的纯文本清单，兼容旧包）
+   任一源读到合法清单即停；全部失败则静默返回，不弹窗、不打扰。
+2. 读到清单后与当前版本（version.txt）比对，只有更高版本才弹窗；
+   同一版本只提示一次（localStorage: lyzp.updateShown / lyzp.updateSkip）。
+3. 帮助 →「检查更新」：立即核对。有新版 → 更新弹窗；无新版 → 「已是最新版本」窗
+   并列出三处下载；全部源都读不到 → 「没能连上更新服务器」窗，仍列出三处下载。
+4. 帮助 →「下载地址」：不联网，直接列出三处下载。
+
+三、清单格式（src/update.json）
+------------------------------
+{
+  "version": "V4.11",
+  "date": "2026-12-31",
+  "url": "https://github.com/csy40746132/lyzp/releases/latest",
+  "downloads": [
+    { "name": "GitHub 发布页（官方，最新安装包）", "url": "…" },
+    { "name": "百度网盘（国内备用）", "url": "…", "pwd": "y22b" },
+    { "name": "夸克网盘（国内备用）", "url": "…", "pwd": "dgjj" }
+  ],
+  "notes": ["…", "…"]
+}
+- downloads 可以只写一部分，程序会自动补齐 GitHub / 百度 / 夸克 三项并按 url 去重。
+- 老的纯文本清单仍认：第一行版本号，可含 date: 一行、url: 一行，其余非空行算更新说明。
+
+四、代码位置（src\流云族谱.html）
+--------------------------------
+- 常量：LYZP_UPDATE_HOME / LYZP_UPDATE_SHARE / LYZP_UPDATE_SHARE2 /
+  LYZP_UPDATE_FEEDS / LYZP_AUTO_CHECK / LYZP_CHECK_GAP（第 98 节）
+- 解析：parseUpdateFeed（JSON 与纯文本两种）
+- 取清单：fetchUpdateFeed（按 LYZP_UPDATE_FEEDS 顺序试，6 秒超时）
+- 下载列表：updateDownloadList / updateLinksHTML
+- 弹窗：openUpdateDialog（发现新版）、openDownloadsDialog（已最新 / 断网 / 下载地址）
+- 检查：checkUpdateManual（手动）、checkUpdateAuto（自动）、updateCheckedRecently（6 小时节流）
+- 菜单：NAV 里 help 增加「下载地址」→ act:downloads → openDownloadsDialog
+- 启动挂点：boot() 末尾 if (LYZP_AUTO_CHECK && !updateCheckedRecently()) setTimeout(…, 1500)
+
+五、发布要点
+------------
+1. 改版后必须同步 src/update.json 的 version 与 notes，否则客户端查不到新版。
+2. jsDelivr 对 @main 有缓存，推送后调用一次清除：
+   https://purge.jsdelivr.net/gh/csy40746132/lyzp@main/src/update.json
+3. 打包：installer\build_setup.ps1 -Version 4.11
+   产物：发布包\流云族谱_V4.11_安装包.exe（同时复制到桌面，桌面只留最新一份）
+4. 静默安装：流云族谱_V4.11_安装包.exe /S /D=D:\liuyunsoft\lyzp（保留 bak 内数据）
+5. 安装后把 src\update清单_4.11.txt 复制为安装目录 update.txt，
+   把 src\update.json 复制为安装目录 update.json（离线兜底）。
+
+六、验证（本机实测）
+--------------------
+- 语法：抽出唯一 script 块 node --check 退出码 0
+- 清单解析：本机 update.json → version V4.11 / date 2026-12-31 / downloads 3 条 / notes 6 条
+- 远端取清单：jsDelivr 源 873 ms 返回；GitHub 原始地址在本机被墙，自动跳到下一源，不影响结果
+- 下拉与弹窗：更新弹窗列出三处下载（百度 y22b、夸克 dgjj），按钮为「以后再说 / 此版本不再提示 / 立即更新（打开下载页）」
+- 手动检查：当前版本 = 清单版本时给出「已是最新版本 V4.11」，并写下 lyzp.updateCheckedAt
+- 菜单：帮助 → 使用说明 / 检查更新 / 下载地址 / 版权说明

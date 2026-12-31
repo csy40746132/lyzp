@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2412">
-<title>流云族谱 V4.10 · 免费族谱编辑系统</title>
+<title>流云族谱 V4.11 · 免费族谱编辑系统</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhMjQxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM5YTRhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzI2YTM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjM3IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI0LjUiIHk9IjQuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGM5YTgiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjgyIi8+CiAgPHBhdGggZD0iTTIwIDEwdjEzIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDE0LjVMMTIuNSAxMC44TTIwIDE4TDI3LjUgMTIuOCIgc3Ryb2tlPSIjZmZmM2RmIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iOS4yIiByPSIxLjgiIGZpbGw9IiNmZmZhZjAiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMTAuNyIgcj0iMS41IiBmaWxsPSIjZjhkY2I4Ii8+CiAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjEyLjUiIHI9IjEuNSIgZmlsbD0iI2Y4ZGNiOCIvPgogIDxwYXRoIGQ9Ik0xMC41IDI0LjVxNC41IDMuMiA5LjUgMy4ydDkuNS0zLjJNMTAuNSAyNC41djQuNnE0LjUgMi45IDkuNSAyLjl0OS41LTIuOXYtNC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTIwIDI3Ljd2My44IiBzdHJva2U9IiNmOGRjYjgiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTguNSA3LjJxMy42LTIuNCA3LjItLjhNMjcuNSAzM3EzLjItMS43IDUuMi4yIiBzdHJva2U9IiNlM2E4NmEiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOSIvPgo8L3N2Zz4=">
 <style>
 :root{
@@ -11940,7 +11940,7 @@ const TOOLS = {
   preview: [['导出 WORD', 'book2', 'act:exportword'], ['导出 PDF', 'print', 'act:print', 'pri']],
   settings: [['谱头', 'doc', 'set:meta', 'pri'], ['美化', 'theme', 'set:theme'], ['书脊', 'book2', 'set:spine'], ['|'], ['字段', 'rare', 'set:fields'], ['|'], ['批量', 'sort', 'set:bulk'], ['字辈', 'hash', 'set:gen'], ['版块', 'layer2', 'set:parts'], ['名称', 'pen', 'set:names'], ['族姓', 'rare', 'set:surname']],
   toolbox: [],
-  help: [['使用说明', 'helpbook', 'anchor:#helpDoc', 'pri'], ['检查更新', 'link', 'act:checkupdate'], ['版权说明', 'info', 'act:copyright']]
+  help: [['使用说明', 'helpbook', 'anchor:#helpDoc', 'pri'], ['检查更新', 'link', 'act:checkupdate'], ['下载地址', 'link', 'act:downloads'], ['版权说明', 'info', 'act:copyright']]
 };
 function renderNav() {
   const mb = $('#menubar'), tb = $('#toolbar');
@@ -19489,6 +19489,7 @@ function bindTop() {
     else if (a === 'artword') exportArticlesWord();
     else if (a === 'copyright') openCopyright(true);
     else if (a === 'checkupdate') checkUpdateManual();
+    else if (a === 'downloads') openDownloadsDialog('下载地址', 'GitHub、百度网盘、夸克网盘三处都是同一个安装包，哪条走得通用哪条。', null);
     else if (a === 'mail') location.href = 'mailto:40746132@qq.com?subject=' + encodeURIComponent('流云族谱 技术支持');
     else if (a.indexOf('tv') === 0) runTreeTool(a);
   };
@@ -19972,7 +19973,9 @@ function openHelp() {
     '「流云族谱数据包（.zip）」默认打包全谱文字、表格、图片、声音与视频，可按类别取消；包内为 family_data.json、photos/、audio/、video/ 与 readme.txt，文件名一律用英文，方便其它软件读取，可完整还原（声音视频会自动回到程序目录的 sound\\ 与 video\\）。' +
     '页数超过 1200 时自动按卷拆分下载，超过 2000 页自动降低清晰度以保证速度。GEDCOM 与 CSV 可回灌到市面常见族谱软件，备份 .json 含全部人员、版块与设置。</p>' +
     '<p><b>导出范围（V3.40）</b>：导出弹窗「导出范围」里可把世系图、世系表分别限定为「第一世至第 N 世」，超出的世代不建节点、不排版、不占页，也不计入目录与页码。范围一经选定即记住，之后无论是整谱预览、世系分页导出、世系表分页导出还是「世系 → 出图」，都默认沿用同一范围；「出图」会先弹出范围确认并按该范围裁图，导出完成的提示里会注明止于第几世。要恢复全谱，在各范围框里选「全部（至第 N 世）」即可。</p>' +
+'<p><b>V4.11 检查更新真正联网：自动核对 GitHub 上的最新版本，给出三个国内可达的下载地址</b>：<br>① <b>自动检查</b>——每次开谱后悄悄读一次作者仓库里的版本清单（距上次检查超过 6 小时才读），发现比你新的版本才弹窗，列出「当前版本 / 最新版本 / 发布日期 / 更新说明」；<br>② <b>手动检查</b>——「帮助 → 检查更新」立即核对：有新版本给更新说明，没有就明说「已是最新版本」；断网或访问不了 GitHub 时，直接把三个下载地址摆出来，不再让你自己去猜；<br>③ <b>三个下载地址</b>——GitHub 发布页（官方）、百度网盘（国内备用，提取码 y22b）、夸克网盘（国内备用，提取码 dgjj），弹窗里逐个可点；帮助菜单另加「下载地址」一项，随时可查；<br>④ <b>镜像顺序</b>——清单先读 jsDelivr 国内镜像，再读 GitHub 原始地址，最后读安装目录自带的清单，任何一环不通就自动换下一个；<br>⑤ <b>不打扰</b>——同一版本只提示一次，点「此版本不再提示」后该版本不再弹；读不到清单就安静跳过，绝不误报、不影响开谱；<br>⑥ <b>覆盖安装不丢数据</b>——下载安装包双击覆盖即可，族谱数据在安装目录 bak 里，安装、升级都保留。</p>' +
 '<p><b>V4.10「子女」「父母」页码分开管，默认都标</b>：<br>① <b>拆成两个勾选</b>——「世系表 → 设置」里原「子女、父母姓名后标注所在页码」一个开关，拆成「子女」「父母」两项，各管各的；出厂两项都勾选，打开谱就能看到页码，不想标哪一项就把那一项取消；<br>② <b>子女</b>——“生子二：陈某某（第12页）、陈某某（第15页）”，每个子女名后各带自己所在页；<br>③ <b>父母</b>——“父陈某某（第12页）”“母王氏（第9页）”，按父母各自所在页标注；<br>④ <b>老谱不改样</b>——旧谱里原来那个开关开着，升级后两项都开着，版式与页码不变；原来是关着的，两项都关，仍然不带页码；<br>⑤ <b>省排版</b>——两项都取消后，整部世系表不再为算页码多排一遍，大谱出页更快。</p>' +
+
 '<p><b>V4.09 字体可选本机装的全部字体，换字后版面自动适配</b>：<br>① <b>字体下拉分两组</b>——内置的宋黑楷仿隶行仍在最上面，下面新开「本机字体」一组，把电脑里装的中文/西文字体一并列进来（本机实测识别 300 余种：方正、华文、汉仪、思源、阿里巴巴普惠体、DIN、Adobe 系列等），正文字体、标题字体、姓名字体、世系表各栏字体、版块单独字体、富文本字体全部可选；<br>② <b>字体清单怎么来的</b>——程序装在本地、页面由本机服务提供，启动时自动读一次本机字体；浏览器不给清单时按常见字体逐个个量字宽探测；仍没有的字体，可在「族谱设置 → 版面与文字」点「＋ 手写字体名」直接输入（如「方正小标宋简体」）；<br>③ <b>换字即重排</b>——选定字体后先等该字体就绪，再清字宽缓存、重建整谱、按当前视图（世系图 / 世系表 / 预览）重新测量与分页，不用手动点「重新生成」；<br>④ <b>换电脑不乱</b>——字体按族名存进谱里，换台没装该字体的电脑自动退回宋体显示，不会排成方框；字体名仍按原名保留，装好字体再打开即恢复原样；<br>⑤ <b>状态可见</b>——字体区下方显示「已识别本机字体 N 种（来源）」，随时可点「重新扫描本机字体」重读。</p>' +
 '<p><b>V4.08 版本号只认 version.txt，「检查更新」与版权页不再出现旧版本</b>：<br>① <b>版本号单一来源</b>——「帮助 → 检查更新」与版权说明里的当前版本，改为启动时读取安装目录的 version.txt，不再把版本号写死在脚本里；<br>② <b>读不到不乱报</b>——version.txt 缺失或读取超时，自动退回页面标题里的版本号，界面不会出现空版本、也不会报错；<br>③ <b>修正 V4.07 遗留</b>——V4.07 发布时版本文件与版权页已是 4.07，「检查更新」仍显示 4.06，现从机制上消除这类漏改：以后改版只改 version.txt 一处；<br>④ <b>更新清单同步</b>——安装目录 update.txt 同步为 V4.08 清单，版本号、日期与更新说明一致。</p>' +
 '<p><b>V4.07 宝塔式、现代书籍式、牒记式世系图与世系表恢复正常显示</b>：<br>① <b>宝塔式世系图不再只剩一条</b>——原先谱书式缩放把大塔硬压到 32%，又限定「一条世代带只出一页」，三十页里二十五页只剩页眉页脚；现改为与本谱其它版式相同的做法：整塔按 100% 铺开、按人名墨迹的空档逐列切页，一本谱从 30 页（25 页空白）恢复为 145 页满幅，世代带、竖排名讳、圆圈接点、世代牌齐备；<br>② <b>现代书籍式不再被压成细线</b>——缩放下限由 45% 提到 100%，并按整列对齐分页（每页排满整数列），不再把第四列从中间劈开；竖排名讳按真实字高逐人分行，相邻两人不再叠字；<br>③ <b>世系图屏幕倍率可读</b>——现代书籍式、宝塔式打开即给到能看清名讳的倍率（原宝塔式只有 12%，一片墨点）；<br>④ <b>世系表与预览里套用方案立即生效</b>——原先站在「世系表」或「预览」里点版式方案（宝塔式、现代书籍式、牒记式等），画面停在上一套苏式表格不动；现在套用后当场按新方案重排，预览页数同步刷新。</p>' +
@@ -20052,7 +20055,7 @@ function helpDocHTML() {
     '<li><b>世系表 / 封面 / 文章 / 相册 / 余庆录</b>：各自进入对应版块的编辑界面，可直接导出 PDF 或转整谱预览。</li>' +
     '<li><b>预览</b>：按装订顺序通看整谱。</li>' +
     '<li><b>工具</b>：实用工具箱（备份、合修、批处理等）。</li>' +
-    '<li><b>帮助</b>：本说明、检查更新（点一下直接打开作者网盘看有无新版）、版权说明与作者邮箱。</li></ul></div>' +
+    '<li><b>帮助</b>：本说明、检查更新（联网核对 GitHub 上的最新版本，发现新版给出更新说明与三个下载地址）、下载地址（GitHub / 百度网盘 / 夸克网盘）、版权说明与作者邮箱。</li></ul></div>' +
     '<div class="card"><h3>三、成员录入与左侧树</h3><ul>' +
     '<li>左列可搜索姓名 / 派名 / 居地，命中多人时点“下一人”循环定位，结果里都会标出系统编号，同名的几位成员一看编号就能分辨；被选中的人在树里整行标红，便于一眼看出位置。</li>' +
     '<li>树按世代逐级缩进，<b>＋ / －</b> 方框点一下展开或收起该支；右侧竖点线指示支系走向，末位用 └ 收口。</li>' +
@@ -20119,25 +20122,34 @@ function splashCopyright() {
 }
 
 /* ============================================================
-   98 · 检查更新（V3.88）
+   98 · 检查更新（V3.88 起，V4.11 接入 GitHub 在线清单）
    ------------------------------------------------------------
-   夸克网盘只给一个分享页，页面是前端渲染出来的，程序读不到里面的版本号，
-   所以「有没有新版本」只能靠一份能直接读到的版本清单来判断：
-     ① 帮助 →「检查更新」：点一下就直接打开作者网盘分享页，自己看有没有新版；
-     ② 启动时自动检查：读版本清单，读到且版本更高才弹窗（带更新说明），
-        读不到就静默，绝不误报、不打扰。
+   版本清单放在作者的 GitHub 仓库（csy40746132/lyzp）里，随源码一起发布，
+   程序按顺序试读，读到就比对版本号：
+     ① 帮助 →「检查更新」：立即核对，给出「已是最新」或新版说明；
+     ② 启动时自动检查：距上次检查超过 6 小时才查一次，读到更高版本才弹窗，
+        读不到就静默，绝不误报、不打扰；同一版本只提示一次。
    清单两种格式都认：
-     JSON：{"version":"V3.88","date":"2026-12-20","url":"https://…","notes":["…","…"]}
-     文本：第一行版本号（如 V3.88）；可含一行 date: 2026-12-20、一行 url: https://…；
+     JSON：{"version":"V4.11","date":"2026-12-31","downloads":[{"name":"…","url":"…","pwd":"…"}],"notes":["…"]}
+     文本：第一行版本号（如 V4.11）；可含一行 date: 日期、一行 url: 地址；
            其余非空行都算更新说明。
-   清单地址写在 LYZP_UPDATE_FEEDS，写在前面先试；留空则只读安装目录的 update.txt。
+   镜像与顺序：jsDelivr（国内较快）→ GitHub 原始地址 → 安装目录 update.json / update.txt。
    ============================================================ */
+const LYZP_UPDATE_HOME = 'https://github.com/csy40746132/lyzp/releases/latest';
 const LYZP_UPDATE_SHARE = 'https://pan.quark.cn/s/1f72a14fe61a?pwd=dgjj';
-const LYZP_UPDATE_FEEDS = ['update.txt'];
-/* 启动时自动查清单：夸克分享页读不到版本号，默认关闭（不弹窗、不打扰）。
-   以后有了能直链的 update.txt（返回纯文本、允许跨域），把地址填进 LYZP_UPDATE_FEEDS
-   并把这里改成 true，启动就会自动比对、发现更高版本才弹窗。 */
-const LYZP_AUTO_CHECK = false;
+const LYZP_UPDATE_SHARE_PWD = 'dgjj';
+const LYZP_UPDATE_SHARE2 = 'https://pan.baidu.com/s/1JgkPfynuJVRzieJkRUcr7A';
+const LYZP_UPDATE_SHARE2_PWD = 'y22b';
+const LYZP_UPDATE_FEEDS = [
+  'https://fastly.jsdelivr.net/gh/csy40746132/lyzp@main/src/update.json',
+  'https://raw.githubusercontent.com/csy40746132/lyzp/main/src/update.json',
+  'update.json',
+  'update.txt'
+];
+/* 启动时自动查：默认开（V4.11）。没有网络、清单读不到时静默跳过，不影响开谱。 */
+const LYZP_AUTO_CHECK = true;
+/* 两次自动检查的最小间隔（6 小时），避免每次开谱都去读一次远端 */
+const LYZP_CHECK_GAP = 6 * 3600 * 1000;
 /* 版本号单一来源：安装目录 version.txt（安装器写入 V<版本>）。
    启动时读一次覆盖；读不到就退回页面标题里的版本号。
    目的：V4.07 曾出现 version.txt / 版权页已更新、常量 LYZP_VER_NOW 仍写 V4.06 的漏改。 */
@@ -20174,10 +20186,20 @@ function parseUpdateFeed(text) {
       const j = JSON.parse(raw);
       let notes = j.notes != null ? j.notes : (j.note != null ? j.note : '');
       if (!Array.isArray(notes)) notes = String(notes).split(/\r?\n/);
+      const dl = [];
+      if (Array.isArray(j.downloads)) {
+        j.downloads.forEach(d => {
+          if (!d) return;
+          const u = String(d.url || '').trim();
+          if (!u) return;
+          dl.push({ name: String(d.name || '下载地址').trim(), url: u, pwd: String(d.pwd || '').trim() });
+        });
+      }
       return {
         version: String(j.version || j.ver || '').trim(),
         date: String(j.date || '').trim(),
-        url: String(j.url || j.download || '').trim() || LYZP_UPDATE_SHARE,
+        url: String(j.url || j.download || '').trim() || LYZP_UPDATE_HOME,
+        dl: dl,
         notes: notes.map(x => String(x).trim()).filter(Boolean)
       };
     } catch (e) { /* 不是合法 JSON，按文本读 */ }
@@ -20188,7 +20210,7 @@ function parseUpdateFeed(text) {
   if (!vm) return null;
   const info = {
     version: /^v/i.test(vm[0]) ? vm[0].toUpperCase() : 'V' + vm[0],
-    date: '', url: LYZP_UPDATE_SHARE, notes: []
+    date: '', url: LYZP_UPDATE_HOME, dl: [], notes: []
   };
   let dated = false;
   lines.slice(1).forEach(ln => {
@@ -20252,23 +20274,54 @@ function openUpdatePage(url) {
     return false;
   }
 }
+/* 三个下载去处：清单里写了就先列清单里的，再把 GitHub / 百度 / 夸克 补齐（去重） */
+function updateDownloadList(info) {
+  const out = [];
+  const seen = {};
+  const push = (name, url, pwd) => {
+    if (!url || seen[url]) return;
+    seen[url] = 1;
+    out.push({ name: name, url: url, pwd: pwd || '' });
+  };
+  ((info && info.dl) || []).forEach(d => push(d.name, d.url, d.pwd));
+  push('GitHub 发布页（官方，最新安装包）', LYZP_UPDATE_HOME, '');
+  push('百度网盘（国内备用）', LYZP_UPDATE_SHARE2, LYZP_UPDATE_SHARE2_PWD);
+  push('夸克网盘（国内备用）', LYZP_UPDATE_SHARE, LYZP_UPDATE_SHARE_PWD);
+  return out;
+}
+function updateLinksHTML(info) {
+  const list = updateDownloadList(info);
+  return '<div style="margin:8px 0 0;display:flex;flex-direction:column;gap:6px">' + list.map((d, i) => {
+    const pwd = d.pwd ? '<span style="color:var(--ui-muted)">　提取码 ' + esc(d.pwd) + '</span>' : '';
+    return '<a href="javascript:void(0)" data-updlink="' + i + '" style="display:block;padding:6px 10px;border:1px solid var(--ui-line);border-radius:6px;text-decoration:none;color:inherit;background:#fff">'
+      + '<b>' + esc(d.name) + '</b>' + pwd + '</a>';
+  }).join('') + '</div>';
+}
 function openUpdateDialog(info) {
   const notes = (info.notes && info.notes.length)
-    ? '<ul style="margin:6px 0 0;padding-left:20px;line-height:1.85">' + info.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>'
-    : '<p class="hint" style="margin:6px 0 0">作者这次没写更新说明，可到网盘看安装包与说明。</p>';
+    ? '<ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">' + info.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>'
+    : '<p class="hint" style="margin:6px 0 0">作者这次没写更新说明，可到发布页看安装包与说明。</p>';
   const kv = '<div class="kv"><b>当前版本</b><span>' + esc(LYZP_VER_NOW) + '</span>'
     + '<b>最新版本</b><span>' + esc(info.version) + '</span>'
     + (info.date ? '<b>发布日期</b><span>' + esc(info.date) + '</span>' : '') + '</div>';
   const body = '<div class="splash-note"><h4>发现新版本 ' + esc(info.version) + '</h4>' + kv
     + '<p style="margin:10px 0 2px"><b>更新说明</b></p>' + notes
-    + '<p style="margin:10px 0 0;color:var(--ui-muted);font-size:12px">点「立即更新」会打开作者的夸克网盘分享页，下载最新安装包覆盖安装即可；族谱数据存在安装目录 bak 里，覆盖安装不会丢。</p></div>';
+    + '<p style="margin:12px 0 2px"><b>去哪下载</b>（三处都是同一个安装包，打不开就换下一个）</p>' + updateLinksHTML(info)
+    + '<p style="margin:10px 0 0;color:var(--ui-muted);font-size:12px">下载后直接双击安装包覆盖安装即可；族谱数据存在安装目录 bak 里，覆盖安装不会丢。</p></div>';
   modal('检查更新', body,
     '<button class="btn" data-updlater>以后再说</button>'
     + '<button class="btn" data-updskip>此版本不再提示</button>'
-    + '<button class="btn pri" data-updgo>立即更新（打开网盘）</button>',
+    + '<button class="btn pri" data-updgo>立即更新（打开下载页）</button>',
     (w, close) => {
+      const list = updateDownloadList(info);
+      w.querySelectorAll('[data-updlink]').forEach(a => {
+        a.addEventListener('click', () => {
+          const d = list[+a.dataset.updlink];
+          if (d) openUpdatePage(d.url);
+        });
+      });
       const go = w.querySelector('[data-updgo]');
-      if (go) go.addEventListener('click', () => { close(); openUpdatePage(info.url); });
+      if (go) go.addEventListener('click', () => { close(); openUpdatePage(info.url || LYZP_UPDATE_HOME); });
       const later = w.querySelector('[data-updlater]');
       if (later) later.addEventListener('click', close);
       const skip = w.querySelector('[data-updskip]');
@@ -20281,13 +20334,43 @@ function openUpdateDialog(info) {
       });
     });
 }
+/* 只列下载地址的小窗：读不到清单、或已是最新时用 */
+function openDownloadsDialog(title, hint, info) {
+  const body = '<div class="splash-note"><h4>' + esc(title || '下载地址') + '</h4>'
+    + (hint ? '<p style="margin:4px 0 0">' + hint + '</p>' : '')
+    + '<p style="margin:10px 0 2px"><b>三处都是同一个安装包</b></p>' + updateLinksHTML(info || null)
+    + '<p style="margin:10px 0 0;color:var(--ui-muted);font-size:12px">当前版本 ' + esc(LYZP_VER_NOW) + '；族谱数据在安装目录 bak 里，覆盖安装不会丢。</p></div>';
+  modal('下载地址', body, '<button class="btn pri" data-dlclose>知道了</button>', (w, close) => {
+    const list = updateDownloadList(info || null);
+    w.querySelectorAll('[data-updlink]').forEach(a => {
+      a.addEventListener('click', () => {
+        const d = list[+a.dataset.updlink];
+        if (d) openUpdatePage(d.url);
+      });
+    });
+    const b = w.querySelector('[data-dlclose]');
+    if (b) b.addEventListener('click', close);
+  });
+}
+/* 手动检查：先联网核对，再按结果给窗 */
 async function checkUpdateManual() {
-  /* 手动：先按用户意思直接打开网盘，再顺手读一次清单，读到更高版本就把说明摆出来 */
-  openUpdatePage(LYZP_UPDATE_SHARE);
+  toast('正在检查更新，请稍候…');
   let info = null;
   try { info = await fetchUpdateFeed(); } catch (e) {}
-  if (info && verCmp(info.version, LYZP_VER_NOW) > 0) { openUpdateDialog(info); return; }
-  toast('已打开网盘，当前版本 ' + LYZP_VER_NOW + '，最新版本以网盘页面为准');
+  if (!info) {
+    openDownloadsDialog('没能连上更新服务器', '可能是断网、或这台电脑访问不了 GitHub。下面的网盘备用地址始终有效，可自己去看看有没有新版。', null);
+    return;
+  }
+  try { localStorage.setItem('lyzp.updateCheckedAt', String(Date.now())); } catch (e) {}
+  if (verCmp(info.version, LYZP_VER_NOW) > 0) { openUpdateDialog(info); return; }
+  openDownloadsDialog('已是最新版本 ' + LYZP_VER_NOW,
+    (info.date ? '更新清单日期 ' + esc(info.date) + '。' : '') + '作者那边没有比这更新的版本，可随时回来再查。', info);
+}
+function updateCheckedRecently() {
+  try {
+    const t = parseInt(localStorage.getItem('lyzp.updateCheckedAt') || '0', 10);
+    return t > 0 && (Date.now() - t) < LYZP_CHECK_GAP;
+  } catch (e) { return false; }
 }
 async function checkUpdateAuto(retry) {
   retry = retry || 0;
@@ -20298,10 +20381,14 @@ async function checkUpdateAuto(retry) {
   }
   let info = null;
   try { info = await fetchUpdateFeed(); } catch (e) {}
+  try { localStorage.setItem('lyzp.updateCheckedAt', String(Date.now())); } catch (e) {}
   if (!info || verCmp(info.version, LYZP_VER_NOW) <= 0) return;
-  let shown = '';
-  try { shown = localStorage.getItem('lyzp.updateShown') || ''; } catch (e) {}
-  if (shown === info.version) return;
+  let shown = '', skip = '';
+  try {
+    shown = localStorage.getItem('lyzp.updateShown') || '';
+    skip = localStorage.getItem('lyzp.updateSkip') || '';
+  } catch (e) {}
+  if (shown === info.version || skip === info.version) return;
   try { localStorage.setItem('lyzp.updateShown', info.version); } catch (e) {}
   openUpdateDialog(info);
 }
@@ -20337,8 +20424,8 @@ async function boot() {
   renderView();
   bindTop();
   splashCopyright();
-  /* V3.89：默认不在启动时自动查（LYZP_AUTO_CHECK=false）；接入可直链清单后可打开 */
-  if (LYZP_AUTO_CHECK) setTimeout(() => { try { checkUpdateAuto(0); } catch (e) {} }, 900);
+  /* V4.11：启动时自动核对 GitHub 上的版本清单（6 小时内查过就跳过；无网/读不到静默跳过） */
+  if (LYZP_AUTO_CHECK && !updateCheckedRecently()) setTimeout(() => { try { checkUpdateAuto(0); } catch (e) {} }, 1500);
   /* V3.48：世系表有 3600 多人要逐人折行，头一次进去要一两秒。开谱后趁空闲先把这一版
      排好并放进缓存（内容一改 LAYOUT_REV 变号、缓存自动失效），之后切版块即点即出。 */
   try {
