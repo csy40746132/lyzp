@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2412">
-<title>流云族谱 V4.12 · 免费族谱编辑系统</title>
+<title>流云族谱 V4.13 · 免费族谱编辑系统</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhMjQxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM5YTRhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzI2YTM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjM3IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI0LjUiIHk9IjQuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGM5YTgiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjgyIi8+CiAgPHBhdGggZD0iTTIwIDEwdjEzIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDE0LjVMMTIuNSAxMC44TTIwIDE4TDI3LjUgMTIuOCIgc3Ryb2tlPSIjZmZmM2RmIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iOS4yIiByPSIxLjgiIGZpbGw9IiNmZmZhZjAiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMTAuNyIgcj0iMS41IiBmaWxsPSIjZjhkY2I4Ii8+CiAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjEyLjUiIHI9IjEuNSIgZmlsbD0iI2Y4ZGNiOCIvPgogIDxwYXRoIGQ9Ik0xMC41IDI0LjVxNC41IDMuMiA5LjUgMy4ydDkuNS0zLjJNMTAuNSAyNC41djQuNnE0LjUgMi45IDkuNSAyLjl0OS41LTIuOXYtNC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTIwIDI3Ljd2My44IiBzdHJva2U9IiNmOGRjYjgiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTguNSA3LjJxMy42LTIuNCA3LjItLjhNMjcuNSAzM3EzLjItMS43IDUuMi4yIiBzdHJva2U9IiNlM2E4NmEiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOSIvPgo8L3N2Zz4=">
 <style>
 :root{
@@ -7488,6 +7488,11 @@ function* treePages() {
       : Infinity;
     resizeBookModelBand(model, Math.min(effBandH, capBand));
     genPitchY = model.bandH;
+    /* V4.12a：band 高度被重设后模型总高随之变化，bh 必须跟着重算。
+       旧法沿用重设前的 bh，rows 少算，谱尾世代根本没有页去承载，
+       随后「兜底补人」把已有页的窗口整块搬到谱尾去够那几个人——
+       第一世那页就被搬走了，导出看去「没有第一世」。 */
+    bh = Math.max(1, model.bbox.y1 - model.bbox.y0);
   }
   let genStepUse = repeatGen ? Math.max(1, perPageUse - 1) : perPageUse;
   let tileH = contentH;
@@ -7575,6 +7580,7 @@ function* treePages() {
           : Infinity;
         resizeBookModelBand(model, Math.min(effBandH, capBand2));
         genPitchY = model.bandH;
+        bh = Math.max(1, model.bbox.y1 - model.bbox.y0);
       }
       genStepUse = repeatGen ? Math.max(1, perPageUse - 1) : perPageUse;
       const genH = perPageUse * genPitchY * scale;
@@ -7751,6 +7757,11 @@ function* treePages() {
       } else if (!genPitchY) {
         ny0 = Math.min(y0, n.y - 1); ny1 = Math.max(y1, n.y + n.h + 1);
       }
+      /* V4.12a：谱书式不许把整页窗口上下「搬家」去够远处某个世代。
+         一搬动，这一页原本排的世代（尤其第一世）就被挤出窗口，页标题还写着老世代，
+         导出看去就是「世系图没有第一世」、两页内容还重复。
+         这里只容忍相邻一个世代带的补排，跨得更远的一律走「另起一页」那条路。 */
+      if (book && genPitchY && !inside && Math.abs(ny0 - y0) > genPitchY * 1.02) return;
       /* V3.73：谱书式图块的高度里已经含有页顶留白（blkH = tileH + head），兜底补人时窗口高度不变、
          只整体上移 head，因此纵向天然放得下，缩放上限只看页宽——否则 ns 会永远小于原缩放、
          一律判失败，退化成「一人一页」把页数炸开 */
@@ -7806,8 +7817,29 @@ function* treePages() {
     return true;
   };
   missing.forEach(expandFor);
+  /* V4.12a：窗口在「合并」与「兜底补人」两步里都可能被改写，书脊与页标题的世代范围
+     必须按最终窗口里真正落了哪些世代重算；旧法沿用造页时的 gy，窗口一挪标题就与内容不符。
+     同时把窗口完全相同的重复页去掉（同一视野出两页，等于既丢世代又多印一页）。 */
+  const seenWin = new Set();
   for (let i = 0; i < mergedPages.length; i++) {
     const page = mergedPages[i];
+    if (book) {
+      const tb0 = page.blocks.find(b => b.k === 'tree');
+      if (tb0) {
+        const s0 = tb0.scale || 1, wy0 = tb0.oy, wy1 = tb0.oy + tb0.h / s0;
+        const key = [Math.round(tb0.ox * 100), Math.round(wy0 * 100), Math.round(tb0.w * 100), Math.round(tb0.h * 100), Math.round(s0 * 1000)].join('|');
+        if (seenWin.has(key)) continue;
+        seenWin.add(key);
+        let d0 = Infinity, d1 = -1;
+        /* 按「世代带顶端落在窗口内」判定，而不是按人名的墨迹框相交——
+           否则上一带末尾那个人哪怕只露出一条边，也会把本页标题拉成「第五世—第十世」。 */
+        model.nodes.forEach(n => { if (n.y >= wy0 - 0.6 && n.y < wy1 - 0.6) { if (n.depth < d0) d0 = n.depth; if (n.depth > d1) d1 = n.depth; } });
+        if (d1 >= 0 && model.genList[d0] && model.genList[d1]) {
+          const range = d0 === d1 ? '·' + model.genList[d0] : '·' + model.genList[d0] + '—' + model.genList[d1];
+          page.spineSec = (page.treeBase || title) + range;
+        }
+      }
+    }
     page.contentTitle = (page.spineSec || page.treeBase).replace(/（\d+\/\d+）$/, '');
     /* V3.83：右起左排收口——不论哪条路径造出的页，图块与世代带最后统一靠右对齐一次 */
     if (book && !ltr) {
@@ -20169,6 +20201,7 @@ function openHelp() {
     '「流云族谱数据包（.zip）」默认打包全谱文字、表格、图片、声音与视频，可按类别取消；包内为 family_data.json、photos/、audio/、video/ 与 readme.txt，文件名一律用英文，方便其它软件读取，可完整还原（声音视频会自动回到程序目录的 sound\\ 与 video\\）。' +
     '页数超过 1200 时自动按卷拆分下载，超过 2000 页自动降低清晰度以保证速度。GEDCOM 与 CSV 可回灌到市面常见族谱软件，备份 .json 含全部人员、版块与设置。</p>' +
     '<p><b>导出范围（V3.40）</b>：导出弹窗「导出范围」里可把世系图、世系表分别限定为「第一世至第 N 世」，超出的世代不建节点、不排版、不占页，也不计入目录与页码。范围一经选定即记住，之后无论是整谱预览、世系分页导出、世系表分页导出还是「世系 → 出图」，都默认沿用同一范围；「出图」会先弹出范围确认并按该范围裁图，导出完成的提示里会注明止于第几世。要恢复全谱，在各范围框里选「全部（至第 N 世）」即可。</p>' +
+'<p><b>V4.13 谱书式世系图不再丢第一世：导出分页不许把整页窗口搬去凑谱尾</b>：<br>① <b>页数不再少算</b>——谱书式会按每页几世把「世代带」拉高铺满版心，过去这一拉高之后，量高度用的总高仍取拉高前的旧值，页数就少算了一整段，谱尾那几世根本没有页去承载；现在按拉高后的总高重算页数，末代一律成页（湖塘陈氏 4726 人 36 世，第三十六世过去一页都没有，现按惯例正常分页）；<br>② <b>页面不再被搬家</b>——少算出来的那几世过去由「兜底补人」接手，它会把已有页的窗口整块上下平移去够谱尾的人，一移就把这一页原本的世代（尤其第一世）挤出画面，导出看去就是「世系图没有第一世」、两页内容还一模一样；现在谱书式只许在相邻一条世代带内微调，跨得更远一律另起一页，原有页固守本位；<br>③ <b>标题与内容对齐</b>——页标题、书脊上的「第一世—第五世」按最终窗口里真正落了哪些世代带重算，不再出现「标题写第一世、内容是第八世」的错配；<br>④ <b>重复页去掉</b>——窗口完全相同的两页只留一页，同一视野不会既丢世代又多印一次。</p>' +
 '<p><b>V4.12 导入不再丢人：本软件导出的 CSV/Excel 字段全部自动对应，亲属按编号直连</b>：<br>① <b>同名字段全认得了</b>——「父亲编号 / 母亲成员编号 / 配偶成员编号列表 / 配偶关系类型 / 其他亲属关系 / 成员照片编号 / 成员主照片地址」这些本软件自己导出的列，过去没有同义词、导入核对时整列标红并默认不导入，现在逐一自动对应；表头只要和系统字段同名（含各字段在「字段名称」里改过的名字），一律自动匹配，不再需要手工挑字段；<br>② <b>亲属按编号直连</b>——表里带编号的，父、母、配偶直接按编号挂接，同名成员（多个「*失攷」「云祥」）也能分清，不再靠姓名猜；按编号挂上的关系不会被姓名匹配覆盖；<br>③ <b>世代写错也断不了支</b>——过去按姓名找父辈时要求「世代正好比本人小一世」，源表某一行世代写错（如始祖之子记成 11 世），整支就挂不上，世系图只画得出始祖一脉，看着像「几十人只剩几个」；现在按「同世代 → 世代最接近 → 任一」逐级放宽，同名多人又分不清时宁可不猜，交给编号；<br>④ <b>世代矛盾自动校正</b>——导入时按父子链自上而下核一遍，只在「比父辈浅」「比自己的子女还深」这两种明显矛盾处改正，本来正确的世代一律不动，导入提示里会写明校正了几处；<br>⑤ <b>漏人会说清</b>——导入完成后若仍有人接不到始祖一脉，提示里直接报出人数与姓名，并指向「成员 → 检查断链」，不再让人对着少了一半的世系图猜；<br>⑥ <b>其它导入格式复核</b>——GEDCOM、青简谱、族脉网、云码宗谱、Gramps 一直按 FAMC / father_uuid / member_id 等编号关联，不走姓名匹配，不受此问题影响；「导入分支」里的 CSV / Excel 也一并接上编号关联与世代校正；<br>⑦ <b>欧式世代分格线贯通</b>——世系图选欧式时，每代带上沿那道横线过去只按本页人物墨迹左右各外扩 55mm，一页人少就在半空收住、分页后像断线，现在按当前页版心从左边线一直画到右边线，接着排的下一页首代也有格线；「世系图 → 设置」里取消「世代分格线」即不再画。</p>' +
 '<p><b>V4.11 检查更新真正联网：自动核对 GitHub 上的最新版本，给出三个国内可达的下载地址</b>：<br>① <b>自动检查</b>——每次开谱后悄悄读一次作者仓库里的版本清单（距上次检查超过 6 小时才读），发现比你新的版本才弹窗，列出「当前版本 / 最新版本 / 发布日期 / 更新说明」；<br>② <b>手动检查</b>——「帮助 → 检查更新」立即核对：有新版本给更新说明，没有就明说「已是最新版本」；断网或访问不了 GitHub 时，直接把三个下载地址摆出来，不再让你自己去猜；<br>③ <b>三个下载地址</b>——GitHub 发布页（官方）、百度网盘（国内备用，提取码 y22b）、夸克网盘（国内备用，提取码 dgjj），弹窗里逐个可点；帮助菜单另加「下载地址」一项，随时可查；<br>④ <b>镜像顺序</b>——清单先读 jsDelivr 国内镜像，再读 GitHub 原始地址，最后读安装目录自带的清单，任何一环不通就自动换下一个；<br>⑤ <b>不打扰</b>——同一版本只提示一次，点「此版本不再提示」后该版本不再弹；读不到清单就安静跳过，绝不误报、不影响开谱；<br>⑥ <b>覆盖安装不丢数据</b>——下载安装包双击覆盖即可，族谱数据在安装目录 bak 里，安装、升级都保留。</p>' +
 '<p><b>V4.10「子女」「父母」页码分开管，默认都标</b>：<br>① <b>拆成两个勾选</b>——「世系表 → 设置」里原「子女、父母姓名后标注所在页码」一个开关，拆成「子女」「父母」两项，各管各的；出厂两项都勾选，打开谱就能看到页码，不想标哪一项就把那一项取消；<br>② <b>子女</b>——“生子二：陈某某（第12页）、陈某某（第15页）”，每个子女名后各带自己所在页；<br>③ <b>父母</b>——“父陈某某（第12页）”“母王氏（第9页）”，按父母各自所在页标注；<br>④ <b>老谱不改样</b>——旧谱里原来那个开关开着，升级后两项都开着，版式与页码不变；原来是关着的，两项都关，仍然不带页码；<br>⑤ <b>省排版</b>——两项都取消后，整部世系表不再为算页码多排一遍，大谱出页更快。</p>' +
