@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2412">
-<title>流云族谱 V4.13 · 免费族谱编辑系统</title>
+<title>流云族谱 V4.16 · 免费族谱编辑系统</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhMjQxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM5YTRhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzI2YTM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjM3IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI0LjUiIHk9IjQuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGM5YTgiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjgyIi8+CiAgPHBhdGggZD0iTTIwIDEwdjEzIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDE0LjVMMTIuNSAxMC44TTIwIDE4TDI3LjUgMTIuOCIgc3Ryb2tlPSIjZmZmM2RmIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iOS4yIiByPSIxLjgiIGZpbGw9IiNmZmZhZjAiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMTAuNyIgcj0iMS41IiBmaWxsPSIjZjhkY2I4Ii8+CiAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjEyLjUiIHI9IjEuNSIgZmlsbD0iI2Y4ZGNiOCIvPgogIDxwYXRoIGQ9Ik0xMC41IDI0LjVxNC41IDMuMiA5LjUgMy4ydDkuNS0zLjJNMTAuNSAyNC41djQuNnE0LjUgMi45IDkuNSAyLjl0OS41LTIuOXYtNC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTIwIDI3Ljd2My44IiBzdHJva2U9IiNmOGRjYjgiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTguNSA3LjJxMy42LTIuNCA3LjItLjhNMjcuNSAzM3EzLjItMS43IDUuMi4yIiBzdHJva2U9IiNlM2E4NmEiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOSIvPgo8L3N2Zz4=">
 <style>
 :root{
@@ -483,6 +483,28 @@ body{display:flex;flex-direction:column}
 .fish-opt.on{border-color:var(--ui-accent,#8a2f24);background:#fdf5e9}
 .fish-opt canvas{width:42px;height:26px;flex:0 0 auto;border-radius:4px;background:#fffdf8}
 .fish-opt span{font-size:12px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 通用线条/花纹样式选择器：缩略图+名称小下拉，可弹大窗浏览 */
+.sp-pick{position:relative}
+.sp-trigger{display:flex;align-items:center;gap:6px;width:100%;height:40px;padding:2px 6px;border:1px solid var(--ui-line2,#cfd3d8);border-radius:7px;background:var(--ui-panel,#fff);color:inherit;font:inherit;cursor:pointer}
+.sp-trigger canvas{width:58px;height:34px;flex:0 0 auto;border-radius:5px;background:#fffdf8}
+.sp-trigger span{flex:1;text-align:left;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-trigger i{font-style:normal;color:var(--ui-muted,#8b8f96);font-size:11px}
+.sp-pop{display:none;position:absolute;z-index:260;top:calc(100% + 4px);left:0;width:300px;padding:6px;background:#fff;border:1px solid var(--ui-line2,#cfd3d8);border-radius:8px;box-shadow:0 10px 28px rgba(40,32,20,.18);max-height:300px;overflow:auto}
+.sp-pick.open .sp-pop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sp-opt{display:flex;align-items:center;gap:6px;min-width:0;padding:3px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.sp-opt:hover{background:#faf3e7}
+.sp-opt.on{border-color:var(--ui-accent,#8a2f24);background:#fdf5e9}
+.sp-opt canvas{width:46px;height:28px;flex:0 0 auto;border-radius:4px;background:#fffdf8}
+.sp-opt span{font-size:12px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-pop-more{grid-column:1/-1;margin-top:4px;padding:6px;border:1px dashed var(--ui-line2,#cfd3d8);background:#faf6ee;border-radius:6px;font-size:12px;color:#6b6255;cursor:pointer;text-align:center}
+.sp-pop-more:hover{background:#f3ead8}
+.sp-modal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sp-card{border:1px solid var(--ui-line2,#e3d9c6);border-radius:10px;padding:10px;background:#fff;cursor:pointer;text-align:center}
+.sp-card.on{border-color:var(--ui-accent,#8a2f24);background:#fdf5e9}
+.sp-card canvas{width:100%;height:64px;border-radius:6px;background:#fffdf8;margin-bottom:8px}
+.sp-card b{display:block;font-size:13px;margin-bottom:3px}
+.sp-card p{margin:0;font-size:11.5px;color:#6b6255;line-height:1.4}
+@media (max-width:760px){.sp-modal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style>
 /* V2.38 起不再随包分发任何字体：全部改用操作系统自带中文字体（宋体 / 微软雅黑 / 楷体 / 仿宋 / 隶书 / 华文行楷）。
@@ -1531,7 +1553,7 @@ function factorySettings() {
     size: { cover: 54, subtitle: 20, chapter: 24, name: 18, body: 13, caption: 10.5, lh: 1.75 },
     dir: 'h',
     show: { treeLeft: 'genChar', treeRight: 'birthYear', treeBox: 1, treeSpouse: 1, treeGenLabel: 1, treeLine: 'straight', pageFrame: 1, showSurname: 1,
-      frame: { style: 'double', color: '#231f1b', innerColor: '#4b453c', top: 0, right: 0, bottom: 0, left: 0 } },
+      frame: { style: 'double', color: '#c8342c', innerColor: '#c8342c', lw: 1.1, top: 0, right: 0, bottom: 0, left: 0 } },
     tree: { nodeW: 44, gapX: 0, gapY: 8, nameSize: 16, nameFont: '', attachSize: 10, attachFont: '', vertical: true, line: 'straight', chart: 0, book: 1, bookW: 14, bookX: 3.5,
       /* 统一排版：五类元素各可设方向 / 字体 / 字号 / 颜色 / 粗细 / 字距 / 间隔；auto 跟随总开关 */
       nameDir: 'auto', attachDir: 'auto', spouseDir: 'auto', genDir: 'auto',
@@ -1945,10 +1967,12 @@ function normalizeDoc(d) {
   }
   const fishAlias = { double: 'pair', cloud: 'ruyi', flower: 'flower1' };
   const fishValid = { black: 1, white: 1, line: 1, invert: 1, flower1: 1, flower2: 1, flower3: 1, flower4: 1, pair: 1, single: 1, shun: 1, ruyi: 1, none: 1 };
+  /* V4.14：图形库里的图片鱼尾存成「img:软件图标/鱼尾/xxx.png」，同样算合法值 */
+  const fishOk = v => fishValid[v] || /^img:/.test(String(v || ''));
   ['fishTop', 'fishBottom'].forEach(k => {
     let v = st.tree.spine[k];
     v = fishAlias[v] || v;
-    st.tree.spine[k] = fishValid[v] ? v : 'pair';
+    st.tree.spine[k] = fishOk(v) ? v : 'pair';
   });
   /* A3 书脊独立设置：V3.10 起按 SPINE_A3_DEFAULTS 补齐（不再整份复制 A4），
      已有 a3 只补缺，并把 V2.33 及以前的 a3TitleW/a3TitleH/a3HallW/a3HallH 迁移到 a3 内。 */
@@ -1964,7 +1988,7 @@ function normalizeDoc(d) {
   ['fishTop', 'fishBottom'].forEach(k => {
     let v = a3sp[k];
     v = fishAlias[v] || v;
-    a3sp[k] = fishValid[v] ? v : 'pair';
+    a3sp[k] = fishOk(v) ? v : 'pair';
   });
   if (rawA3.fishLinked == null) a3sp.fishLinked = a3sp.fishTop === a3sp.fishBottom ? 1 : 0;
   else a3sp.fishLinked = +rawA3.fishLinked ? 1 : 0;
@@ -5149,6 +5173,25 @@ const TITLE_PATTERNS = Object.assign({}, COVER_PATTERNS, {
   ornament: '回纹团花边框', bamboo: '竹节边框', ruyi: '如意云头', pearl: '联珠边框', wave: '海水江崖', none: '无花纹'
 });
 const COVER_BORDERS = { none: '无边框', double: '双线框', hui: '回纹框', cloud: '云纹框', flower: '花边角花' };
+/* V4.14：花纹下拉 = 内置花纹 + 软件图标\名称边框 / 底纹 里的图片（值写成 img:<相对路径>） */
+function patternSelectOptions(builtin, cat, cur) {
+  let h = Object.keys(builtin).map(k => '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + builtin[k] + '</option>').join('');
+  iconCatList(cat).forEach(f => {
+    if (!f || !f.url) return;
+    const v = libImgVal(f.url);
+    h += '<option value="' + esc(v) + '"' + (cur === v ? ' selected' : '') + '>图形库·' + esc(f.name || libFileName(f.url)) + '</option>';
+  });
+  return h;
+}
+function coverPatternOptions(cur) { return patternSelectOptions(COVER_PATTERNS, '底纹', cur); }
+function titlePatternOptions(cur) { return patternSelectOptions(TITLE_PATTERNS, '名称边框', cur); }
+/* 图形库刷新后，把已打开的封面/封底面板里的两个下拉就地换新，选择不丢 */
+function refreshPatternSelects() {
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+  const refill = (sel, html) => { const v = sel.value; sel.innerHTML = html; sel.value = v; };
+  document.querySelectorAll('select[data-cs="pattern"]').forEach(sel => refill(sel, coverPatternOptions(sel.value)));
+  document.querySelectorAll('select[data-cs="titlePattern"]').forEach(sel => refill(sel, titlePatternOptions(sel.value)));
+}
 function coverBg(page, g, cs) {
   if (cs.bgImage) {
     page.blocks.push({ k: 'rect', x: 0, y: 0, w: g.W, h: g.H, fill: cs.bg === 'pattern' ? '#fbf5e8' : '#fdfaf1' });
@@ -5161,6 +5204,12 @@ function coverBg(page, g, cs) {
   }
   page.blocks.push({ k: 'rect', x: 0, y: 0, w: g.W, h: g.H, fill: cs.bg === 'pattern' ? '#fbf5e8' : '#fdfaf1' });
   if (cs.bg !== 'pattern') return;
+  /* V4.14：底纹图案选图形库图片时，整页按图铺满（图本身即底纹纹样） */
+  const patPic = libImgRef(cs.pattern);
+  if (patPic) {
+    if (iconImgReady(patPic)) page.blocks.push({ k: 'img', src: patPic, x: 0, y: 0, w: g.W, h: g.H, fit: 'fill' });
+    return;
+  }
   const tone = '#d9cbb0', soft = '#eadfc7';
   if (cs.pattern === 'cloud') {
     for (let y = 22; y < g.H - 16; y += 32) {
@@ -5220,6 +5269,12 @@ function coverTitleBox(page, cs, x, y, w, h) {
   if (pw > 0) { const cx = x + w / 2; w = clamp(pw, 4, 600); x = cx - w / 2; }
   if (ph > 0) { const cy = y + h / 2; h = clamp(ph, 4, 600); y = cy - h / 2; }
   const c = cs.titlePatternColor || '#9c7b52';
+  /* V4.14：名称边框花纹选图形库图片时，按图片拉伸进谱名框，颜色用「花纹颜色」着色 */
+  const boxPic = libImgRef(p);
+  if (boxPic) {
+    if (iconImgReady(boxPic)) page.blocks.push({ k: 'img', src: boxPic, x, y, w, h, fit: 'fill', tint: c });
+    return;
+  }
   if (p === 'ornament') {
     page.blocks.push({ k: 'img', id: COVER_TITLE_ART, x, y, w, h, fit: 'fill', tint: c });
     return;
@@ -7683,7 +7738,7 @@ function* treePages() {
        不再把一窄条谱体贴在左边、右侧空一大片 */
     const blkX = (book && !ltr) ? treeX + Math.max(0, contentW - pw) : (book && def && def.full ? treeX + Math.max(0, (contentW - pw) / 2)
       : (model.chart ? treeX + Math.max(0, (contentW - pw) / 2) : treeX));
-    page.blocks.push({ k: 'tree', x: blkX, y: blkY, w: pw, h: blkH, model, ox, oy, scale, book, oShift: cont ? headUse / scale : 0,
+    page.blocks.push({ k: 'tree', x: blkX, y: blkY, w: pw, h: blkH, model, ox, oy, scale, book, colX: treeX, colW: contentW, oShift: cont ? headUse / scale : 0,
       genLane: (book || (model.chart && model.chartStack)) ? null : { x: genCX, y: blkY, h: blkH, laneW, oy, scale, rowH: model.rowH, gapY: (model.cfg && model.cfg.gapY) || 0,
         labels: model.nodes.reduce((a, n) => { a[n.depth] = a[n.depth] || genLabel(n.person.gen); return a; }, []) } });
     if (book) {
@@ -7983,7 +8038,7 @@ function vSpineTitleManual(page, text, cx, sw, y, maxH, opt) {
   drawSpineTitlePlan(page, text, cx, y, plan, opt.font, opt.color);
   return plan;
 }
-function spineFish(page, cx, y, size, dir, style, color, widthOverride) {
+function spineFish(page, cx, y, size, dir, style, color, widthOverride, laneW) {
   if (!style || style === 'none') return 0;
   /* 兼容旧设置名：double=对鱼尾，cloud=如意鱼尾，flower=花鱼尾第一种 */
   if (style === 'double') style = 'pair';
@@ -7991,6 +8046,28 @@ function spineFish(page, cx, y, size, dir, style, color, widthOverride) {
   if (style === 'flower') style = 'flower1';
   const w = Math.max(2.2, +widthOverride > 0 ? +widthOverride : size * 1.55), h = Math.max(1.8, size);
   const col = color || INK;
+  /* V4.14 图形库鱼尾：图本身就是上或下鱼尾的样子（图内已含边框与鱼尾朝向），
+     不再镜像；宽度默认铺满书脊内宽，高度按原图比例走。图还没加载完就先不画，
+     图到位后 iconImg 会自动重画一次。 */
+  const fishPic = libImgRef(style);
+  if (fishPic) {
+    const im = iconImgOf(fishPic);
+    if (im) {
+      const lane = +laneW > 0 ? +laneW : Math.max(w, 2.2);
+      const iw = +widthOverride > 0 ? Math.min(+widthOverride, lane * 0.98) : lane * 0.98;
+      const ih = Math.max(0.6, iw * im.naturalHeight / im.naturalWidth);
+      /* 图是「上」样却要画在下端（或反过来）时上下翻一次，保证鱼尾朝向始终朝版芯 */
+      const nm = libFileName(fishPic);
+      const artTop = nm.indexOf('上') >= 0, artBot = nm.indexOf('下') >= 0;
+      const needFlip = (dir === 'up' && artTop && !artBot) || (dir !== 'up' && artBot && !artTop);
+      page.blocks.push({ k: 'img', src: fishPic, x: cx - iw / 2, y: y, w: iw, h: ih, fit: 'fill', tint: col, flipY: needFlip });
+      return ih;
+    }
+    /* 图还没加载完：先不画（加载完 iconImg 会自动重画）；文件已被删掉则退回内置对鱼尾，不留空 */
+    const ent = iconImg(fishPic);
+    if (!ent || !ent.err) return 0;
+    style = 'pair';
+  }
   if (style === 'ruyi') {
     page.blocks.push({ k: 'circle', x: cx - w / 3, y: y + h / 2, r: h / 2.6, stroke: col, lw: 0.5 });
     page.blocks.push({ k: 'circle', x: cx + w / 3, y: y + h / 2, r: h / 2.6, stroke: col, lw: 0.5 });
@@ -8150,15 +8227,17 @@ function spineBlocks(page, idx, secName, widthOverride) {
   const fishW = +cfg.fishW > 0 ? Math.min(+cfg.fishW, sw * 0.94) : 0;
   const fishSize = +cfg.fishSize || 4.2;
   const fishTopY = cur + 0.8;
-  const fishTopH = spineFish(page, cx, fishTopY, fishSize, 'down', cfg.fishTop || cfg.fish, cfg.fishColor || INK, fishW);
+  const fishTopH = spineFish(page, cx, fishTopY, fishSize, 'down', cfg.fishTop || cfg.fish, cfg.fishColor || INK, fishW, sw);
   if (fishTopH) cur = fishTopY + fishTopH;
   const hallTxt = meta.hall || '';
   const hMaxH = +cfg.hallH > 0 ? clamp(+cfg.hallH, 3, avail * 0.4) : avail * 0.2;
   const hallH = hallTxt ? vSpineTitleSize(hallTxt, +cfg.hallSize || 20, sw, hMaxH, { wrap: 8, charW: +cfg.hallW || 0 }).h : 0;
   const hallY = bottom - hallH;
-  /* 自下而上：堂号贴底，下鱼尾压在堂号上，页码再在下鱼尾上 */
-  const lowerFishH = Math.max(1.8, fishSize);
-  const lowerFishY = hallY - 3 - lowerFishH;
+  /* 自下而上：堂号贴底，下鱼尾压在堂号上，页码再在下鱼尾上。
+     鱼尾实际高度与上鱼尾一致（同宽同比例），按上鱼尾真实返回高度预留，
+     并与堂号之间留固定间距，避免鱼尾图超高后下缘贴住堂号。 */
+  const lowerFishH = Math.max(1.8, fishTopH || fishSize);
+  const lowerFishY = hallY - 3.5 - lowerFishH;
   const pageTxt = page.pageNo ? String(page.pageNo) : '';
   const pageMaxH = Math.max(1, avail * 0.14);
   const pCapH = +cfg.pageH > 0 ? Math.min(clamp(+cfg.pageH, 1, pageMaxH), pageMaxH) : 0;
@@ -8167,7 +8246,7 @@ function spineBlocks(page, idx, secName, widthOverride) {
   const pageH = pageTxt ? vSpineTextSize(pageTxt, pSize, pCapH || pageMaxH) : 0;
   const pageY = lowerFishY - 3 - pageH;
   if (pageTxt) vSpineText(page, pageTxt, cx, pageY, pSize, cfg.pageFont || 'song', cfg.pageColor || INK2, pCapH || pageMaxH, { charW: +cfg.pageW || 0, maxW: sw * 0.9 });
-  spineFish(page, cx, lowerFishY, fishSize, 'up', cfg.fishBottom || cfg.fish, cfg.fishColor || INK, fishW);
+  spineFish(page, cx, lowerFishY, fishSize, 'up', cfg.fishBottom || cfg.fish, cfg.fishColor || INK, fishW, sw);
   /* 目录/版块名占书名上鱼尾与页码之间的整段空间，并在这段空间内上下居中 */
   const secText = page.contentTitle || secName || '';
   const secTop = cur + 2;
@@ -8413,6 +8492,170 @@ function tintedImage(img, color) {
   return c;
 }
 /* ============================================================
+   V4.14 · 软件图标库（安装目录\软件图标）
+   本软件用到的图片按类别放在安装目录下，各设置自动从这里调取：
+     软件图标\鱼尾        书脊上/下鱼尾纹样    → 设置 → 书脊 → 上/下鱼尾样式
+     软件图标\名称边框    谱名边框花纹          → 封面/封底 → 版式与花纹 → 名称边框花纹
+     软件图标\底纹        整页底纹图案          → 封面/封底 → 版式与花纹 → 底纹图案
+     软件图标\封面背景    整页背景图            → 封面/封底 → 版式与花纹 → 选择系统图片
+   用户自制图形丢进对应文件夹（或在设置里点「＋ 添加图片」上传）即进样式库，
+   不用改程序；设置里存的值统一写成 img:<相对路径>。
+   ============================================================ */
+const ICON_DIR = '软件图标';
+const ICON_CATS = ['鱼尾', '名称边框', '底纹', '封面背景'];
+const ICON_CAT_HINT = {
+  鱼尾: '书脊上/下鱼尾纹样',
+  名称边框: '封面、封底谱名边框花纹',
+  底纹: '封面、封底整页底纹',
+  封面背景: '封面、封底整页背景图'
+};
+const ICON_LIB = { ok: false, root: '', cats: { 鱼尾: [], 名称边框: [], 底纹: [], 封面背景: [] }, at: 0 };
+function iconCatList(cat) { return (ICON_LIB.cats && ICON_LIB.cats[cat]) || []; }
+/* 中文序号按数值排（样式一、二、三…），否则「一/二/三」会按字码排成 一/三/二 */
+function iconSortKey(name) {
+  const cn = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+  return String(name || '').replace(/[一二三四五六七八九十]/g, ch => '#' + String(cn[ch]).padStart(3, '0'));
+}
+function iconSortCats() {
+  ICON_CATS.forEach(c => {
+    const list = ICON_LIB.cats[c] || [];
+    list.sort((a, b) => iconSortKey(a.name).localeCompare(iconSortKey(b.name), 'zh-Hans-CN'));
+    ICON_LIB.cats[c] = list;
+  });
+}
+/* 设置值里的图片前缀：img:<相对路径>（相对安装目录，如 软件图标/鱼尾/黑鱼尾上样式一.png） */
+function libImgRef(v) { const s = String(v == null ? '' : v); return /^img:/.test(s) ? s.slice(4).trim() : ''; }
+function libImgVal(url) { return 'img:' + url; }
+function libFileName(url) {
+  try { return decodeURIComponent(String(url || '').split('/').pop() || ''); } catch (e) { return String(url || ''); }
+}
+/* 一张图只建一次 Image 对象；到位后清鱼尾缩略图缓存并重画，免得先画成空白 */
+const ICON_IMG = new Map();
+function iconImg(url) {
+  const s = String(url || '');
+  if (!s) return null;
+  let e = ICON_IMG.get(s);
+  if (e) return e;
+  e = { im: new Image(), ok: false, err: false };
+  e.im.onload = () => {
+    e.ok = true;
+    try { clearFishThumbs(); } catch (err) {}
+    repaintFishPickers();
+    try { zaRerenderSoon(); } catch (err) {}
+  };
+  e.im.onerror = () => { e.err = true; };
+  e.im.src = s;
+  ICON_IMG.set(s, e);
+  return e;
+}
+function iconImgOf(url) { const e = iconImg(url); return e && e.ok && e.im.naturalWidth ? e.im : null; }
+function iconImgReady(url) { return !!iconImgOf(url); }
+/* 读图形库：优先问本地服务（安装目录里的真实文件夹），无服务时退回内置名单 */
+async function loadIconLib(quiet) {
+  try {
+    const r = await lypApi('/api/icons/all');
+    const cats = (r && r.cats) || {};
+    ICON_LIB.ok = !!(r && r.ok);
+    ICON_LIB.root = (r && r.root) || '';
+    ICON_LIB.at = Date.now();
+    ICON_CATS.forEach(c => { ICON_LIB.cats[c] = Array.isArray(cats[c]) ? cats[c] : []; });
+    iconSortCats();
+    ICON_CATS.forEach(c => ICON_LIB.cats[c].forEach(f => { if (f && f.url) iconImg(f.url); }));
+    if (!quiet) refreshIconViews();
+    return ICON_LIB;
+  } catch (e) {
+    ICON_LIB.ok = false;
+    if (!quiet && typeof console !== 'undefined') console.warn('图形库读取失败（本地服务未连上）：', e && e.message);
+    return ICON_LIB;
+  }
+}
+function refreshIconViews() {
+  try { clearFishThumbs(); } catch (e) {}
+  repaintFishPickers();
+  refreshPatternSelects();
+  repaintStylePickers();
+}
+function repaintFishPickers() {
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+  $$('[data-fish-picker]').forEach(wrap => {
+    const input = $('[data-s]', wrap), main = $('[data-fish-main]', wrap), nm = $('[data-fish-name]', wrap), pop = $('.fish-pop', wrap);
+    if (!input) return;
+    const dir = /fishBottom/.test(input.dataset.s) ? 'up' : 'down';
+    if (pop && wrap.dataset.fishOpts === '1') pop.innerHTML = fishOptionsHtml(dir, input.value);
+    if (nm) nm.textContent = fishStyleName(input.value);
+    if (main) paintFishThumb(main, input.value, dir);
+    if (wrap.dataset.fishOpts === '1') $$('[data-fish-canvas]', wrap).forEach(cv => paintFishThumb(cv, cv.dataset.fishCanvas, dir));
+  });
+}
+/* 图形库操作条：加图、刷新、打开文件夹（三处设置共用） */
+function iconLibBar(cat) {
+  const n = iconCatList(cat).length;
+  return '<div class="row" style="gap:8px;align-items:center;margin:6px 0 2px;flex-wrap:wrap">' +
+    '<span class="hint" style="margin:0">图形库 ' + esc(ICON_DIR + '\\' + cat) + '：' + esc(ICON_CAT_HINT[cat] || '') + '，现有 ' + n + ' 张</span>' +
+    '<button type="button" class="btn sm" data-iconlib="add" data-iconcat="' + esc(cat) + '">＋ 添加图片</button>' +
+    '<button type="button" class="btn sm" data-iconlib="refresh" data-iconcat="' + esc(cat) + '">刷新图形库</button>' +
+    '<button type="button" class="btn sm" data-iconlib="open" data-iconcat="' + esc(cat) + '">打开文件夹</button></div>';
+}
+function iconFileB64(file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(String(fr.result || ''));
+    fr.onerror = () => rej(new Error('图片读取失败'));
+    fr.readAsDataURL(file);
+  });
+}
+async function iconLibAdd(cat) {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = IMG_ACCEPT;
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    try {
+      const dataUrl = await iconFileB64(f);
+      const b64 = dataUrl.indexOf(',') >= 0 ? dataUrl.slice(dataUrl.indexOf(',') + 1) : '';
+      if (!b64) throw new Error('图片内容为空');
+      const r = await lypApi('/api/icons/save', { method: 'POST', body: JSON.stringify({ cat: cat, name: f.name || (cat + '.png'), b64: b64 }) });
+      if (!r || !r.ok) throw new Error((r && r.error) || '写入失败');
+      await loadIconLib(true);
+      refreshIconViews();
+      toast('已加入图形库：' + (r.name || f.name));
+    } catch (e) {
+      toast('加入图形库失败：' + ((e && e.message) || e));
+    }
+  };
+  inp.style.display = 'none';
+  document.body.appendChild(inp);
+  inp.click();
+}
+async function iconLibOpen(cat) {
+  try {
+    await lypApi('/api/icons/open', { method: 'POST', body: JSON.stringify({ cat: cat }) });
+    toast('已打开 ' + ICON_DIR + '\\' + cat);
+  } catch (e) {
+    toast('打不开文件夹。请手动打开：安装目录\\' + ICON_DIR + '\\' + cat);
+  }
+}
+async function iconLibRefresh(cat) {
+  await loadIconLib(true);
+  refreshIconViews();
+  toast('图形库已刷新：' + cat + ' ' + iconCatList(cat).length + ' 张');
+}
+/* 图形库按钮统一走事件委托，设置面板重绘后照样能用 */
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', ev => {
+    const el = ev.target;
+    const b = el && el.closest ? el.closest('[data-iconlib]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const act = b.dataset.iconlib, cat = b.dataset.iconcat || '鱼尾';
+    if (act === 'add') iconLibAdd(cat);
+    else if (act === 'open') iconLibOpen(cat);
+    else iconLibRefresh(cat);
+  }, true);
+}
+/* ============================================================
    V3.06 · 世代章牌样式
    除最简「黑底白字」外，另备六种拟古章牌：玄漆双框、乌木银框、朱印篆章、
    竹简刻字、碑额拓片、绫绢描金。屏幕、PDF、WORD 与打印共用同一套画法。
@@ -8605,7 +8848,12 @@ function drawBlocks(ctx, page, unit) {
       if (img && img.complete && img.naturalWidth) {
         const pic = b.tint ? tintedImage(img, b.tint) : img;
         if (b.fit === 'fill') {
-          ctx.drawImage(pic, b.x, b.y, b.w, b.h);
+          /* V4.14：flipY=上下翻过来画（图形库鱼尾放在另一头又找不到同款时用） */
+          if (b.flipY) {
+            ctx.save(); ctx.translate(b.x, b.y + b.h); ctx.scale(1, -1);
+            ctx.drawImage(pic, 0, 0, b.w, b.h);
+            ctx.restore();
+          } else ctx.drawImage(pic, b.x, b.y, b.w, b.h);
         } else {
           const r = b.fit === 'cover' ? Math.max(b.w / img.naturalWidth, b.h / img.naturalHeight) : Math.min(b.w / img.naturalWidth, b.h / img.naturalHeight);
           const w = img.naturalWidth * r, h = img.naturalHeight * r;
@@ -8622,10 +8870,14 @@ function drawBlocks(ctx, page, unit) {
       }
     } else if (b.k === 'tree') {
       ctx.save();
-      ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); ctx.clip();
+      const colX0 = b.colX != null ? b.colX : b.x;
+      const colW0 = b.colW != null ? b.colW : b.w;
+      ctx.beginPath(); ctx.rect(colX0, b.y, colW0, b.h); ctx.clip();
       ctx.translate(b.x - b.ox * b.scale, b.y - b.oy * b.scale);
       ctx.scale(b.scale, b.scale);
-      if (b.book) drawTreeBook(ctx, b.model, S.doc.settings, { x: b.ox, y: b.oy }, { x: b.ox + b.w / b.scale, y: b.oy + b.h / b.scale });
+      const edge = { x: b.ox + (colX0 - b.x) / b.scale, y: b.oy };
+      const edge2 = { x: b.ox + (colX0 + colW0 - b.x) / b.scale, y: b.oy + b.h / b.scale };
+      if (b.book) drawTreeBook(ctx, b.model, S.doc.settings, { x: b.ox, y: b.oy }, { x: b.ox + b.w / b.scale, y: b.oy + b.h / b.scale }, b.lod, edge, edge2);
       else drawTreeModel(ctx, b.model, S.doc.settings, { x: b.ox, y: b.oy }, { x: b.ox + b.w / b.scale, y: b.oy + b.h / b.scale }, b.scale, b.oShift || 0);
       ctx.restore();
       /* 世代标注画在图框左侧的世代条里（图框裁切之外，单独画，不会被裁成半个字） */
@@ -8686,8 +8938,9 @@ function drawBlocks(ctx, page, unit) {
   });
   const st = S.doc.settings;
   if (!(st.show && st.show.pageFrame === 0) && page.type !== 'cover' && page.type !== 'back' && page.type !== 'blank') {
-    const fr = Object.assign({ style: 'double', color: INK, innerColor: INK2, top: 0, right: 0, bottom: 0, left: 0 }, (st.show && st.show.frame) || {});
+    const fr = Object.assign({ style: 'double', color: '#c8342c', innerColor: '#c8342c', lw: 1.1, top: 0, right: 0, bottom: 0, left: 0 }, (st.show && st.show.frame) || {});
     const t = Math.max(0, +fr.top || 0), r = Math.max(0, +fr.right || 0), bt = Math.max(0, +fr.bottom || 0), l = Math.max(0, +fr.left || 0);
+    const frLw = Math.max(0.2, Math.min(5, +fr.lw || 1.1));
     const style = fr.style || 'double';
     const dash = style === 'dashed' ? [4, 2.4] : style === 'dotted' ? [1.2, 1.8] : [];
     /* 外框贴页面原始版心，内框贴正文内芯（书脊占用的边条在内外框之间） */
@@ -8699,12 +8952,13 @@ function drawBlocks(ctx, page, unit) {
     };
     if (style === 'none') { /* 不画 */ }
     else if (style === 'double') {
-      frameRect(0, 0.95, fr.color || INK);
+      /* 一粗一细：外线粗（用户可调线宽），内线细（0.35mm），两线配对 */
+      frameRect(0, frLw, fr.color || '#c8342c');
       /* 内线框与正文表格最外缘重合（版心四周），不再向内缩进 */
-      ctx.strokeStyle = fr.innerColor || INK2; ctx.lineWidth = 0.5;
+      ctx.strokeStyle = fr.innerColor || '#c8342c'; ctx.lineWidth = 0.35;
       ctx.setLineDash(dash); ctx.strokeRect(g.mL, g.mT, g.cw, g.ch); ctx.setLineDash([]);
     }
-    else frameRect(0, 0.95, fr.color || INK);
+    else frameRect(0, frLw, fr.color || '#c8342c');
   }
   const cols = pageColumns(g);
   if (cols.length > 1 && page.type !== 'cover' && page.type !== 'back' && page.type !== 'tree') {
@@ -8718,7 +8972,7 @@ function drawBlocks(ctx, page, unit) {
 }
 function frColor() {
   const fr = (S.doc.settings.show && S.doc.settings.show.frame) || {};
-  return fr.innerColor || '#4b453c';
+  return fr.innerColor || '#c8342c';
 }
 const _imgCache = new Map();
 function imgFor(id) {
@@ -9876,7 +10130,7 @@ function drawModernColRules(ctx, model, st) {
   ctx.stroke();
   ctx.restore();
 }
-function drawTreeBook(ctx, model, settings, view, view2, lod) {
+function drawTreeBook(ctx, model, settings, view, view2, lod, edge, edge2) {
   const st = settings || S.doc.settings;
   const bandH = model.bandH;
   const style = treeLineStyle(st), lineColor = treeLineColor(st);
@@ -9887,6 +10141,9 @@ function drawTreeBook(ctx, model, settings, view, view2, lod) {
   if (treeIsOu(st)) drawTreeGenRules(ctx, model, st, view, view2);
   const inView = n => (!view || !view2) ? true
     : (n.y >= view.y - 0.2 && n.y + n.h <= view2.y + 0.2 && treeNodeX0(n) >= view.x - 0.2 && treeNodeX1(n) <= view2.x + 0.2);
+  /* 可见窗口（view/view2）只用于人物是否落在本页；跨页/跨列横轨的端点锚到整栏栏边（edge/edge2），
+     稀疏分页块按墨迹收窄时，横线仍能通到栏边，不再停在块墨迹处。 */
+  const ex = edge || view, ex2 = edge2 || view2;
   const nm = treeEl(st, 'name', 'export');
   /* 带内有余量（页高均摊后高出内容真实高度）时：人名加粗；富余 ≥4mm 再上调一档字号（封顶 18pt），
      避免长名（多字竖排）放大后溢出叠压。 */
@@ -9972,8 +10229,8 @@ function drawTreeBook(ctx, model, settings, view, view2, lod) {
         else if (k.y > view2.y + 0.2) vdown = true;          // 列未出界但落到下一行
       });
       if (vdown) strokeTreeSegSafe(ctx, px, railY, px, view2.y, style, lineColor, rects);
-      if (lx) strokeTreeSegSafe(ctx, view.x, railY, px, railY, style, lineColor, rects);
-      if (rx) strokeTreeSegSafe(ctx, px, railY, view2.x, railY, style, lineColor, rects);
+      if (lx) strokeTreeSegSafe(ctx, ex.x, railY, px, railY, style, lineColor, rects);
+      if (rx) strokeTreeSegSafe(ctx, px, railY, ex2.x, railY, style, lineColor, rects);
     }
   });
   // 1b. 跨页接头：父代不在本页时补线到子代圆圈，保证「一人一线」不漏
@@ -10015,7 +10272,7 @@ function drawTreeBook(ctx, model, settings, view, view2, lod) {
         /* 父在左右邻页（横向跨列）：即使本页是首带，也走空档横线接入，不从页顶垂线 */
         const parentSide = pn && !(pcx >= view.x - 0.1 && pcx <= view2.x + 0.1) && Math.abs(pcx - cx) > 0.2;
         if (parentSide) {
-          const edgeX = pcx < cx ? view.x : view2.x;
+          const edgeX = pcx < cx ? ex.x : ex2.x;
           const railYC = crossRailY(pLineTop, cy);
           strokeTreeSegSafe(ctx, edgeX, railYC, cx, railYC, style, lineColor, rects);
           if (cy > railYC + 0.05) strokeTreeSegSafe(ctx, cx, railYC, cx, cy, style, lineColor, rects);
@@ -10031,7 +10288,7 @@ function drawTreeBook(ctx, model, settings, view, view2, lod) {
       } else {
         /* 页面中段的节点，父代只能在左右页外（上下已被窗口覆盖）：从页边横向接入。
            横线走子代带顶空档（与父页断头横轨同一高度），再竖线接入圆圈，跨页两段在页缝对齐。 */
-        const edgeX = pcx < cx ? view.x : view2.x;
+        const edgeX = pcx < cx ? ex.x : ex2.x;
         const railYC = crossRailY(pLineTop, cy);
         if (pn) {
           strokeTreeSegSafe(ctx, edgeX, railYC, cx, railYC, style, lineColor, rects);
@@ -10062,7 +10319,7 @@ function drawTreeBook(ctx, model, settings, view, view2, lod) {
         if (!(view.y - 0.2 < ry && ry < view2.y + 0.2)) return;
         const loX = Math.min(px, kx), hiX = Math.max(px, kx);
         if (!(view.x >= loX - 0.3 && view2.x <= hiX + 0.3)) return;
-        strokeTreeSegSafe(ctx, view.x, ry, view2.x, ry, style, lineColor, rects);
+        strokeTreeSegSafe(ctx, ex.x, ry, ex2.x, ry, style, lineColor, rects);
       }
     });
   }
@@ -10829,7 +11086,7 @@ function a3MergedSpine(left, right, idx) {
   const fishH = Math.max(1.8, +cfg.fishSize > 0 ? +cfg.fishSize : Math.min(sw * 0.34, 11));
   const fishW = +cfg.fishW > 0 ? clamp(+cfg.fishW, 2.2, Math.max(2.2, sw * 0.92)) : 0;
   const fishTopY = cur + 0.8;
-  const fishDown = spineFish(page, cx, fishTopY, fishH, 'down', cfg.fishTop || cfg.fish, cfg.fishColor || INK, fishW);
+  const fishDown = spineFish(page, cx, fishTopY, fishH, 'down', cfg.fishTop || cfg.fish, cfg.fishColor || INK, fishW, sw);
   if (fishDown) cur = fishTopY + fishDown;
   const hallMaxH = +cfg.hallH > 0 ? clamp(+cfg.hallH, 3, availIn * 0.35) : availIn * 0.22;
   const hallPlan = hallTxt
@@ -10839,9 +11096,9 @@ function a3MergedSpine(left, right, idx) {
   const hallH = hallPlan ? hallPlan.h : 0;
   /* 堂号贴版芯内边（留 pad），下鱼尾压在堂号上 */
   const hallY = y2i - hallH;
-  const fishUpSize = fishH;
-  const fishUpY = hallY - fishUpSize - 3;
-  if (fishUpY > cur) spineFish(page, cx, fishUpY, fishUpSize, 'up', cfg.fishBottom || cfg.fish, cfg.fishColor || INK, fishW);
+  const fishUpSize = Math.max(1.8, fishDown || fishH);
+  const fishUpY = hallY - fishUpSize - 3.5;
+  if (fishUpY > cur) spineFish(page, cx, fishUpY, fishUpSize, 'up', cfg.fishBottom || cfg.fish, cfg.fishColor || INK, fishW, sw);
   /* 两栏竖排：左栏对应该页左书脊，右栏对应该页右书脊 */
   const colsTop = cur + 1;
   const colW = sw / 2;
@@ -10891,6 +11148,7 @@ function shiftPreviewBlock(b, dx) {
   if (typeof q.x === 'number') q.x += dx;
   if (typeof q.x1 === 'number') q.x1 += dx;
   if (typeof q.x2 === 'number') q.x2 += dx;
+  if (typeof q.colX === 'number') q.colX += dx;
   if (Array.isArray(q.points)) q.points = q.points.map(pt => Object.assign({}, pt, { x: pt.x + dx }));
   return q;
 }
@@ -13133,9 +13391,9 @@ function viewLayoutSettings(el) {
     '<div class="f"><label>方向</label><select id="lyOrient"><option value="p"' + (st.page.orient !== 'l' ? ' selected' : '') + '>纵向</option><option value="l"' + (st.page.orient === 'l' ? ' selected' : '') + '>横向</option></select></div>' +
     '<div class="f"><label>分栏</label><select id="lyCols">' + [1, 2, 3, 4].map(n => '<option value="' + n + '"' + (n === st.page.cols ? ' selected' : '') + '>' + n + ' 栏</option>').join('') + '</select></div>' +
     '<div class="f"><label>栏间距（mm）</label><input id="lyGap" type="number" min="2" max="30" step="1" value="' + st.page.colGap + '"></div>' +
-    '<div class="f"><label>边框类型</label><select id="lyFrame">' + [['double', '双线框'], ['single', '单线框'], ['dashed', '虚线框'], ['dotted', '点线框'], ['none', '无边框']].map(x => '<option value="' + x[0] + '"' + ((st.show.frame.style || 'double') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></div>' +
-    '<div class="f"><label>边框颜色</label><input id="lyFrameColor" type="color" value="' + (st.show.frame.color || '#231f1b') + '"></div>' +
-    '<div class="f"><label>内框颜色</label><input id="lyInnerColor" type="color" value="' + (st.show.frame.innerColor || '#4b453c') + '"></div>' +
+    stylePickerHtml('frame', '边框类型', st.show.frame.style || 'double', 'id', 'lyFrame') +
+    '<div class="f"><label>边框颜色</label><input id="lyFrameColor" type="color" value="' + (st.show.frame.color || '#c8342c') + '"></div>' +
+    '<div class="f"><label>内框颜色</label><input id="lyInnerColor" type="color" value="' + (st.show.frame.innerColor || '#c8342c') + '"></div>' +
     '<div class="f"><label>版块定位</label><label class="chk"><input id="lyEnabled" type="checkbox"' + (st.layout.enabled ? ' checked' : '') + '> 启用拖动定位（书脊、世代、世系图、世系表）</label></div>' +
     '</div><div class="row" style="margin-top:8px"><button class="btn sm" id="lyPreset">版面选择</button><button class="btn sm" id="lyReset">恢复默认定位</button><span class="sp"></span><span class="hint">改动自动保存</span></div></div>' +
     '<div class="card" style="margin-top:12px"><h3>版块位置（百分比）</h3><table class="tbl"><thead><tr><th>版块</th><th>左</th><th>上</th><th>宽</th><th>高</th></tr></thead><tbody>' +
@@ -13161,9 +13419,9 @@ function viewLayoutSettings(el) {
     const ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = st.show.frame.color || '#231f1b'; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = st.show.frame.color || '#c8342c'; ctx.lineWidth = 1.6;
     ctx.strokeRect(g.mL * unit, g.mT * unit, g.cw * unit, g.ch * unit);
-    ctx.strokeStyle = st.show.frame.innerColor || '#4b453c'; ctx.lineWidth = 0.6;
+    ctx.strokeStyle = st.show.frame.innerColor || '#c8342c'; ctx.lineWidth = 0.5;
     ctx.strokeRect((st.page.ml + spineWidth()) * unit, g.mT * unit, (g.W - st.page.ml - spineWidth() - st.page.mr) * unit, g.ch * unit);
     const cols = pageColumns(Object.assign({}, g, { mL: st.page.ml + spineWidth(), cw: g.W - st.page.ml - spineWidth() - st.page.mr }));
     if (cols.length > 1) {
@@ -13241,6 +13499,7 @@ function viewLayoutSettings(el) {
   $('#lyOrient', el).addEventListener('change', e => { st.page.orient = e.target.value === 'l' ? 'l' : 'p'; draw(); rebuildDoc(); scheduleSave(); });
   $('#lyCols', el).addEventListener('change', () => { applyPage(); rebuildDoc(); scheduleSave(); });
   $('#lyGap', el).addEventListener('change', () => { applyPage(); rebuildDoc(); scheduleSave(); });
+  initStylePickers(el);
   $('#lyFrame', el).addEventListener('change', e => { st.show.frame.style = e.target.value; draw(); rebuildDoc(); scheduleSave(); });
   $('#lyFrameColor', el).addEventListener('input', e => { st.show.frame.color = e.target.value; draw(); scheduleSave(); });
   $('#lyInnerColor', el).addEventListener('input', e => { st.show.frame.innerColor = e.target.value; draw(); scheduleSave(); });
@@ -15746,19 +16005,65 @@ applyUiTheme(uiThemeId(), true);
 /* ---------------- 族谱设置 ---------------- */
 const CHRON_FIELD_LABEL = { photo: '照片', zi: '字', hao: '号', rank: '行第', birth: '生', death: '卒', burial: '葬', live: '居地', spouse: '配偶', children: '子女', note: '备注', biog: '生平简介' };
 const FISH_STYLES = [['black', '黑鱼尾'], ['white', '白鱼尾'], ['line', '线鱼尾'], ['invert', '倒鱼尾'], ['flower1', '花鱼尾·卷叶'], ['flower2', '花鱼尾·云瓣'], ['flower3', '花鱼尾·白描'], ['flower4', '花鱼尾·点花'], ['pair', '对鱼尾'], ['single', '单鱼尾'], ['shun', '顺鱼尾'], ['ruyi', '如意鱼尾'], ['none', '不画']];
-function fishStyleName(v) { if (v === 'flower') v = 'flower1'; const f = FISH_STYLES.find(x => x[0] === v); return f ? f[1] : '对鱼尾'; }
+/* V4.14：样式表 = 内置纹样 + 软件图标\鱼尾 里的图片。
+   上鱼尾选择器只列文件名带「上」的图，下鱼尾只列带「下」的图（图已画好朝向，
+   不再镜像）；文件名不带上下的一律两边都列。图片值写成 img:<相对路径>。 */
+function fishStyleList(orient) {
+  const out = FISH_STYLES.filter(x => x[0] !== 'none').slice();
+  iconCatList('鱼尾').forEach(f => {
+    if (!f || !f.url) return;
+    const nm = String(f.name || '');
+    const top = nm.indexOf('上') >= 0, bot = nm.indexOf('下') >= 0;
+    if (orient === 'up' && top && !bot) return;
+    if (orient === 'down' && bot && !top) return;
+    out.push([libImgVal(f.url), nm]);
+  });
+  out.push(['none', '不画']);
+  return out;
+}
+function fishStyleName(v) {
+  if (v === 'flower') v = 'flower1';
+  const pic = libImgRef(v);
+  if (pic) {
+    const f = iconCatList('鱼尾').find(x => x.url === pic);
+    return f ? f.name : (libFileName(pic) || '图形库纹样');
+  }
+  const f = FISH_STYLES.find(x => x[0] === v);
+  return f ? f[1] : '对鱼尾';
+}
+/* 上下鱼尾联动时找「同一式样的另一头」：文件名里的 上/下 互换，库里有就跟着换过去；
+   没有对应纹样就原样返回，画的时候会自动上下翻转，朝向不会错 */
+function fishPairOf(v) {
+  const pic = libImgRef(v);
+  if (!pic) return v;
+  const cur = iconCatList('鱼尾').find(x => x.url === pic);
+  if (!cur) return v;
+  const nm = String(cur.name || '');
+  const alt = nm.indexOf('上') >= 0 ? nm.replace('上', '下') : (nm.indexOf('下') >= 0 ? nm.replace('下', '上') : '');
+  if (!alt || alt === nm) return v;
+  const hit = iconCatList('鱼尾').find(x => x.name === alt);
+  return hit ? libImgVal(hit.url) : v;
+}
+function fishOptionsHtml(dir, cur) {
+  return fishStyleList(dir).map(([v, l]) => {
+    const big = v === cur;
+    return '<button type="button" class="fish-opt' + (big ? ' on' : '') + '" data-fish-v="' + esc(v) + '"><canvas width="' + (big ? 116 : 84) + '" height="' + (big ? 68 : 52) + '" data-fish-canvas="' + esc(v) + '"></canvas><span>' + esc(l) + '</span></button>';
+  }).join('');
+}
 function fishPickerHtml(key, label, cur) {
   cur = cur || 'pair';
-  const item = (v, l, big) => '<button type="button" class="fish-opt' + (v === cur ? ' on' : '') + '" data-fish-v="' + v + '"><canvas width="' + (big ? 116 : 84) + '" height="' + (big ? 68 : 52) + '" data-fish-canvas="' + v + '"></canvas><span>' + l + '</span></button>';
-  return '<div class="f fish-pick" data-fish-picker="' + key + '" data-fish-dir="' + (/fishBottom/.test(key) ? 'up' : 'down') + '">' +
+  const dir = /fishBottom/.test(key) ? 'up' : 'down';
+  return '<div class="f fish-pick" data-fish-picker="' + key + '" data-fish-dir="' + dir + '">' +
     '<label>' + label + '</label>' +
-    '<input type="hidden" data-s="' + key + '" value="' + cur + '">' +
-    '<button type="button" class="fish-trigger"><canvas width="116" height="68" data-fish-main></canvas><span data-fish-name>' + fishStyleName(cur) + '</span><i>▾</i></button>' +
-    '<div class="fish-pop">' + FISH_STYLES.map(([v, l]) => item(v, l)).join('') + '</div></div>';
+    '<input type="hidden" data-s="' + key + '" value="' + esc(cur) + '">' +
+    '<button type="button" class="fish-trigger"><canvas width="116" height="68" data-fish-main></canvas><span data-fish-name>' + esc(fishStyleName(cur)) + '</span><i>▾</i></button>' +
+    '<div class="fish-pop">' + fishOptionsHtml(dir, cur) + '</div></div>';
 }
 /* V3.18 提速：鱼尾缩略图按「纹样｜方向｜尺寸」缓存，同一张图只画一次，之后整张拷贝。
    面板里 4 个选择器共 56 个 canvas，原先每次打开都要逐笔重画，这是书脊设置偏慢的主因之一。 */
 const FISH_THUMB_CACHE = new Map();
+/* V4.14：图形库图片加载完成后要清掉缩略图缓存，否则缩略图会停在“图未到位”时的空白 */
+function clearFishThumbs() { FISH_THUMB_CACHE.clear(); }
 function paintFishThumbRaw(cv, style, dir) {
   if (!cv) return;
   const ctx = cv.getContext('2d'), dpr = 2;
@@ -15771,7 +16076,8 @@ function paintFishThumbRaw(cv, style, dir) {
     ctx.beginPath(); ctx.moveTo(9, 16); ctx.lineTo(49, 16); ctx.stroke();
     return;
   }
-  spineFish(pg, 10, 3, 5, dir, style, '#8a2f24');
+  /* laneW=18：缩略图按整幅书脊宽画，图片纹样才能看清形状 */
+  spineFish(pg, 10, 3, 5, dir, style, '#8a2f24', 0, 18);
   ctx.save(); ctx.scale(3.1, 3.1); drawBlocks(ctx, pg, 3.1); ctx.restore();
 }
 /* 把缓存好的位图整张贴到可见 canvas 上 */
@@ -15817,14 +16123,326 @@ function initFishPickers(root) {
       $$('.fish-pick.open', root).forEach(x => x.classList.remove('open'));
       if (!open) { paintOptions(); wrap.classList.add('open'); }
     });
-    $$('.fish-opt', wrap).forEach(btn => btn.addEventListener('click', e => {
+    /* V4.14：下拉项改成委托绑定——图形库刷新后重画下拉，新加的纹样照样点得动 */
+    wrap.addEventListener('click', e => {
+      const btn = e.target && e.target.closest ? e.target.closest('.fish-opt') : null;
+      if (!btn || !wrap.contains(btn)) return;
       e.stopPropagation();
       input.value = btn.dataset.fishV;
       name.textContent = fishStyleName(input.value);
       $$('.fish-opt', wrap).forEach(x => x.classList.toggle('on', x === btn));
       paintAll(); wrap.classList.remove('open');
       input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+}
+
+/* ============================================================
+   通用线条/花纹样式选择器（V4.16）：缩略图 + 名称的小下拉，
+   位置太窄或点「大窗浏览」时弹大窗，卡片展示缩略图、名称与说明。
+   复用既有隐藏 input 的 change 事件，原有数据绑定（data-s / data-fr / data-cs / id）无需改动。
+   ============================================================ */
+const STYLE_PICKERS = {
+  frame: {
+    title: '页面外框线型', kind: 'line',
+    items: [
+      ['double', '一粗一细双线', '外粗内细、两线紧靠的传统双线框；默认红色，可在「外框颜色」里改色'],
+      ['single', '单线框', '四周单根实线围成的页面外框'],
+      ['dashed', '虚线框', '四周由短划线组成的虚线框'],
+      ['dotted', '点线框', '四周由圆点连成的点线框'],
+      ['none', '不画外框', '页面四周不加外框线']
+    ]
+  },
+  bind: {
+    title: '装订线样式', kind: 'line',
+    items: [
+      ['line', '单线装订线', '单根实线装订线'],
+      ['double', '双线装订线', '两根平行细线组成的装订线'],
+      ['dashed', '虚线装订线', '短划线装订线'],
+      ['dotted', '点线装订线', '圆点连成的装订线'],
+      ['rope', '绳纹装订线', '扭绳纹样的装订线']
+    ]
+  },
+  treeLine: {
+    title: '世系图连线线型', kind: 'line',
+    items: [
+      ['straight', '直线', '直角直线连接父子与配偶'],
+      ['double', '双线', '两根平行细线连接'],
+      ['dashed', '虚线', '短划线连接'],
+      ['dotted', '点线', '圆点连线'],
+      ['bead', '垂珠线', '线上串小珠点的垂珠式连线']
+    ]
+  },
+  coverBorder: {
+    title: '封面页面边框', kind: 'border',
+    items: [
+      ['none', '无边框', '封面四周不加边框'],
+      ['double', '双线框', '外粗内细双线边框'],
+      ['hui', '回纹框', '四角带回纹折角的边框'],
+      ['cloud', '云纹框', '上下沿排布云头纹的边框'],
+      ['flower', '花边角花', '四角饰花的边框']
+    ]
+  },
+  coverPattern: {
+    title: '封面底纹图案', kind: 'pattern', cat: '底纹',
+    items: [
+      ['cloud', '云纹', '两侧排布云头圆圈的底纹'],
+      ['flower', '花纹', '散点小花底纹'],
+      ['grid', '回纹格', '细方格网底纹'],
+      ['seal', '朱印纹', '层层方框相套的印纹底纹']
+    ]
+  },
+  titlePattern: {
+    title: '谱名边框花纹', kind: 'pattern', cat: '名称边框',
+    items: [
+      ['cloud', '云头纹', '上沿排布云头圆圈'],
+      ['flower', '四角花', '四角饰小花'],
+      ['grid', '双回纹格', '内外双圈回纹格'],
+      ['seal', '朱印小圈', '一角朱印小圈'],
+      ['ornament', '回纹团花', '内置回纹团花边框纹样'],
+      ['bamboo', '竹节边框', '两侧竹节竖框'],
+      ['ruyi', '如意云头', '四角如意云头'],
+      ['pearl', '联珠边框', '两侧串珠竖框'],
+      ['wave', '海水江崖', '下沿水波纹样'],
+      ['none', '无花纹', '谱名不加花纹边框']
+    ]
+  }
+};
+function stylePickerItems(key) {
+  const def = STYLE_PICKERS[key];
+  if (!def) return [];
+  const items = def.items.slice();
+  if (def.cat) {
+    iconCatList(def.cat).forEach(f => {
+      if (f && f.url) items.push([libImgVal(f.url), '图形库·' + (f.name || libFileName(f.url)), '本机图形库「' + def.cat + '」里的自制纹样']);
+    });
+  }
+  return items;
+}
+function styleItemName(key, v) {
+  const it = stylePickerItems(key).find(x => x[0] === v);
+  return it ? it[1] : (v == null ? '' : String(v));
+}
+function stylePickerColor(key) {
+  const st = (S.doc && S.doc.settings) || {};
+  if (key === 'frame') return ((st.show && st.show.frame && st.show.frame.color) || '#c8342c');
+  if (key === 'bind') {
+    const sp = st.tree && st.tree.spine;
+    if (!sp) return '#8a2f24';
+    return (sp.a3 && sp.a3.bindColor) || sp.bindColor || '#8a2f24';
+  }
+  if (key === 'treeLine') return (st.tree && st.tree.lineColor) || '#c8342c';
+  return '#9c7b52';
+}
+function paintLineThumb(ctx, v, W, H, color) {
+  const cy = H / 2;
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round';
+  if (v === 'single' || v === 'straight') {
+    ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(6, cy); ctx.lineTo(W - 6, cy); ctx.stroke();
+  } else if (v === 'double') {
+    ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(6, cy - 3.5); ctx.lineTo(W - 6, cy - 3.5); ctx.stroke();
+    ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(6, cy + 3.5); ctx.lineTo(W - 6, cy + 3.5); ctx.stroke();
+  } else if (v === 'dashed') {
+    ctx.lineWidth = 1.6; ctx.setLineDash([6, 3.5]);
+    ctx.beginPath(); ctx.moveTo(6, cy); ctx.lineTo(W - 6, cy); ctx.stroke(); ctx.setLineDash([]);
+  } else if (v === 'dotted') {
+    ctx.lineWidth = 1.4;
+    for (let x = 9; x < W - 6; x += 7) { ctx.beginPath(); ctx.arc(x, cy, 1.1, 0, Math.PI * 2); ctx.fill(); }
+  } else if (v === 'rope') {
+    ctx.lineWidth = 1.3; ctx.beginPath();
+    let up = false;
+    for (let x = 6; x <= W - 6; x += 5) { const y = cy + (up ? 3 : -3); if (x === 6) ctx.moveTo(x, y); else ctx.lineTo(x, y); up = !up; }
+    ctx.stroke();
+  } else if (v === 'bead') {
+    ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(6, cy); ctx.lineTo(W - 6, cy); ctx.stroke();
+    for (let x = 10; x < W - 6; x += 11) { ctx.beginPath(); ctx.arc(x, cy, 1.8, 0, Math.PI * 2); ctx.fill(); }
+  } else {
+    ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(6, cy); ctx.lineTo(W - 6, cy); ctx.stroke();
+  }
+}
+function paintBorderThumb(ctx, v, W, H, color) {
+  const m = 5;
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  if (v === 'none') {
+    ctx.setLineDash([3, 3]); ctx.lineWidth = 0.8;
+    ctx.strokeRect(m, m, W - 2 * m, H - 2 * m); ctx.setLineDash([]);
+    return;
+  }
+  if (v === 'double') {
+    ctx.lineWidth = 2.2; ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
+    ctx.lineWidth = 0.9; ctx.strokeRect(m + 4, m + 4, W - 2 * m - 8, H - 2 * m - 8);
+    return;
+  }
+  ctx.lineWidth = 1.4; ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
+  if (v === 'hui') {
+    ctx.lineWidth = 1.1;
+    const c = 9;
+    [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(q => {
+      ctx.beginPath(); ctx.moveTo(q[0], q[1] + q[3] * c); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[0] + q[2] * c, q[1]); ctx.stroke();
+    });
+  } else if (v === 'cloud') {
+    for (let x = m + 8; x < W - m - 4; x += 12) {
+      ctx.beginPath(); ctx.arc(x, m + 1, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, H - m - 1, 1.8, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (v === 'flower') {
+    [[m, m], [W - m, m], [m, H - m], [W - m, H - m]].forEach(q => {
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; ctx.beginPath(); ctx.arc(q[0] + Math.cos(a) * 3, q[1] + Math.sin(a) * 3, 1.6, 0, Math.PI * 2); ctx.fill(); }
+    });
+  }
+}
+function paintPatternThumb(ctx, v, W, H, color) {
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  const m = 6;
+  if (v === 'none') return;
+  if (v === 'cloud') {
+    for (let y = m + 4; y < H - m; y += 9) {
+      ctx.beginPath(); ctx.arc(m + 2, y, 2.4, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W - m - 2, y, 2.4, 0, Math.PI * 2); ctx.stroke();
+    }
+  } else if (v === 'flower') {
+    for (let y = m + 3; y < H - m; y += 8) for (let x = m + 3; x < W - m; x += 9) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, Math.PI * 2); ctx.fill(); }
+  } else if (v === 'grid') {
+    ctx.lineWidth = 0.7;
+    for (let x = m + 5; x < W - m; x += 8) { ctx.beginPath(); ctx.moveTo(x, m); ctx.lineTo(x, H - m); ctx.stroke(); }
+    for (let y = m + 5; y < H - m; y += 8) { ctx.beginPath(); ctx.moveTo(m, y); ctx.lineTo(W - m, y); ctx.stroke(); }
+  } else if (v === 'seal') {
+    ctx.lineWidth = 0.8;
+    for (let i = 0; i < 3; i++) ctx.strokeRect(m + i * 3, m + i * 3, W - 2 * m - i * 6, H - 2 * m - i * 6);
+  } else if (v === 'ornament') {
+    ctx.lineWidth = 1.4; ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
+    ctx.lineWidth = 0.8; ctx.strokeRect(m + 3, m + 3, W - 2 * m - 6, H - 2 * m - 6);
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, 3, 0, Math.PI * 2); ctx.stroke();
+  } else if (v === 'bamboo') {
+    ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(m + 2, m); ctx.lineTo(m + 2, H - m); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W - m - 2, m); ctx.lineTo(W - m - 2, H - m); ctx.stroke();
+    ctx.lineWidth = 0.9;
+    for (let y = m + 4; y < H - m; y += 7) {
+      ctx.beginPath(); ctx.moveTo(m, y); ctx.lineTo(m + 4, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W - m - 4, y); ctx.lineTo(W - m, y); ctx.stroke();
+    }
+  } else if (v === 'ruyi') {
+    ctx.lineWidth = 1.1;
+    [[m, m], [W - m, m], [m, H - m], [W - m, H - m]].forEach(q => { ctx.beginPath(); ctx.arc(q[0], q[1], 2.6, 0, Math.PI * 2); ctx.stroke(); });
+  } else if (v === 'pearl') {
+    for (let y = m + 3; y < H - m; y += 7) {
+      ctx.beginPath(); ctx.arc(m + 1, y, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(W - m - 1, y, 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (v === 'wave') {
+    ctx.lineWidth = 1.1; ctx.beginPath();
+    let up = false;
+    for (let x = m; x <= W - m; x += 5) { const y = H - m - 2 + (up ? 2 : -2); if (x === m) ctx.moveTo(x, y); else ctx.lineTo(x, y); up = !up; }
+    ctx.stroke();
+  }
+}
+function paintStyleThumb(cv, key, value) {
+  const def = STYLE_PICKERS[key];
+  if (!cv || !def) return;
+  const ctx = cv.getContext('2d');
+  const dpr = 2;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.scale(dpr, dpr);
+  const W = cv.width / dpr, H = cv.height / dpr;
+  const ref = libImgRef(value);
+  if (ref) {
+    const im = iconImgOf(ref);
+    if (im) ctx.drawImage(im, 3, 3, W - 6, H - 6);
+    return;
+  }
+  const color = stylePickerColor(key);
+  if (def.kind === 'line') paintLineThumb(ctx, value, W, H, color);
+  else if (def.kind === 'border') paintBorderThumb(ctx, value, W, H, color);
+  else paintPatternThumb(ctx, value, W, H, color);
+}
+function stylePickerHtml(key, label, value, bindAttr, bindVal) {
+  const items = stylePickerItems(key);
+  const name = styleItemName(key, value);
+  const opts = items.map(([v, l]) =>
+    '<button type="button" class="sp-opt' + (v === value ? ' on' : '') + '" data-sp-v="' + esc(v) + '">' +
+    '<canvas width="92" height="56" data-sp-canvas="' + esc(v) + '"></canvas><span>' + esc(l) + '</span></button>').join('') +
+    '<button type="button" class="sp-pop-more" data-sp-more>大窗浏览全部样式</button>';
+  return '<div class="f sp-pick" data-sp-picker="' + esc(key) + '">' +
+    '<label>' + esc(label) + '</label>' +
+    '<input type="hidden" ' + bindAttr + '="' + esc(bindVal) + '" value="' + esc(value) + '">' +
+    '<button type="button" class="sp-trigger"><canvas width="116" height="68" data-sp-main></canvas><span data-sp-name>' + esc(name) + '</span><i>▾</i></button>' +
+    '<div class="sp-pop">' + opts + '</div></div>';
+}
+let _spOutsideBound = false;
+function initStylePickers(root) {
+  $$('[data-sp-picker]', root).forEach(wrap => {
+    const key = wrap.dataset.spPicker;
+    const input = $('input[type=hidden]', wrap);
+    const nameEl = $('[data-sp-name]', wrap);
+    const main = $('[data-sp-main]', wrap);
+    if (!input) return;
+    const paintAll = () => {
+      paintStyleThumb(main, key, input.value);
+      $$('[data-sp-canvas]', wrap).forEach(cv => paintStyleThumb(cv, key, cv.dataset.spCanvas));
+    };
+    paintStyleThumb(main, key, input.value);
+    const syncOn = () => $$('.sp-opt', wrap).forEach(x => x.classList.toggle('on', x.dataset.spV === input.value));
+    input.addEventListener('change', () => {
+      if (nameEl) nameEl.textContent = styleItemName(key, input.value);
+      syncOn(); paintAll();
+    });
+    const trigger = $('.sp-trigger', wrap);
+    if (trigger) trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = wrap.classList.contains('open');
+      $$('.sp-pick.open', root).forEach(x => x.classList.remove('open'));
+      if (!open) { paintAll(); wrap.classList.add('open'); }
+    });
+    wrap.addEventListener('click', e => {
+      const more = e.target && e.target.closest ? e.target.closest('[data-sp-more]') : null;
+      if (more) { e.stopPropagation(); wrap.classList.remove('open'); openStyleModal(key, input, nameEl); return; }
+      const btn = e.target && e.target.closest ? e.target.closest('.sp-opt') : null;
+      if (!btn || !wrap.contains(btn)) return;
+      e.stopPropagation();
+      input.value = btn.dataset.spV;
+      if (nameEl) nameEl.textContent = styleItemName(key, input.value);
+      syncOn(); paintAll(); wrap.classList.remove('open');
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+  if (!_spOutsideBound && typeof document !== 'undefined' && document.addEventListener) {
+    _spOutsideBound = true;
+    document.addEventListener('click', () => $$('.sp-pick.open').forEach(x => x.classList.remove('open')));
+  }
+}
+function openStyleModal(key, input, nameEl) {
+  const items = stylePickerItems(key);
+  const def = STYLE_PICKERS[key];
+  const grid = '<div class="sp-modal-grid">' + items.map(([v, l, d]) =>
+    '<div class="sp-card' + (v === input.value ? ' on' : '') + '" data-sp-card="' + esc(v) + '">' +
+    '<canvas width="240" height="128" data-sp-mcanvas="' + esc(v) + '"></canvas><b>' + esc(l) + '</b><p>' + esc(d || '') + '</p></div>').join('') + '</div>';
+  const m = modal(def.title || '样式选择', grid, '', (w) => {
+    $$('[data-sp-mcanvas]', w).forEach(cv => paintStyleThumb(cv, key, cv.dataset.spMcanvas));
+    $$('[data-sp-card]', w).forEach(card => card.addEventListener('click', () => {
+      input.value = card.dataset.spCard;
+      if (nameEl) nameEl.textContent = styleItemName(key, input.value);
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      m.close();
     }));
+  });
+}
+function repaintStylePickers() {
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+  $$('[data-sp-picker]').forEach(wrap => {
+    const key = wrap.dataset.spPicker, input = $('input[type=hidden]', wrap);
+    if (!input) return;
+    const pop = $('.sp-pop', wrap);
+    if (pop) {
+      pop.innerHTML = stylePickerItems(key).map(([v, l]) =>
+        '<button type="button" class="sp-opt' + (v === input.value ? ' on' : '') + '" data-sp-v="' + esc(v) + '">' +
+        '<canvas width="92" height="56" data-sp-canvas="' + esc(v) + '"></canvas><span>' + esc(l) + '</span></button>').join('') +
+        '<button type="button" class="sp-pop-more" data-sp-more>大窗浏览全部样式</button>';
+    }
+    const main = $('[data-sp-main]', wrap);
+    paintStyleThumb(main, key, input.value);
+    $$('[data-sp-canvas]', wrap).forEach(cv => paintStyleThumb(cv, key, cv.dataset.spCanvas));
   });
 }
 /* 书脊页签：未手动点过时按当前排版方式自动落在对应页签（A3 两栏版面默认打开 A3 两栏书脊） */
@@ -15848,11 +16466,13 @@ function spineFieldsHtml(cfg, pfx, isA3, rootSt) {
   h += fishPickerHtml(P + 'fishBottom', isA3 ? 'A3 下鱼尾样式' : 'A4 下鱼尾样式', fishBottom);
   h += '</div>';
   h += '<div class="row" style="margin-top:6px"><label class="row" style="gap:6px;font-weight:600"><input type="checkbox" data-s="' + P + 'fishLinked"' + (linked ? ' checked' : '') + '> 上下鱼尾同款（方向相反）</label><span class="hint" style="margin:0">' + (isA3 ? 'A3 单独联动；默认与 A4 相互独立。' : 'A4 单独联动；改任一侧，另一侧自动同款反向。') + '</span></div>';
+  h += iconLibBar('鱼尾');
   h += '<div class="grid g4" style="margin-top:8px">';
   h += '<div class="f"><label>' + (isA3 ? 'A3 鱼尾宽度（mm，上下通用）' : 'A4 鱼尾宽度（mm）') + '</label><input type="number" min="0" max="40" step="0.5" data-s="' + P + 'fishW" value="' + num('fishW', 0) + '" placeholder="0=自动"></div>';
   h += '<div class="f"><label>' + (isA3 ? 'A3 鱼尾长度（mm）' : 'A4 鱼尾长度（mm）') + '</label><input type="number" min="0" max="20" step="0.2" data-s="' + P + 'fishSize" value="' + num('fishSize', isA3 ? 0 : 4.2) + '" placeholder="' + (isA3 ? '0=按书脊宽自动' : '') + '"></div>';
   h += '<div class="f"><label>鱼尾颜色</label><input type="color" style="width:100%;height:32px;padding:2px" data-s="' + P + 'fishColor" value="' + color('fishColor', '#231f1b') + '"></div>';
   h += '</div>';
+  h += '<div class="hint">图形库纹样（软件图标\\鱼尾 里的图）按原图比例缩放，宽度默认铺满书脊、颜色统一用上面的「鱼尾颜色」着色；图里的边框线就是上下框线，不用再单独调鱼尾长度。</div>';
   const lbl = isA3 ? 'A3 ' : 'A4 ';
   const tf = (k, label, dflt) => '<div class="f"><label>' + label + '</label><select data-s="' + P + k + '">' + fontOptions(v(k, dflt)) + '</select></div>';
   const nf = (k, label, min, max, step, dflt, ph) => '<div class="f"><label>' + label + '</label><input type="number" min="' + min + '" max="' + max + '" step="' + step + '" data-s="' + P + k + '" value="' + num(k, dflt) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></div>';
@@ -15911,7 +16531,7 @@ function spineFieldsHtml(cfg, pfx, isA3, rootSt) {
     h += '<div class="grid g4" style="margin-top:10px">';
     h += '<div class="f"><label>世代条宽（mm）</label><input type="number" min="4" max="18" step="0.5" data-s="tree.genLaneW" value="' + (+rootSt.tree.genLaneW || 7.5) + '"></div>';
     h += '<div class="f"><label>单页装订线</label><select data-s="' + P + 'bind"><option value="1"' + (v('bind', 1) ? ' selected' : '') + '>显示</option><option value="0"' + (!v('bind', 1) ? ' selected' : '') + '>不画</option></select></div>';
-    h += '<div class="f"><label>装订线样式</label><select data-s="' + P + 'bindStyle">' + ['line', 'double', 'dashed', 'dotted', 'rope'].map(k => '<option value="' + k + '"' + ((v('bindStyle', 'double')) === k ? ' selected' : '') + '>' + ({ line: '单线', double: '双线', dashed: '虚线', dotted: '点线', rope: '绳纹' }[k]) + '</option>').join('') + '</select></div>';
+    h += stylePickerHtml('bind', '装订线样式', v('bindStyle', 'double'), 'data-s', P + 'bindStyle');
     h += '<div class="f"><label>装订线颜色</label><input type="color" style="width:100%;height:32px;padding:2px" data-s="' + P + 'bindColor" value="' + color('bindColor', '#8a2f24') + '"></div>';
     h += '</div>';
     h += '<div class="grid g4" style="margin-top:8px">';
@@ -16027,9 +16647,10 @@ function viewFSettings(el) {
     '<span class="hint" data-sysfont-status style="margin:0"></span></div>' +
     '<div class="grid g4" style="margin-top:10px"><div class="f"><label>上边距(mm)</label><input type="number" data-mg="mt" value="' + st.page.mt + '"></div><div class="f"><label>下边距(mm)</label><input type="number" data-mg="mb" value="' + st.page.mb + '"></div><div class="f"><label>左边距(mm)</label><input type="number" data-mg="ml" value="' + st.page.ml + '"></div><div class="f"><label>右边距(mm)</label><input type="number" data-mg="mr" value="' + st.page.mr + '"></div></div>' +
     '<div class="grid g4" style="margin-top:10px"><div class="f"><label>整谱大外框</label><select data-sh="pageFrame"><option value="1"' + (st.show.pageFrame ? ' selected' : '') + '>显示</option><option value="0"' + (!st.show.pageFrame ? ' selected' : '') + '>隐藏</option></select></div>' +
-    '<div class="f"><label>外框线型</label><select data-fr="style">' + [['double', '双线'], ['single', '单线'], ['dashed', '虚线'], ['dotted', '点线'], ['none', '无']].map(([v, l]) => '<option value="' + v + '"' + ((st.show.frame.style || 'double') === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
-    '<div class="f"><label>外框颜色</label><input type="color" data-fr="color" value="' + esc(st.show.frame.color || '#231f1b') + '"></div>' +
-    '<div class="f"><label>内线颜色</label><input type="color" data-fr="innerColor" value="' + esc(st.show.frame.innerColor || '#4b453c') + '"></div></div>' +
+    stylePickerHtml('frame', '外框线型', st.show.frame.style || 'double', 'data-fr', 'style') +
+    '<div class="f"><label>外框颜色</label><input type="color" data-fr="color" value="' + esc(st.show.frame.color || '#c8342c') + '"></div>' +
+    '<div class="f"><label>内线颜色</label><input type="color" data-fr="innerColor" value="' + esc(st.show.frame.innerColor || '#c8342c') + '"></div>' +
+    '<div class="f"><label>外框线宽(mm)</label><input type="number" step="0.1" min="0.2" max="5" data-frn="lw" value="' + (+st.show.frame.lw || 1.1) + '"></div></div>' +
     '<div class="grid g4" style="margin-top:10px"><div class="f"><label>外框上外扩(mm)</label><input type="number" step="0.5" data-frn="top" value="' + (+st.show.frame.top || 0) + '"></div><div class="f"><label>外框下外扩(mm)</label><input type="number" step="0.5" data-frn="bottom" value="' + (+st.show.frame.bottom || 0) + '"></div><div class="f"><label>外框左外扩(mm)</label><input type="number" step="0.5" data-frn="left" value="' + (+st.show.frame.left || 0) + '"></div><div class="f"><label>外框右外扩(mm)</label><input type="number" step="0.5" data-frn="right" value="' + (+st.show.frame.right || 0) + '"></div></div>' +
     '<p class="hint" style="margin-top:6px">大外框以正文内芯为基准，0 即刚好贴住版面内芯，正值向外扩出。</p>' +
     '<div style="margin-top:12px;font-size:12px;color:var(--ui-muted)">世系图的人名左右附注、节点框、配偶与世代标注已并入顶栏「设置 → 世系图」。</div></div></div>';
@@ -16776,20 +17397,33 @@ function viewSections(el, type) {
 function coverMediaName(ref) {
   if (!ref) return '';
   if (ref === COVER_TITLE_ART) return '回纹团花边框（系统花纹）';
+  if (/^lib:/.test(ref)) return libFileName(String(ref).slice(4)) || '图形库图片';
   const m = S.media && S.media.get(ref);
   return (m && (m.name || m.title)) || ref;
 }
 function openMediaPicker(onPick) {
   const refs = [];
   if (S.media && S.media.forEach) S.media.forEach((m, id) => { if (mediaSrc(id)) refs.push(id); });
-  const body = refs.length
-    ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;max-height:58vh;overflow:auto">' +
-      refs.map(id => {
-        const m = S.media.get(id) || {};
-        return '<button class="btn" data-pickimg="' + esc(id) + '" style="margin:0;padding:7px;display:block;text-align:left;height:auto">' +
-          '<img src="' + esc(mediaThumb(id)) + '" style="width:100%;height:106px;object-fit:cover;background:var(--ui-hover);display:block">' +
-          '<span style="display:block;font-size:11.5px;color:#5f584d;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.name || id) + '</span></button>';
-      }).join('') + '</div>'
+  const grid = arr => '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;max-height:58vh;overflow:auto">' + arr.join('') + '</div>';
+  const mediaHtml = refs.length
+    ? grid(refs.map(id => {
+      const m = S.media.get(id) || {};
+      return '<button class="btn" data-pickimg="' + esc(id) + '" style="margin:0;padding:7px;display:block;text-align:left;height:auto">' +
+        '<img src="' + esc(mediaThumb(id)) + '" style="width:100%;height:106px;object-fit:cover;background:var(--ui-hover);display:block">' +
+        '<span style="display:block;font-size:11.5px;color:#5f584d;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.name || id) + '</span></button>';
+    }))
+    : '';
+  /* V4.14：图形库里的整页背景图也在这里挑，和照片并列，点一下即用 */
+  const libItems = iconCatList('封面背景');
+  const libHtml = libItems.length
+    ? '<div class="hint" style="margin:12px 0 6px">软件图标 · 封面背景（图形库，' + libItems.length + ' 张）</div>' + grid(libItems.map(f => {
+      return '<button class="btn" data-pickimg="' + esc('lib:' + f.url) + '" style="margin:0;padding:7px;display:block;text-align:left;height:auto">' +
+        '<img src="' + esc(f.url) + '" style="width:100%;height:106px;object-fit:cover;background:var(--ui-hover);display:block">' +
+        '<span style="display:block;font-size:11.5px;color:#5f584d;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(f.name || libFileName(f.url)) + '</span></button>';
+    }))
+    : '';
+  const body = (mediaHtml || libHtml)
+    ? mediaHtml + libHtml + '<div class="hint" style="margin-top:10px">往「软件图标\\封面背景」放图（或点设置里的「＋ 添加图片」）后点刷新，就能在这里直接挑选。</div>'
     : '<div class="empty">系统中还没有图片。可先上传成员照片、相册照片，或点「从外部上传」直接添加背景图。</div>';
   modal('选择背景图片', body, '<button class="btn" data-mclose>关闭</button>',
     (w, close) => {
@@ -16896,12 +17530,12 @@ function renderSecEditor() {
       '<div class="f"><label>模板</label><select data-cs="template">' + Object.keys(COVER_TEMPLATES).map(k => '<option value="' + k + '"' + (cs.template === k ? ' selected' : '') + '>' + COVER_TEMPLATES[k] + '</option>').join('') + '</select></div>' +
       '<div class="f"><label>文字排列</label><select data-cs="dir"><option value="h"' + (cs.dir !== 'v' ? ' selected' : '') + '>横排</option><option value="v"' + (cs.dir === 'v' ? ' selected' : '') + '>竖排</option></select></div>' +
       '<div class="f"><label>底色</label><select data-cs="bg"><option value="solid"' + (cs.bg !== 'pattern' ? ' selected' : '') + '>纯色</option><option value="pattern"' + (cs.bg === 'pattern' ? ' selected' : '') + '>图案</option></select></div>' +
-      '<div class="f"><label>底纹图案</label><select data-cs="pattern">' + Object.keys(COVER_PATTERNS).map(k => '<option value="' + k + '"' + (cs.pattern === k ? ' selected' : '') + '>' + COVER_PATTERNS[k] + '</option>').join('') + '</select></div></div>' +
+      stylePickerHtml('coverPattern', '底纹图案', cs.pattern || 'cloud', 'data-cs', 'pattern') + '</div>' + iconLibBar('底纹') +
       '<div class="grid g4" style="margin-top:10px">' +
-      '<div class="f"><label>页面边框</label><select data-cs="border">' + Object.keys(COVER_BORDERS).map(k => '<option value="' + k + '"' + (cs.border === k ? ' selected' : '') + '>' + COVER_BORDERS[k] + '</option>').join('') + '</select></div>' +
+      stylePickerHtml('coverBorder', '页面边框', cs.border || 'double', 'data-cs', 'border') +
       '<div class="f"><label>族谱名称花纹边框</label><select data-cs="titleBorder"><option value="1"' + (cs.titleBorder ? ' selected' : '') + '>加边框</option><option value="0"' + (!cs.titleBorder ? ' selected' : '') + '>不加边框</option></select></div>' +
-      '<div class="f"><label>名称边框花纹</label><select data-cs="titlePattern">' + Object.keys(TITLE_PATTERNS).map(k => '<option value="' + k + '"' + (cs.titlePattern === k ? ' selected' : '') + '>' + TITLE_PATTERNS[k] + '</option>').join('') + '</select></div>' +
-      '<div class="f"><label>花纹颜色</label><input type="color" style="width:100%;height:32px;padding:2px" data-cs="titlePatternColor" value="' + esc(cs.titlePatternColor || '#9c7b52') + '"></div></div>' +
+      stylePickerHtml('titlePattern', '名称边框花纹', cs.titlePattern || 'ornament', 'data-cs', 'titlePattern') +
+      '<div class="f"><label>花纹颜色</label><input type="color" style="width:100%;height:32px;padding:2px" data-cs="titlePatternColor" value="' + esc(cs.titlePatternColor || '#9c7b52') + '"></div></div>' + iconLibBar('名称边框') +
       '<div class="grid g4" style="margin-top:10px">' +
       '<div class="f"><label>花纹宽度（mm，0=随谱名）</label><input type="number" min="0" max="600" step="1" data-cs="titlePatternW" value="' + (+cs.titlePatternW || 0) + '"></div>' +
       '<div class="f"><label>花纹长度（mm，0=随谱名）</label><input type="number" min="0" max="600" step="1" data-cs="titlePatternH" value="' + (+cs.titlePatternH || 0) + '"></div>' +
@@ -17014,6 +17648,7 @@ function renderSecEditor() {
     s.coverStyle[k] = k === 'titleBorder' ? (sel.value === '1' ? 1 : 0) : sel.value;
     scheduleSave(); debounceRebuild(); paintCoverPreviews();
   }));
+  initStylePickers(box);
   const setCoverBg = ref => {
     s.coverStyle = Object.assign(defaultCoverStyle(s.type === 'back'), s.coverStyle || {});
     s.coverStyle.bgImage = ref || '';
@@ -18571,9 +19206,10 @@ function pageFramePaneHtml(st) {
     '<h4 style="margin:0 0 8px">页面与外框</h4>' +
     '<div class="row" style="gap:18px"><label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-s="show.pageFrame"' + (st.show.pageFrame === 0 ? '' : ' checked') + '> 页面大外框（封面、封底除外）</label></div>' +
     '<div style="margin-top:12px"><h4 style="margin:0 0 8px">大外框线型与颜色</h4><div class="grid g4">' +
-    '<div class="f"><label>外框线型</label><select data-s="show.frame.style">' + [['double', '双线'], ['single', '单线'], ['dashed', '虚线'], ['dotted', '点线'], ['none', '无']].map(([v, l]) => '<option value="' + v + '"' + ((st.show.frame.style || 'double') === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
-    '<div class="f"><label>外框颜色</label><input type="color" data-s="show.frame.color" value="' + esc(st.show.frame.color || '#231f1b') + '"></div>' +
-    '<div class="f"><label>内线颜色</label><input type="color" data-s="show.frame.innerColor" value="' + esc(st.show.frame.innerColor || '#4b453c') + '"></div>' +
+    stylePickerHtml('frame', '外框线型', st.show.frame.style || 'double', 'data-s', 'show.frame.style') +
+    '<div class="f"><label>外框颜色</label><input type="color" data-s="show.frame.color" value="' + esc(st.show.frame.color || '#c8342c') + '"></div>' +
+    '<div class="f"><label>内线颜色</label><input type="color" data-s="show.frame.innerColor" value="' + esc(st.show.frame.innerColor || '#c8342c') + '"></div>' +
+    '<div class="f"><label>外框线宽(mm)</label><input type="number" step="0.1" min="0.2" max="5" data-s="show.frame.lw" value="' + (+st.show.frame.lw || 1.1) + '"></div>' +
     '<div class="f"><label>外框上外扩(mm)</label><input type="number" step="0.5" data-s="show.frame.top" value="' + (+st.show.frame.top || 0) + '"></div>' +
     '</div><div class="grid g4" style="margin-top:10px">' +
     '<div class="f"><label>下外扩(mm)</label><input type="number" step="0.5" data-s="show.frame.bottom" value="' + (+st.show.frame.bottom || 0) + '"></div>' +
@@ -18807,7 +19443,7 @@ function openSettings(tabId) {
             treeElRow('attach', '人名左右文字', st, { gapLabel: '与名讳间隔（mm）', gapDef: 1.6 }) +
             treeElRow('spouse', '配偶（“配某氏”）', st, { gapLabel: '与名讳行间隔（mm）', gapDef: 1.2 }) +
             '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--ui-line)"><h4 style="margin:0 0 8px">连接线</h4><div class="grid g4">' +
-            '<div class="f"><label>线型</label><select data-s="tree.line"><option value="straight"' + (treeLineStyle(st) === 'straight' ? ' selected' : '') + '>直线</option><option value="double"' + (treeLineStyle(st) === 'double' ? ' selected' : '') + '>双线</option><option value="dashed"' + (treeLineStyle(st) === 'dashed' ? ' selected' : '') + '>虚线</option><option value="dotted"' + (treeLineStyle(st) === 'dotted' ? ' selected' : '') + '>点线</option><option value="bead"' + (treeLineStyle(st) === 'bead' ? ' selected' : '') + '>垂珠线</option></select></div>' +
+            stylePickerHtml('treeLine', '线型', treeLineStyle(st), 'data-s', 'tree.line') +
             '<div class="f"><label>颜色</label><input type="color" style="width:100%;height:32px;padding:2px" data-s="tree.lineColor" value="' + esc(st.tree.lineColor || '#c8342c') + '"></div>' +
             '<div class="f"><label>粗细（mm）</label><input type="number" step="0.05" min="0.1" max="3" data-s="tree.lineWidth" value="' + (+(st.tree.lineWidth || 0.4)) + '"></div></div></div>' +
             '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--ui-line)"><h4 style="margin:0 0 8px">世代标注</h4><div class="grid g4">' +
@@ -19002,6 +19638,7 @@ function openSettings(tabId) {
       }
       function bindPane(p, id) {
         initFishPickers(p);
+        initStylePickers(p);
         $$('[data-spinetab]', p).forEach(btn => btn.addEventListener('click', () => {
           spineTabSel = btn.dataset.spinetab === 'a3' ? 'a3' : 'a4';
           $$('[data-spinetab]', p).forEach(b => b.classList.toggle('pri', b.dataset.spinetab === spineTabSel));
@@ -19012,6 +19649,7 @@ function openSettings(tabId) {
             pn.innerHTML = spinePaneHtml(S.doc.settings, spineTabSel);
             pn.dataset.built = '1';
             initFishPickers(pn);
+            initStylePickers(pn);
             bindDataS(pn);
           }
           const rb = $('[data-spine-a3-reset]', p);
@@ -19046,16 +19684,18 @@ function openSettings(tabId) {
               if (k === 'fishLinked') {
                 obj.fishLinked = v ? 1 : 0;
                 if (obj.fishLinked) {
+                  const pv = fishPairOf(obj.fishTop);
                   const oi = $('[data-s="tree.spine.' + (isA3 ? 'a3.' : '') + 'fishBottom"]', root);
-                  if (oi && oi.value !== obj.fishTop) { oi.value = obj.fishTop; obj.fishBottom = obj.fishTop; oi.dispatchEvent(new Event('change', { bubbles: true })); }
-                  else if (!oi) obj.fishBottom = obj.fishTop;
+                  if (oi && oi.value !== pv) { oi.value = pv; obj.fishBottom = pv; oi.dispatchEvent(new Event('change', { bubbles: true })); }
+                  else if (!oi) obj.fishBottom = pv;
                 }
               } else if ((k === 'fishTop' || k === 'fishBottom') && obj.fishLinked) {
                 const other = k === 'fishTop' ? 'fishBottom' : 'fishTop';
-                if (obj[other] !== v) {
-                  obj[other] = v;
+                const pv = fishPairOf(v);
+                if (obj[other] !== pv) {
+                  obj[other] = pv;
                   const oi = $('[data-s="tree.spine.' + (isA3 ? 'a3.' : '') + other + '"]', root);
-                  if (oi) { oi.value = v; oi.dispatchEvent(new Event('change', { bubbles: true })); }
+                  if (oi) { oi.value = pv; oi.dispatchEvent(new Event('change', { bubbles: true })); }
                 }
               }
             }
@@ -20201,6 +20841,9 @@ function openHelp() {
     '「流云族谱数据包（.zip）」默认打包全谱文字、表格、图片、声音与视频，可按类别取消；包内为 family_data.json、photos/、audio/、video/ 与 readme.txt，文件名一律用英文，方便其它软件读取，可完整还原（声音视频会自动回到程序目录的 sound\\ 与 video\\）。' +
     '页数超过 1200 时自动按卷拆分下载，超过 2000 页自动降低清晰度以保证速度。GEDCOM 与 CSV 可回灌到市面常见族谱软件，备份 .json 含全部人员、版块与设置。</p>' +
     '<p><b>导出范围（V3.40）</b>：导出弹窗「导出范围」里可把世系图、世系表分别限定为「第一世至第 N 世」，超出的世代不建节点、不排版、不占页，也不计入目录与页码。范围一经选定即记住，之后无论是整谱预览、世系分页导出、世系表分页导出还是「世系 → 出图」，都默认沿用同一范围；「出图」会先弹出范围确认并按该范围裁图，导出完成的提示里会注明止于第几世。要恢复全谱，在各范围框里选「全部（至第 N 世）」即可。</p>' +
+'<p><b>V4.16 大外框双线一粗一细并默认红色，线条花纹选择器带样式缩略图</b>：<br>① <b>外框双线一粗一细</b>——大外框双线改为外线粗、内线细（0.35mm）两线紧靠的传统双线，默认红色，可在外框颜色、内框颜色与外框线宽里调整；<br>② <b>样式选择器看图选</b>——边框类型、装订线、世系连线、页面边框、底纹图案、名称边框花纹六组选择器，小下拉直接显示纹样缩略图与名称；位置太窄或点「大窗浏览全部样式」时弹大窗，卡片逐张展示缩略图、名称与说明，不再只给文字选项。</p>' +
+'<p><b>V4.15 书脊与世系图连线细节修复，大外框线宽可调</b>：<br>① <b>书脊鱼尾与堂号留间距</b>——书脊下鱼尾与堂号之间按鱼尾实际高度预留固定间距，鱼尾图再高也不会贴住堂号；<br>② <b>跨栏连线贯通到栏边</b>——世系图跨栏、跨列的横线端点锚到整栏栏边，稀疏分页时不再把横线截在人物墨迹处；同时修复 A3 预览合版时右半栏裁切框未随合版平移，导致右栏成员不显示、连接线交叉错位的问题；<br>③ <b>外框线宽可设置</b>——「页面外框」新增「外框线宽」（0.2–5mm，默认 0.95mm），内线保持 0.5mm，可按谱书需要加粗外框。</p>' +
+'<p><b>V4.14 新增「软件图标」图形库：鱼尾、名称边框、底纹、封面背景都能自己加图</b>：<br>① <b>一个文件夹管全部图片</b>——安装目录根下新建「软件图标」，下面按类别分「鱼尾 / 名称边框 / 底纹 / 封面背景」四个子文件夹，另附说明.txt；软件启动时自动补齐这些目录，各设置按类别到对应文件夹取图，卸载不动这里；<br>② <b>各设置自动调取</b>——「设置 → 书脊」的上鱼尾样式、下鱼尾样式下拉，封面与封底的「名称边框花纹」「底纹图案」，封面背景的选图面板，都直接列出对应文件夹里的图，选中即用；面板里另有「＋ 添加图片」「刷新图形库」「打开文件夹」三颗按钮；<br>③ <b>自制图形进样式库</b>——自己做好的图（PNG/JPG/WEBP/GIF/BMP/SVG）拷进对应文件夹，或点「＋ 添加图片」选本地图，即刻出现在下拉里；内容完全相同的图重复添加会自动跳过，同名不同图自动存成「（2）」，绝不覆盖已有纹样；<br>④ <b>鱼尾按上下认朝向</b>——文件名带「上」只进上鱼尾、带「下」只进下鱼尾、不带上下两边都列；图片鱼尾按原图比例缩放，宽度默认铺满书脊，用设置里的颜色统一着色，选到另一头时自动上下翻转保证鱼尾朝版芯；纹样文件被删时退回内置纹样，不留空；<br>⑤ <b>新收 17 款鱼尾纹样</b>——把「族谱排版式样\\鱼尾式样」里的 18 张逐张比对后导入：白鱼尾上/下样式一至四、黑鱼尾上样式一至四、黑鱼尾下样式一至四（其中「三_」「四_」两款照原样保留），加双横线一款；「双横线鱼尾下样式五」与上样式五内容完全相同，只收一份并改名「双横线鱼尾样式五」，上下两端都能选；<br>⑥ <b>安装包自带默认纹样</b>——首次运行从程序自带的 assets\\软件图标 播种到安装目录，装完即见这 17 款鱼尾；升级只补缺、不覆盖用户自己加的图。</p>' +
 '<p><b>V4.13 谱书式世系图不再丢第一世：导出分页不许把整页窗口搬去凑谱尾</b>：<br>① <b>页数不再少算</b>——谱书式会按每页几世把「世代带」拉高铺满版心，过去这一拉高之后，量高度用的总高仍取拉高前的旧值，页数就少算了一整段，谱尾那几世根本没有页去承载；现在按拉高后的总高重算页数，末代一律成页（湖塘陈氏 4726 人 36 世，第三十六世过去一页都没有，现按惯例正常分页）；<br>② <b>页面不再被搬家</b>——少算出来的那几世过去由「兜底补人」接手，它会把已有页的窗口整块上下平移去够谱尾的人，一移就把这一页原本的世代（尤其第一世）挤出画面，导出看去就是「世系图没有第一世」、两页内容还一模一样；现在谱书式只许在相邻一条世代带内微调，跨得更远一律另起一页，原有页固守本位；<br>③ <b>标题与内容对齐</b>——页标题、书脊上的「第一世—第五世」按最终窗口里真正落了哪些世代带重算，不再出现「标题写第一世、内容是第八世」的错配；<br>④ <b>重复页去掉</b>——窗口完全相同的两页只留一页，同一视野不会既丢世代又多印一次。</p>' +
 '<p><b>V4.12 导入不再丢人：本软件导出的 CSV/Excel 字段全部自动对应，亲属按编号直连</b>：<br>① <b>同名字段全认得了</b>——「父亲编号 / 母亲成员编号 / 配偶成员编号列表 / 配偶关系类型 / 其他亲属关系 / 成员照片编号 / 成员主照片地址」这些本软件自己导出的列，过去没有同义词、导入核对时整列标红并默认不导入，现在逐一自动对应；表头只要和系统字段同名（含各字段在「字段名称」里改过的名字），一律自动匹配，不再需要手工挑字段；<br>② <b>亲属按编号直连</b>——表里带编号的，父、母、配偶直接按编号挂接，同名成员（多个「*失攷」「云祥」）也能分清，不再靠姓名猜；按编号挂上的关系不会被姓名匹配覆盖；<br>③ <b>世代写错也断不了支</b>——过去按姓名找父辈时要求「世代正好比本人小一世」，源表某一行世代写错（如始祖之子记成 11 世），整支就挂不上，世系图只画得出始祖一脉，看着像「几十人只剩几个」；现在按「同世代 → 世代最接近 → 任一」逐级放宽，同名多人又分不清时宁可不猜，交给编号；<br>④ <b>世代矛盾自动校正</b>——导入时按父子链自上而下核一遍，只在「比父辈浅」「比自己的子女还深」这两种明显矛盾处改正，本来正确的世代一律不动，导入提示里会写明校正了几处；<br>⑤ <b>漏人会说清</b>——导入完成后若仍有人接不到始祖一脉，提示里直接报出人数与姓名，并指向「成员 → 检查断链」，不再让人对着少了一半的世系图猜；<br>⑥ <b>其它导入格式复核</b>——GEDCOM、青简谱、族脉网、云码宗谱、Gramps 一直按 FAMC / father_uuid / member_id 等编号关联，不走姓名匹配，不受此问题影响；「导入分支」里的 CSV / Excel 也一并接上编号关联与世代校正；<br>⑦ <b>欧式世代分格线贯通</b>——世系图选欧式时，每代带上沿那道横线过去只按本页人物墨迹左右各外扩 55mm，一页人少就在半空收住、分页后像断线，现在按当前页版心从左边线一直画到右边线，接着排的下一页首代也有格线；「世系图 → 设置」里取消「世代分格线」即不再画。</p>' +
 '<p><b>V4.11 检查更新真正联网：自动核对 GitHub 上的最新版本，给出三个国内可达的下载地址</b>：<br>① <b>自动检查</b>——每次开谱后悄悄读一次作者仓库里的版本清单（距上次检查超过 6 小时才读），发现比你新的版本才弹窗，列出「当前版本 / 最新版本 / 发布日期 / 更新说明」；<br>② <b>手动检查</b>——「帮助 → 检查更新」立即核对：有新版本给更新说明，没有就明说「已是最新版本」；断网或访问不了 GitHub 时，直接把三个下载地址摆出来，不再让你自己去猜；<br>③ <b>三个下载地址</b>——GitHub 发布页（官方）、百度网盘（国内备用，提取码 y22b）、夸克网盘（国内备用，提取码 dgjj），弹窗里逐个可点；帮助菜单另加「下载地址」一项，随时可查；<br>④ <b>镜像顺序</b>——清单先读 jsDelivr 国内镜像，再读 GitHub 原始地址，最后读安装目录自带的清单，任何一环不通就自动换下一个；<br>⑤ <b>不打扰</b>——同一版本只提示一次，点「此版本不再提示」后该版本不再弹；读不到清单就安静跳过，绝不误报、不影响开谱；<br>⑥ <b>覆盖安装不丢数据</b>——下载安装包双击覆盖即可，族谱数据在安装目录 bak 里，安装、升级都保留。</p>' +
@@ -20327,7 +20970,7 @@ function copyBodyHTML() {
     '<p style="margin:0 0 8px">软件供所有人<b>免费使用</b>，不收取任何费用。</p>' +
     '<p style="margin:0 0 8px">作者对使用本软件后所产生的<b>任何结果不承担任何责任</b>；是否使用本软件，由用户自行决定。</p>' +
     '<p style="margin:0">如需技术支持，请发送电子邮件至 40746132@qq.com 说明情况。</p>' +
-    '<p style="margin:10px 0 0;color:var(--ui-muted);font-size:12px">当前版本 ' + verNow() + ' · 2026-12-24（SQLite 架构，照片存库，声音视频存 sound / video）</p>' +
+    '<p style="margin:10px 0 0;color:var(--ui-muted);font-size:12px">当前版本 ' + verNow() + ' · 2027-01-02（SQLite 架构，照片存库，声音视频存 sound / video）</p>' +
     '</div>';
 }
 function openCopyright(withClose) {
@@ -20625,6 +21268,8 @@ async function checkUpdateAuto(retry) {
 
 async function boot() {
   await initStore();
+  /* V4.14：读安装目录\软件图标 下各分类的图片（鱼尾/名称边框/底纹/封面背景），不挡首屏 */
+  try { loadIconLib().catch(() => {}); } catch (e) {}
   /* V4.09：先把谱里存过的本机字体补登记，再读一次本机已装的字体（都不挡首屏，失败静默） */
   try { reviveSysFontKeys(); } catch (e) {}
   try { initLocalFonts().catch(() => {}); } catch (e) {}
@@ -21110,6 +21755,8 @@ async function saveImageBinary(u8, mime, opts) {
 function mediaSrc(ref) {
   if (!ref) return '';
   if (/^data:|^blob:|^https?:|^file:/.test(ref)) return ref;
+  /* V4.14：图形库图片（封面背景等）存成 lib:<相对路径>，相对安装目录由本地服务给出 */
+  if (/^lib:/.test(ref)) return String(ref).slice(4);
   /* 相对路径只在 file:// 单页模式下还能用；本地服务不提供 /photos/ 静态文件，避免白框 */
   if (/^(photos|images)\//.test(ref)) return mediaStayInDb() ? '' : ref;
   const m = S.media.get(ref);

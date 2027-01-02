@@ -1,0 +1,51 @@
+流云族谱 V4.16 源码说明
+========================
+
+一、本版改了什么
+----------------
+1. 大外框双线改为一粗一细，默认红色；
+2. 六组线条/花纹选择器改为「缩略图 + 名称」小下拉，位置过窄可弹大窗浏览全部样式。
+
+二、外框双线一粗一细（前端 流云族谱.html）
+--------------------------------------
+1. 外框默认线型 double，颜色与内框颜色默认红色 #c8342c，外框线宽 lw 默认 1.1mm
+   （钳制 0.2–5mm）；内线固定细 0.35mm，两线紧靠成传统双线框。
+2. 外框绘制：外线按外框线宽 frLw 画框，内线用 innerColor、0.35mm 线宽紧贴内圈；
+   颜色、线宽仍可在「页面外框 / 族谱设置」面板调整。
+3. 默认值落在 st.show.frame：style='double'、color/innerColor='#c8342c'、lw=1.1。
+
+三、六组样式选择器（前端 流云族谱.html）
+----------------------------------
+1. 选择器分组：frame 边框类型、bind 装订线、treeLine 世系连线、
+   coverBorder 页面边框、coverPattern 底纹图案、titlePattern 名称边框花纹。
+2. 数据定义在 STYLE_PICKERS：每组含标题 kind（line/border/pattern）、分类 cat、
+   条目数组 [值, 名称, 说明]；自制图形库纹样通过 stylePickerItems 合并进列表。
+3. 渲染与交互：
+   - stylePickerHtml 生成小下拉容器（缩略图画布 + 名称 + 隐藏值）；
+   - paintStyleThumb 按 kind 分派 paintLineThumb / paintBorderThumb / paintPatternThumb，
+     图形库图片走 ref 取图；
+   - initStylePickers 绑定下拉展开、选项回写、当前项高亮；
+   - openStyleModal 弹大窗，卡片展示缩略图、名称与说明，选中即回写；
+   - repaintStylePickers 在设置改动后重绘全部选择器缩略图与名称。
+4. 名称解析 styleItemName、取色 stylePickerColor 供缩略图着色与回显使用；
+   未收录的自定义纹样仍按名称列出，不丢已有选择。
+
+四、验证
+--------
+1. 内联脚本语法校验通过；临时空库冒烟启动 health 200、版本 V4.16。
+2. 六组选择器小下拉可展开、缩略图与名称一致；点「大窗浏览全部样式」弹出大窗，
+   卡片含缩略图、名称、说明，选中回写对应样式。
+3. 外框默认红色一粗一细，改色、改线宽即时生效，越界线宽被钳制。
+
+五、发布要点
+------------
+1. 版本号唯一来源 version.txt（V4.16），页面标题兜底同步 V4.16，
+   版权说明与更新说明弹窗新增 V4.16 条目。
+2. 同步 src/update.json（version/date/notes）、src/update清单_4.16.txt。
+3. jsDelivr 缓存：推送后清一次
+   https://purge.jsdelivr.net/gh/csy40746132/lyzp@main/src/update.json
+4. 打包：installer\build_setup.ps1 -Version 4.16
+   产物：发布包\流云族谱_V4.16_安装包.exe（同时复制到桌面，桌面只留最新一份）。
+5. 安装：覆盖安装到 D:\liuyunsoft\lyzp，保留 bak 数据与 软件图标 内自制纹样；
+   装完把 src\update.json 复制为安装目录 update.json、清单复制为 update.txt。
+6. 云盘《流云谱》上传「安装包 + 项目源码 zip」一对，同文件夹最多保留 5 对。
