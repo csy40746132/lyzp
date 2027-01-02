@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2412">
-<title>流云族谱 V4.16 · 免费族谱编辑系统</title>
+<title>流云族谱 V4.17 · 免费族谱编辑系统</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhMjQxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM5YTRhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzI2YTM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjM3IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI0LjUiIHk9IjQuNSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGM5YTgiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjgyIi8+CiAgPHBhdGggZD0iTTIwIDEwdjEzIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDE0LjVMMTIuNSAxMC44TTIwIDE4TDI3LjUgMTIuOCIgc3Ryb2tlPSIjZmZmM2RmIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iOS4yIiByPSIxLjgiIGZpbGw9IiNmZmZhZjAiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMTAuNyIgcj0iMS41IiBmaWxsPSIjZjhkY2I4Ii8+CiAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjEyLjUiIHI9IjEuNSIgZmlsbD0iI2Y4ZGNiOCIvPgogIDxwYXRoIGQ9Ik0xMC41IDI0LjVxNC41IDMuMiA5LjUgMy4ydDkuNS0zLjJNMTAuNSAyNC41djQuNnE0LjUgMi45IDkuNSAyLjl0OS41LTIuOXYtNC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTIwIDI3Ljd2My44IiBzdHJva2U9IiNmOGRjYjgiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTguNSA3LjJxMy42LTIuNCA3LjItLjhNMjcuNSAzM3EzLjItMS43IDUuMi4yIiBzdHJva2U9IiNlM2E4NmEiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOSIvPgo8L3N2Zz4=">
 <style>
 :root{
@@ -1200,7 +1200,7 @@ const PT = 0.352778; // 1pt -> mm
 const FIELD_NAME_DEFAULTS = {
   no: '编号', name: '名讳', surname: '姓氏', sex: '性别', gen: '世代', order: '排行', rank: '行第',
   genChar: '字辈', zi: '字', hao: '号', shihao: '谥号', status: '状态',
-  spouse: '配偶', spouseType: '婚配类型',
+  spouse: '配偶', spouseType: '婚姻状态',
   birth: '生', birthShichen: '出生时辰', death: '卒', deathShichen: '逝世时辰', birthPlace: '出生地', deathPlace: '卒地', burial: '葬地', graveDir: '坟向', burialGeo: '葬地理坐标',
   burialLng: '葬地经度', burialLat: '葬地纬度', fatherRel: '父子关系', motherRel: '母子关系',
   live: '居地/籍贯', addr: '现地址', branchId: '支派', photo: '照片',
@@ -1208,7 +1208,7 @@ const FIELD_NAME_DEFAULTS = {
   edu: '学历', job: '职业/职务',
   photoNo: '成员照片编号', photoAddr: '成员主照片地址',
   fatherNo: '父亲编号', motherNo: '母亲成员编号', spouseNoList: '配偶成员编号列表',
-  otherKin: '其他亲属关系', spouseRelType: '配偶关系类型',
+  otherKin: '其他亲属关系', spouseRelType: '配偶称谓',
   biog: '生平简介', note: '备注',
   idNo: '身份证号', phone: '联系电话', email: '电子邮箱', marriage: '婚姻状况',
   title: '职称', duty: '单位职务', honor: '荣誉'
@@ -2196,7 +2196,9 @@ function normalizeDoc(d) {
 }
 let _seqCnt = 0;
 const STATUS_OPTIONS = ['待选择', '在世', '亡故'];
-const MARRIAGE_TYPE_OPTIONS = ['', '原配', '继配', '侧室', '离异'];
+/* V4.17 婚姻状态：一段婚姻只有一种状态，取值固定五种，不许混用（侧室、改嫁等旧写法不再进这个字段），
+   也不许置空（建立配偶关系时按位次自动落默认）。旧的 MARRIAGE_TYPE_OPTIONS 已废弃。 */
+const MARRIAGE_STATUS_OPTIONS = ['元配', '继配', '离异', '丧偶', '再婚'];
 const PARENT_REL_OPTIONS = ['亲生', '收养', '抱养', '过继', '兼祧', '继承', '入赘', '其他'];
 function normalizeStatus(v) {
   const s = String(v == null ? '' : v).trim();
@@ -2460,30 +2462,140 @@ function markDirty(id) { S.dirty.add(id); scheduleSave(); }
 
 function spouseText(p) {
   /* V3.46：配偶只写姓名，不再缀生年（原先作「张氏（1954）」）。
-     世系图附注、行传「配 □□」、人物卡片都走这里，统一口径；重复登记的同一配偶只写一次 */
+     世系图附注、行传「配 □□」、人物卡片都走这里，统一口径；重复登记的同一配偶只写一次。
+     V4.17：离异、丧偶、再婚的配偶在后面缀状态，元配、继配不缀（谱书惯例）。 */
   const seen = new Set(), out = [];
   (p.spouseIds || []).forEach(id => {
     if (seen.has(id)) return;
     seen.add(id);
     const s = getP(id);
-    if (s) out.push(pname(s));
+    if (!s) return;
+    const st = spouseTypeOf(p, s.id);
+    out.push(pname(s) + (st === '离异' || st === '丧偶' || st === '再婚' ? '（' + st + '）' : ''));
   });
   return out.join('、');
 }
-function spouseTypeOf(p, sid) {
+
+/* ================= 婚姻状态（V4.17） =================
+   一对夫妻（一段婚姻）只有一个状态，取值固定五种：元配 / 继配 / 离异 / 丧偶 / 再婚。
+   ① 不留空：建立配偶关系时就按位次落默认（首配元配，第二位及以后继配），编辑界面也不再给「不填」；
+   ② 不混用：侧室 / 副室 / 妾 / 平妻 / 改娶 / 改嫁 / 再醮 / 未详 等旧写法只在读档时折算成这五种，
+      原词另存 spouseTitles（旧称谓，仅存档），状态栏永远是五种之一；
+   ③ 离异不删关系：把状态改成「离异」时，配偶关系、父子母子关系、这段婚姻所生的子女全部原样保留。 */
+function marriageStatusDefault(idx) {
+  return (+idx || 0) <= 0 ? '元配' : '继配';
+}
+function marriageStatusRaw(p, sid) {
   return String((p && p.spouseTypes && p.spouseTypes[sid]) || '');
 }
+/* 旧写法折算：先认离异/丧偶/再婚（它们是要紧状态），再认元配、继配 */
+function normalizeMarriageStatus(raw, idx) {
+  const s = cleanTextValue(raw);
+  const def = marriageStatusDefault(idx);
+  if (!s) return def;
+  if (MARRIAGE_STATUS_OPTIONS.indexOf(s) >= 0) return s;
+  if (/离异|离婚|和离|下堂|休妻|休夫|义绝/.test(s)) return '离异';
+  if (/丧偶|守寡|孀居|寡居|丧妻|丧夫|亡夫|亡妻/.test(s) || /^寡$/.test(s)) return '丧偶';
+  if (/再婚|再醮|改嫁|改适|再适|再嫁/.test(s)) return '再婚';
+  if (/改娶|继配|继室|续弦|续配|填房|再娶|再聘|后妻|侧室|副室|偏房|妾室|妾|平妻|外室|侍妾|通房/.test(s)) return '继配';
+  if (/元配|原配|正配|正室|正房|嫡配|嫡妻|发妻|初配|首配|结发/.test(s)) return '元配';
+  return def;
+}
+function spouseTypeOf(p, sid) {
+  if (!p || !sid) return '';
+  const ids = (p.spouseIds || []).slice();
+  const i = ids.indexOf(sid);
+  return normalizeMarriageStatus(marriageStatusRaw(p, sid), i < 0 ? 0 : i);
+}
+/* 写入一段婚姻的状态：两边同时写同一个值，永远不写空（传空即按位次落默认） */
 function setSpouseType(aId, bId, type) {
   const a = getP(aId), b = getP(bId);
-  if (!a || !b) return;
-  const v = MARRIAGE_TYPE_OPTIONS.indexOf(String(type || '')) > 0 ? String(type) : '';
+  if (!a || !b) return '';
+  const ia = (a.spouseIds || []).indexOf(bId);
+  const ib = (b.spouseIds || []).indexOf(aId);
+  const idx = ia >= 0 ? ia : (ib >= 0 ? ib : 0);
+  const v = normalizeMarriageStatus(type, idx);
   [a, b].forEach(x => {
-    if (!x.spouseTypes || typeof x.spouseTypes !== 'object') x.spouseTypes = {};
-    if (v) x.spouseTypes[x === a ? bId : aId] = v;
-    else delete x.spouseTypes[x === a ? bId : aId];
+    if (!x.spouseTypes || typeof x.spouseTypes !== 'object' || Array.isArray(x.spouseTypes)) x.spouseTypes = Object.assign({}, x.spouseTypes || {});
+    x.spouseTypes[x === a ? bId : aId] = v;
     markDirty(x.id);
   });
   scheduleSave();
+  return v;
+}
+function setMarriageStatus(aId, bId, status) {
+  const v = setSpouseType(aId, bId, status);
+  touch();
+  return v;
+}
+/* 给一对新配偶落默认状态（已有的不动） */
+function seedMarriageStatus(a, b) {
+  if (!a || !b) return '';
+  const blood = (!isInLaw(a) && isInLaw(b)) ? a : ((isInLaw(a) && !isInLaw(b)) ? b : a);
+  const mate = blood === a ? b : a;
+  const bi = (blood.spouseIds || []).indexOf(mate.id);
+  const st = marriageStatusDefault(bi < 0 ? 0 : bi);
+  [a, b].forEach(x => {
+    if (!x.spouseTypes || typeof x.spouseTypes !== 'object' || Array.isArray(x.spouseTypes)) x.spouseTypes = Object.assign({}, x.spouseTypes || {});
+  });
+  if (!cleanTextValue(a.spouseTypes[b.id])) a.spouseTypes[b.id] = st;
+  if (!cleanTextValue(b.spouseTypes[a.id])) b.spouseTypes[a.id] = st;
+  return st;
+}
+/* 读谱后统一折算：每段婚姻两边同一个状态，旧的位分写法原词存档，空值按位次补默认。
+   返回改动条数（有改动即标脏，随下次保存落库）。 */
+function normalizeMarriageStatuses() {
+  let changed = 0;
+  const seen = new Set();
+  S.persons.forEach(p => {
+    if (!Array.isArray(p.spouseIds) || !p.spouseIds.length) return;
+    if (!p.spouseTypes || typeof p.spouseTypes !== 'object' || Array.isArray(p.spouseTypes)) {
+      p.spouseTypes = Object.assign({}, p.spouseTypes || {});
+      markDirty(p.id); changed++;
+    }
+    if (!p.spouseTitles || typeof p.spouseTitles !== 'object') p.spouseTitles = {};
+    p.spouseIds.forEach(sid => {
+      const sp = getP(sid);
+      if (!sp || sp.id === p.id) return;
+      const key = p.id < sid ? p.id + '|' + sid : sid + '|' + p.id;
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (!sp.spouseTypes || typeof sp.spouseTypes !== 'object' || Array.isArray(sp.spouseTypes)) {
+        sp.spouseTypes = Object.assign({}, sp.spouseTypes || {});
+        markDirty(sp.id); changed++;
+      }
+      if (!sp.spouseTitles || typeof sp.spouseTitles !== 'object') sp.spouseTitles = {};
+      /* 位次以血脉方（非婚入）为准：首配元配、第二位及以后继配，两边写同一个值 */
+      const blood = (!isInLaw(p) && isInLaw(sp)) ? p : ((isInLaw(p) && !isInLaw(sp)) ? sp : p);
+      const mate = blood === p ? sp : p;
+      const idx = (blood.spouseIds || []).indexOf(mate.id);
+      const rawBlood = cleanTextValue(marriageStatusRaw(blood, mate.id));
+      const rawMate = cleanTextValue(marriageStatusRaw(mate, blood.id));
+      const raw = rawBlood || rawMate;
+      const canonical = normalizeMarriageStatus(raw, idx < 0 ? 0 : idx);
+      [[blood, mate], [mate, blood]].forEach(pair => {
+        const x = pair[0], y = pair[1];
+        if (x.spouseTypes[y.id] !== canonical) { x.spouseTypes[y.id] = canonical; markDirty(x.id); changed++; }
+      });
+      if (raw && MARRIAGE_STATUS_OPTIONS.indexOf(raw) < 0 && cleanTextValue(raw) !== canonical) {
+        [[blood, mate], [mate, blood]].forEach(pair => {
+          const x = pair[0], y = pair[1];
+          if (!cleanTextValue(x.spouseTitles[y.id])) { x.spouseTitles[y.id] = raw; markDirty(x.id); changed++; }
+        });
+      }
+    });
+  });
+  return changed;
+}
+/* 个人「婚姻状况」由各段婚姻的状态自动汇总，不再手工填（避免与婚姻状态混用、各填一套）：
+   还有元配 / 继配 / 再婚 → 已婚；只剩丧偶 → 丧偶；只剩离异 → 离异；没有配偶关系 → 沿用库里原值。 */
+function marriageTextOf(p) {
+  const sts = ((p && p.spouseIds) || []).map(getP).filter(Boolean).map(s => spouseTypeOf(p, s.id));
+  if (!sts.length) return cleanTextValue(p && p.marriage);
+  if (sts.some(s => s === '元配' || s === '继配' || s === '再婚')) return '已婚';
+  if (sts.indexOf('丧偶') >= 0) return '丧偶';
+  if (sts.indexOf('离异') >= 0) return '离异';
+  return '已婚';
 }
 function childrenText(p) {
   const list = (p.childIds || []).map(getP).filter(Boolean);
@@ -2752,8 +2864,8 @@ function addSpouse(aId, bId) {
   const aHasPar = !!(a.fatherId || a.motherId), bHasPar = !!(b.fatherId || b.motherId);
   if (b.inLaw !== false && !bHasPar && aHasPar) b.inLaw = true;
   if (a.inLaw !== false && !aHasPar && bHasPar) a.inLaw = true;
-  if (!cleanTextValue(a.spouseRelType)) a.spouseRelType = '原配';
-  if (!cleanTextValue(b.spouseRelType)) b.spouseRelType = '原配';
+  /* V4.17：配偶关系一建立就落婚姻状态（首配元配、第二位及以后继配），状态栏不留空 */
+  seedMarriageStatus(a, b);
   markDirty(a.id); markDirty(b.id); touch();
 }
 /* 清理历史数据里被写成文字的空值/布尔值（如 birthShichen = "false"），
@@ -2775,7 +2887,13 @@ function sanitizePersonTextValues() {
 function newChildOf(parentId, data) {
   const p = getP(parentId); if (!p) return null;
   const sps = (p.spouseIds || []).map(getP).filter(Boolean);
-  const sp = sps[0] || null;
+  /* V4.17：新增子女挂到「当前这段婚姻」的配偶名下（元配 / 继配 / 再婚）；
+     只有离异、丧偶的配偶时才用它——离异那段婚姻的子女仍照原样挂在二人名下，不会被改写 */
+  const current = sps.filter(x => {
+    const st = spouseTypeOf(p, x.id);
+    return st === '元配' || st === '继配' || st === '再婚';
+  });
+  const sp = current[0] || sps[0] || null;
   /* V3.38：种子女承继血脉 —— 从婚入配偶（多为男性）这一侧添子女时，
      孩子改挂到血脉方名下；父母字段按真实性别填（男为父、女为母），
      两方 childIds 都挂，世系图、世系表、行传才不会漏孩子 */
@@ -3637,7 +3755,7 @@ const CSV_SYN = {
   job: ['职业', '职务', 'job', 'occupation', '事业'],
   note: ['备注', '备注', '说明', '记事', 'note'],
   biog: ['生平简介', '生平简介', '小传', '生平传略', '行述', '传记', 'biog', 'biography'],
-  spouseType: ['婚配类型', '配偶类型', '婚姻类型', '婚配', 'spousetype', 'spouse type'],
+  spouseType: ['婚姻状态', '婚配类型', '配偶类型', '婚姻类型', '婚配', 'spousetype', 'spouse type'],
   idNo: ['身份证号', '身份证号码', '身份证', 'idcard', 'idno'],
   phone: ['联系电话', '手机号码', '手机号', '手机', '电话', 'phone', 'mobile', 'tel'],
   email: ['电子邮箱', '电子邮件', '邮箱', 'email', 'e-mail', 'mail'],
@@ -3752,15 +3870,15 @@ const IMPORT_FIELD_DESCS = {
   birthPlace: '出生地点', deathPlace: '去世地点', burial: '葬地 / 墓地', graveDir: '坟向（坐向 / 山向，如坐北朝南）', burialGeo: '墓地经纬度',
   burialLng: '葬地经度', burialLat: '葬地纬度', fatherRel: '父子亲属关系（亲生 / 收养 / 继承 / 过继 / 兼祧）', motherRel: '母子亲属关系（亲生 / 收养 / 继承 / 过继 / 兼祧）',
   live: '居住地 / 籍贯', addr: '现通讯地址', branchId: '所属支派', photo: '成员个人照片',
-  spouse: '配偶姓名', spouseType: '婚配类型（原配 / 继配 / 侧室等）',
+  spouse: '配偶姓名', spouseType: '婚姻状态（元配 / 继配 / 离异 / 丧偶 / 再婚）',
   fatherNo: '父亲编号（只读，随父亲关系与编号自动生成）', motherNo: '母亲成员编号（只读，随母亲关系自动生成）',
-  spouseNoList: '配偶成员编号列表（只读，随配偶关系自动生成）', spouseRelType: '配偶关系类型 / 补充说明',
+  spouseNoList: '配偶成员编号列表（只读，随配偶关系自动生成）', spouseRelType: '配偶称谓（旧谱写法，如侧室、改嫁，只作存档）',
   otherKin: '其他亲属关系（养父、继母、义兄等文字说明）',
   photoNo: '成员照片编号（只读，按主照片文件名自动生成）', photoAddr: '成员主照片地址（只读，主照片存放路径）',
   former: '曾用名 / 原名', nick: '字号别名 / 昵称', eth: '民族',
   edu: '学历', job: '职业 / 职务', biog: '生平简介', note: '备注',
   idNo: '身份证号（18 位，末位可为 X）', phone: '联系电话（11 位手机号）', email: '电子邮箱',
-  marriage: '婚姻状况（未婚 / 已婚 / 离异 / 丧偶 / 再婚 / 未详）',
+  marriage: '婚姻状况（按配偶的婚姻状态自动汇总：已婚 / 丧偶 / 离异）',
   title: '职称', duty: '单位职务', honor: '荣誉'
 };
 const EXTERNAL_FIELD_DESCS = {
@@ -3905,7 +4023,7 @@ function personsFromRows(rows, map) {
 function exportCSV() {
   const spouseNames = p => (p.spouseIds || []).map(getP).filter(Boolean).map(pname).join('、');
   const spouseTypes = p => (p.spouseIds || []).map(getP).filter(Boolean)
-    .map(sp => p.spouseTypes && p.spouseTypes[sp.id] ? pname(sp) + '=' + p.spouseTypes[sp.id] : '')
+    .map(sp => pname(sp) + '=' + spouseTypeOf(p, sp.id))
     .filter(Boolean).join('；');
   const cols = [fieldName('no'), fieldName('name'), fieldName('surname'), fieldName('sex'), fieldName('gen'), fieldName('order'), fieldName('genChar'), fieldName('zi'), fieldName('hao'), fieldName('rank'), '父', fieldName('fatherNo'), fieldName('motherNo'), '母', fieldName('spouse'), fieldName('spouseType'), fieldName('spouseNoList'), fieldName('spouseRelType'), fieldName('birth'), fieldName('birthShichen'), fieldName('death'), fieldName('deathShichen'), fieldName('birthPlace'), fieldName('deathPlace'), fieldName('burial'), fieldName('graveDir'), fieldName('burialLng'), fieldName('burialLat'), fieldName('burialGeo'), fieldName('fatherRel'), fieldName('motherRel'), fieldName('otherKin'), fieldName('live'), fieldName('addr'), fieldName('shihao'), fieldName('former'), fieldName('nick'), fieldName('eth'), fieldName('edu'), fieldName('job'), '身份证号', '联系电话', '电子邮箱', '婚姻状况', '职称', '单位职务', '荣誉', fieldName('status'), fieldName('biog'), fieldName('note'), fieldName('photoNo'), fieldName('photoAddr'), fieldName('branchId')].concat(customFields().map(f => f.label || f.externalName || f.key));
   const esc2 = v => { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
@@ -3914,7 +4032,7 @@ function exportCSV() {
     const f = p.fatherId ? getP(p.fatherId) : null, m = p.motherId ? getP(p.motherId) : null;
     lines.push([p.no || ('P' + String(i + 1).padStart(4, '0')), pname(p), surnameOf(p), p.sex === 'F' ? '女' : '男', p.gen || '', p.order || '', p.genChar || '', p.zi || '', p.hao || '', p.rank || '',
       f ? pname(f) : '', personNoOf(f ? f.id : ''), personNoOf(m ? m.id : ''), m ? pname(m) : '', spouseNames(p), spouseTypes(p), spouseNosOf(p), p.spouseRelType || '', p.birth || '', p.birthShichen || '', p.death || '', p.deathShichen || '', p.birthPlace || '', p.deathPlace || '', p.burial || '', p.graveDir || '', p.burialLng || '', p.burialLat || '', p.burialGeo || '', p.fatherRel || '', p.motherRel || '', p.otherKin || '', p.live || '', p.addr || '',
-      p.shihao || '', p.former || '', p.nick || '', p.eth || '', p.edu || '', p.job || '', p.idNo || '', p.phone || '', p.email || '', p.marriage || '', p.title || '', p.duty || '', p.honor || '',
+      p.shihao || '', p.former || '', p.nick || '', p.eth || '', p.edu || '', p.job || '', p.idNo || '', p.phone || '', p.email || '', marriageTextOf(p), p.title || '', p.duty || '', p.honor || '',
       normalizeStatus(p.status), (p.biog || ''), (p.note || ''), photoNoOf(p), photoAddrOf(p), branchName(p.branchId)].concat(customFields().map(f => (p.extra || {})[f.key] || '')).map(esc2).join(','));
   });
   return '\uFEFF' + lines.join('\r\n');
@@ -6271,12 +6389,11 @@ function chronRelParts(p) {
   const rk = chronSiblingRank(p, par);
   return [pname(par), rk > 0 ? chronRankWord(rk) + kind : '之' + kind];
 }
-/* V3.51 配偶称谓：只有一位配偶（或排行在首）称「元配」，第二位及以后称「继配」；
-   库里已手工标注的侧室、副室、妾、平妻、改娶、改嫁、再醮、未详、离异照旧沿用。 */
+/* V4.17 配偶关系词：只认五种婚姻状态（元配 / 继配 / 离异 / 丧偶 / 再婚）。
+   库里还有没折算的旧写法时按位次落默认，绝不再把侧室、改嫁、未详之类印进谱里。 */
 function chronSpouseLabel(member, spouse, idx) {
-  const t = String((typeof spouseTypeOf === 'function' ? spouseTypeOf(member, spouse && spouse.id) : '') || '');
-  if (/^(侧室|副室|妾|平妻|改娶|改嫁|再醮|未详|离异)$/.test(t)) return t;
-  return (+idx || 0) === 0 ? '元配' : '继配';
+  const t = cleanTextValue(typeof spouseTypeOf === 'function' ? spouseTypeOf(member, spouse && spouse.id) : '');
+  return MARRIAGE_STATUS_OPTIONS.indexOf(t) >= 0 ? t : marriageStatusDefault(idx);
 }
 function chronSpouseRelText(member, spouse, idx) {
   return pname(member) + chronSpouseLabel(member, spouse, idx);
@@ -9250,7 +9367,11 @@ function _tnLayoutRaw(st, p, mode) {
   const left = show.treeLeft && show.treeLeft !== 'none' ? attachText(p, show.treeLeft) : '';
   const right = show.treeRight && show.treeRight !== 'none' ? attachText(p, show.treeRight) : '';
   const sps = show.treeSpouse ? (p.spouseIds || []).map(getP).filter(Boolean) : [];
-  const spText = sps.length ? '配 ' + sps.map(x => pname(x)).join('、') : '';
+  /* V4.17：离异 / 丧偶 / 再婚的配偶在姓名后标状态；元配、继配只写姓名，与谱书同一口径 */
+  const spText = sps.length ? '配 ' + sps.map(x => {
+    const st = spouseTypeOf(p, x.id);
+    return pname(x) + (st === '离异' || st === '丧偶' || st === '再婚' ? '（' + st + '）' : '');
+  }).join('、') : '';
   const nmG = treeChunks(name, nm, opt);
   const cap = treeAttachCap(st);
   const lG = left ? treeFitChunks(left, at, opt, cap) : { w: 0, h: 0, items: [] };
@@ -11648,7 +11769,7 @@ function ptValuesOf(p) {
     father: p.fatherId && getP(p.fatherId) ? pname(getP(p.fatherId)) : '',
     mother: p.motherId && getP(p.motherId) ? pname(getP(p.motherId)) : '',
     fatherRel: p.fatherRel || '亲生', motherRel: p.motherRel || '亲生',
-    marriage: p.marriage || '', spouse: ptSpouseNames(p),
+    marriage: marriageTextOf(p), spouse: ptSpouseNames(p),
     birth: p.birth || '', death: p.death || '',
     edu: p.edu || '', job: p.job || '', title: p.title || '', duty: p.duty || '',
     phone: p.phone || '', email: p.email || '', addr: p.addr || '',
@@ -14446,11 +14567,17 @@ function renderEditor() {
   };
   const spouseLines = sps.length ? sps.map((s, i) => {
     const type = spouseTypeOf(p, s.id);
+    /* V4.17：婚姻状态只有五种，必填；离异只改状态，不删关系 */
+    const legacy = cleanTextValue((p.spouseTitles || {})[s.id]);
+    const legacyNote = legacy ? '<span class="rel-note" style="color:var(--ui-muted)" title="旧谱原写法，仅存档，不参与排版">旧谱写作「' + esc(legacy) + '」</span>' : '';
+    const note = type === '离异'
+      ? '<span class="rel-note" style="color:#b23b2e">已离异：配偶关系与二人所生子女仍保留</span>'
+      : '';
     return '<div class="rel-line"><span class="rel-label">配偶' + (sps.length > 1 ? (i + 1) : '') + '</span>' +
       '<button class="btn sm spouse-chip" type="button" data-spouse-jump="' + esc(s.id) + '" title="点击查看并修改配偶信息">' + esc(pname(s)) + '</button>' +
-      '<span class="rel-key">婚配类型</span><select data-spouse-type="' + esc(s.id) + '" title="设置与' + esc(pname(s)) + '的婚配类型">' +
-      MARRIAGE_TYPE_OPTIONS.map(v => '<option value="' + esc(v) + '"' + (type === v ? ' selected' : '') + '>' + (v ? esc(v) : '不填') + '</option>').join('') +
-      '</select></div>';
+      '<span class="rel-key">婚姻状态</span><select data-spouse-type="' + esc(s.id) + '" title="与' + esc(pname(s)) + '这段婚姻的状态：元配 / 继配 / 离异 / 丧偶 / 再婚，必选一种">' +
+      MARRIAGE_STATUS_OPTIONS.map(v => '<option value="' + esc(v) + '"' + (type === v ? ' selected' : '') + '>' + esc(v) + '</option>').join('') +
+      '</select>' + note + legacyNote + '</div>';
   }).join('') : '<div class="rel-line"><span class="rel-label">配偶</span><span class="rel-name empty-name">—</span><span class="rel-note">可在上方「新增配偶」添加</span></div>';
   const kidsLine = '<div class="rel-line"><span class="rel-label">子女</span><span class="rel-count">' + kids.length + '</span>' +
     '<div class="rel-kids">' + (kids.length ? kids.map(k => '<a class="kid-chip" href="#" data-kid="' + k.id + '" title="查看' + esc(pname(k)) + '的资料">' + esc(pname(k)) + '</a>').join('') : '<span class="none">暂无子女，可在上方「新增子女」添加</span>') + '</div></div>';
@@ -14462,8 +14589,12 @@ function renderEditor() {
   const secTitle = t => '<div class="fsect"><span>' + esc(t) + '</span></div>';
   const selSex = '<div class="f"><label>性别</label><select data-f="sex"><option value=""' + (!normalizeSex(p.sex, '') ? ' selected' : '') + '>待选择</option><option value="M"' + (normalizeSex(p.sex, '') === 'M' ? ' selected' : '') + '>男</option><option value="F"' + (normalizeSex(p.sex, '') === 'F' ? ' selected' : '') + '>女</option></select></div>';
   const selStatus = '<div class="f"><label>状态</label><select data-f="status">' + STATUS_OPTIONS.map(s => '<option value="' + s + '"' + (normalizeStatus(p.status) === s ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></div>';
-  const ptMarryOpts = ['', '未婚', '已婚', '离异', '丧偶', '再婚', '未详']; if (p.marriage && ptMarryOpts.indexOf(p.marriage) < 0) ptMarryOpts.push(p.marriage);
-  const selMarriage = '<div class="f"><label>婚姻状况</label><select data-f="marriage">' + ptMarryOpts.map(v => '<option value="' + esc(v) + '"' + ((p.marriage || '') === v ? ' selected' : '') + '>' + (v ? esc(v) : '不填') + '</option>').join('') + '</select></div>';
+  /* V4.17：个人婚姻状况不再手工填，按每段婚姻的「婚姻状态」自动汇总，免得两套口径混用、各填一套 */
+  const selMarriage = (() => {
+    const txt = marriageTextOf(p);
+    return '<div class="f"><label title="按每位配偶的婚姻状态自动汇总：还有元配 / 继配 / 再婚即「已婚」，只剩丧偶为「丧偶」，只剩离异为「离异」；没有配偶关系时沿用谱中原填">婚姻状况</label>' +
+      '<input value="' + esc(txt) + '" readonly tabindex="0" placeholder="—" title="由上方每位配偶的「婚姻状态」自动汇总，不在此手工填写" style="background:var(--ui-hover);color:var(--ui-ink2);cursor:text"></div>';
+  })();
   const selBranch = '<div class="f" style="grid-column:span 3"><label>支派</label><select data-f="branchId">' + (S.doc.branches || []).map(b => '<option value="' + b.id + '"' + (p.branchId === b.id ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select></div>';
   const cardBox = (title, body) => '<div class="psec" style="padding:8px 14px;margin:0;border-top:1px solid var(--ui-line2)">' +
     body + '</div>';
@@ -14523,7 +14654,7 @@ function renderEditor() {
       '<div class="pg" style="margin-top:9px;padding-top:8px;border-top:1px dashed var(--ui-line2)">' +
       '<div class="f" style="grid-column:span 2"><label title="如：养父、继母、义兄、乳母">' + esc(fieldLabelShort('otherKin', '其他亲属')) + '</label><input data-f="otherKin" value="' + esc(p.otherKin || '') + '" placeholder="养父 / 继母 / 义兄"></div>' +
       '</div>' +
-      '<div class="pg">' + spouseRelSelectHtml('spouseRelType', spouseRelOf(p), fieldLabelShort('spouseRelType', '配偶关系'), '常用：原配、继配、继室、侧室、副室、妾、平妻、改娶、改嫁、再醮、未详') + '</div>') +
+      '<div class="pg"><div class="f"><label title="旧谱里的配偶称谓写法（如侧室、改嫁），只作补充存档；这段婚姻的状态请用上方「婚姻状态」选择">' + esc(fieldLabelShort('spouseRelType', '配偶称谓')) + '</label><input data-f="spouseRelType" value="' + esc(p.spouseRelType || '') + '" placeholder="留空即可；如 侧室 / 改嫁"></div></div>') +
     /* ── 第五张卡：照片（缩略图放大 + 状态说明 + 大图预览 + 更多照片） ── */
     cardBox('照片', photoPanelHtml(p)) +
     /* ── 第五张卡之副：声音与视频（文件存 sound / video，播放交系统默认播放器） ── */
@@ -14550,9 +14681,11 @@ function renderEditor() {
     copyPlainText(el.dataset.pnoCopy, '编号 ' + (el.dataset.pnoCopy || '') + ' 已复制');
   }));
   $$('[data-spouse-type]', box).forEach(sel => sel.addEventListener('change', () => {
-    setSpouseType(p.id, sel.dataset.spouseType, sel.value);
-    renderEditor();
-    toast(sel.value ? '婚配类型已设为「' + sel.value + '」' : '婚配类型已清空');
+    const v = setMarriageStatus(p.id, sel.dataset.spouseType, sel.value);
+    rebuildDoc(); renderEditor();
+    toast(v === '离异'
+      ? '婚姻状态已设为「离异」：配偶关系与这段婚姻所生子女均保留'
+      : '婚姻状态已设为「' + v + '」');
   }));
   $$('[data-parent-rel]', box).forEach(sel => sel.addEventListener('change', () => {
     updatePerson(p.id, { [sel.dataset.parentRel + 'Rel']: sel.value || '亲生' });
@@ -14737,6 +14870,48 @@ function quickSpouse(p) {
   renderView();
   toast('已新增配偶');
 }
+/* V4.17 标记离异：只把这段婚姻的状态改成「离异」，配偶关系、父子母子关系、共同子女全部保留。
+   谱里最怕的是用「删除成员」处理离异——人一删，配偶链和子女挂靠一起断，世系就裂了。 */
+function unionChildren(a, b) {
+  if (!a || !b) return [];
+  return (a.childIds || []).map(getP).filter(Boolean)
+    .filter(c => (c.fatherId === a.id && c.motherId === b.id) || (c.fatherId === b.id && c.motherId === a.id));
+}
+function divorceDialog(p) {
+  if (!p) return;
+  const sps = (p.spouseIds || []).map(getP).filter(Boolean);
+  if (!sps.length) { toast('「' + (pname(p) || '该成员') + '」还没有配偶，无需标记离异'); return; }
+  const rows = sps.map(s => {
+    const st = spouseTypeOf(p, s.id);
+    const kids = unionChildren(p, s).length;
+    const done = st === '离异';
+    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #eee4d2;flex-wrap:wrap">' +
+      '<span style="min-width:130px;font-weight:600">' + esc(pname(s) || '（无名）') + '</span>' +
+      '<span class="tag">' + esc(st) + '</span>' +
+      '<span style="color:#8a8275;font-size:12px">共同子女 ' + fmt(kids) + ' 人</span>' +
+      (done
+        ? '<span style="color:#b23b2e;font-size:12px">已是离异，关系与子女均保留</span>'
+        : '<button class="btn sm" data-div="' + esc(s.id) + '">标记离异</button>') +
+      '</div>';
+  }).join('');
+  modal('标记离异（保留配偶关系与子女）',
+    '<p class="hint" style="margin:0 0 10px">离异只把这段婚姻的状态改为「离异」：<b>配偶关系、父子母子关系、这段婚姻所生的子女一律保留</b>，世系不断，也不会删掉任何人。' +
+    '请勿用「删除成员」处理离异——那会把配偶链和子女挂靠一起删掉。</p>' + rows,
+    '<button class="btn" data-mclose>关闭</button>',
+    (w, close) => {
+      w.querySelectorAll('[data-div]').forEach(btn => btn.addEventListener('click', () => {
+        const s = getP(btn.dataset.div);
+        if (!s) { toast('该配偶已不存在'); return; }
+        const kids = unionChildren(p, s).length;
+        confirmBox('把「' + (pname(p) || '（无名）') + '」与「' + (pname(s) || '（无名）') + '」这段婚姻标为「离异」？\n\n' +
+          '配偶关系与共同子女（' + kids + ' 人）会原样保留，不删除任何成员。', () => {
+            setMarriageStatus(p.id, s.id, '离异');
+            rebuildDoc(); close(); renderView();
+            toast('已标记离异：配偶关系与共同子女均已保留');
+          }, '确认离异');
+      }));
+    });
+}
 
 /* ---------------- 成员快捷菜单（右键 / ⋯ 更多功能） ---------------- */
 let personMenuEl = null;
@@ -14774,6 +14949,7 @@ function openPersonMenu(id, x, y) {
     personMenuItem('增加兄弟 / 姊妹…', 'sibling', '＋') +
     personMenuItem('增加配偶', 'spouse', '＋') +
     personMenuItem('设置配偶…', 'setsps', '♡') +
+    personMenuItem('标记离异（保留配偶关系）…', 'divorce', '⌇') +
     personMenuItem('移动节点（过继 / 改挂）…', 'move', '↕') +
     personMenuSep() +
     personMenuItem('以此为依据查看（世系图）', 'treeRoot', '▦') +
@@ -14826,9 +15002,11 @@ function deletePersonLineage(p) {
   const list = personLineageForDelete(p.id);
   const names = list.map(x => pname(x) || '（无名）');
   const preview = names.slice(0, 12).join('、') + (names.length > 12 ? ' 等' : '');
+  const hasSpouse = (p.spouseIds || []).map(getP).filter(Boolean).length > 0;
   modal('删除成员及其配偶、后人', '<div style="line-height:1.9">' +
     '<p style="margin:0 0 8px">将删除 <b>' + esc(pname(p) || '（无名）') + '</b> 及其配偶、全部后代，共 <b>' + fmt(list.length) + '</b> 人：</p>' +
     '<div style="max-height:120px;overflow:auto;background:#fbf7ee;border:1px solid #e2d8c7;padding:8px;font-size:13px;color:#5f584d">' + esc(preview) + '</div>' +
+    (hasSpouse ? '<div style="margin-top:10px;padding:8px 11px;background:#fff8e6;border:1px solid #e0b062;color:#7a5210;font-size:13px">若只是<b>离婚（离异）</b>，请关闭本窗口，改用右键菜单「标记离异（保留配偶关系）」——只改婚姻状态，配偶关系与子女全部保留。这里的删除会把配偶和后代一并删掉。</div>' : '') +
     '<div style="margin-top:12px;padding:9px 11px;background:#fbece9;border:1px solid #e2b9ae;color:#8a2f24"><b>此删除不可撤销。</b>请先使用顶栏「导出」保存族谱数据包或备份当前族谱；原始图片文件不会被删除。</div>' +
     '<label class="row" style="margin-top:12px;gap:8px;font-size:13px"><input type="checkbox" data-backedup style="width:auto;min-height:0"> 我已备份当前族谱，确认继续删除</label></div>',
     '<button class="btn" data-mclose>取消</button><button class="btn danger" data-del-next disabled style="opacity:.45">删除这 ' + fmt(list.length) + ' 人</button>',
@@ -14988,7 +15166,7 @@ function openPersonInfoDialog(id, onChange) {
     '</div>' +
     '<div class="grid g2" style="margin-top:10px">' +
       fld('otherKin', fl('otherKin'), '养父 / 继母 / 义兄') +
-      '<div class="f"><label>' + esc(fl('spouseRelType')) + '</label><select data-pf="spouseRelType"><option value=""' + (spouseRelOf(p) ? '' : ' selected') + '>未填</option>' + SPOUSE_REL_OPTIONS.map(o => '<option value="' + o + '"' + (spouseRelOf(p) === o ? ' selected' : '') + '>' + o + '</option>').join('') + (spouseRelOf(p) && SPOUSE_REL_OPTIONS.indexOf(spouseRelOf(p)) < 0 ? '<option value="' + esc(spouseRelOf(p)) + '" selected>' + esc(spouseRelOf(p)) + '</option>' : '') + '</select></div>' +
+      '<div class="f"><label title="旧谱里的配偶称谓写法，只作补充存档；婚姻状态请到完整编辑页按配偶选择">' + esc(fl('spouseRelType')) + '</label><input data-pf="spouseRelType" value="' + esc(p.spouseRelType || '') + '" placeholder="可留空；如 侧室 / 改嫁"></div>' +
       rof(fl('fatherNo'), personNoOf(p.fatherId), '随父亲关系自动') + rof(fl('motherNo'), personNoOf(p.motherId), '随母亲关系自动') +
       rof(fl('spouseNoList'), spouseNosOf(p), '随配偶关系自动') + rof(fl('photoNo'), photoNoOf(p), '按主照片文件名自动') +
       rof(fl('photoAddr'), photoAddrOf(p), '主照片存放地址') +
@@ -15346,6 +15524,7 @@ async function doPersonAction(act, id) {
   if (act === 'sibling') return siblingDialog(p);
   if (act === 'spouse') return quickSpouse(p);
   if (act === 'setsps') return pickPerson('设置「' + pname(p) + '」的配偶', pid => { addSpouse(p.id, pid); rebuildDoc(); renderView(); toast('已设置配偶'); });
+  if (act === 'divorce') return divorceDialog(p);
   if (act === 'move') return movePersonDialog(p);
   if (act === 'treeRoot') { S.doc.settings.tree.rootId = p.id; TreeView.rootId = p.id; TreeView.selected = p.id; goView('tree'); return; }
   if (act === 'expand') {
@@ -15398,7 +15577,7 @@ function personDetail(p) {
     row(fieldName('former'), p.former) + row(fieldName('nick'), p.nick) + row(fieldName('eth'), p.eth) +
     rowH('父', plink(p.fatherId)) + row(fieldName('fatherNo'), personNoOf(p.fatherId)) + row(fieldName('fatherRel'), fa ? (p.fatherRel || '亲生') : '') +
     rowH('母', plink(p.motherId)) + row(fieldName('motherNo'), personNoOf(p.motherId)) + row(fieldName('motherRel'), mo ? (p.motherRel || '亲生') : '') +
-    rowH('配偶', spHtml) + row(fieldName('spouseNoList'), spouseNosOf(p)) + row(fieldName('spouseRelType'), p.spouseRelType || spouseRelTypesOf(p)) + row(fieldName('otherKin'), p.otherKin) + rowH('子女', kidHtml) +
+    rowH('配偶', spHtml) + row('婚姻状况', marriageTextOf(p)) + row(fieldName('spouseNoList'), spouseNosOf(p)) + row(fieldName('spouseRelType'), p.spouseRelType || spouseRelTypesOf(p)) + row(fieldName('otherKin'), p.otherKin) + rowH('子女', kidHtml) +
     rowH('配偶的父', spParentHtml('父')) + rowH('配偶的母', spParentHtml('母')) +
     row(fieldName('photoNo'), photoNoOf(p)) + row(fieldName('photoAddr'), photoAddrOf(p)) +
     row(fieldName('biog'), p.biog) + row(fieldName('note'), p.note) + row('生平', life),
@@ -18317,7 +18496,7 @@ const IMPORT_TPL_COLS = [
   { key: 'father', label: '父亲', w: 10, need: '选填', desc: '父亲姓名，要与本表「姓名」完全一致，导入后自动挂父子关系。' },
   { key: 'mother', label: '母亲', w: 10, need: '选填', desc: '母亲姓名，写法同「父亲」。' },
   { key: 'spouse', label: '配偶', w: 12, need: '选填', desc: '配偶姓名，多位用「、」隔开；表内有的配偶自动互相挂接。' },
-  { key: 'spouseType', label: '婚配类型', w: 10, need: '选填', desc: '原配 / 继配 / 侧室……；也可写成「王氏=原配」。' },
+  { key: 'spouseType', label: '婚姻状态', w: 10, need: '选填', desc: '元配 / 继配 / 离异 / 丧偶 / 再婚；也可写成「王氏=元配」。原配、侧室、改嫁等旧写法导入时自动折算。' },
   { key: 'birth', label: '出生', w: 10, need: '选填', desc: '出生日期或生年，如 1920 或 1920-03-05。' },
   { key: 'death', label: '去世', w: 10, need: '选填', desc: '去世日期或卒年。' },
   { key: 'birthPlace', label: '出生地', w: 14, need: '选填', desc: '出生地点。' },
@@ -20841,6 +21020,7 @@ function openHelp() {
     '「流云族谱数据包（.zip）」默认打包全谱文字、表格、图片、声音与视频，可按类别取消；包内为 family_data.json、photos/、audio/、video/ 与 readme.txt，文件名一律用英文，方便其它软件读取，可完整还原（声音视频会自动回到程序目录的 sound\\ 与 video\\）。' +
     '页数超过 1200 时自动按卷拆分下载，超过 2000 页自动降低清晰度以保证速度。GEDCOM 与 CSV 可回灌到市面常见族谱软件，备份 .json 含全部人员、版块与设置。</p>' +
     '<p><b>导出范围（V3.40）</b>：导出弹窗「导出范围」里可把世系图、世系表分别限定为「第一世至第 N 世」，超出的世代不建节点、不排版、不占页，也不计入目录与页码。范围一经选定即记住，之后无论是整谱预览、世系分页导出、世系表分页导出还是「世系 → 出图」，都默认沿用同一范围；「出图」会先弹出范围确认并按该范围裁图，导出完成的提示里会注明止于第几世。要恢复全谱，在各范围框里选「全部（至第 N 世）」即可。</p>' +
+'<p><b>V4.17 离婚不删关系，新增「婚姻状态」五种取值</b>：<br>① <b>离异只改状态、不动世系</b>——成员右键新增「标记离异（保留配偶关系）」，只把这段婚姻的状态标为「离异」，配偶关系照旧保留，二人所生子女仍挂在这段婚姻下，世系不断、不用再靠删成员来处理离婚；删除成员弹窗也加了提醒：离婚请用「标记离异」，删除会连配偶后代一起删掉；<br>② <b>婚姻状态只有五种</b>——元配、继配、离异、丧偶、再婚，夫妻两侧写同一个值、绝不置空；录入页原「婚配类型」改为「婚姻状态」下拉（没有「不填」这一项），选离异时行内红字提示「已离异：配偶关系与二人所生子女仍保留」；<br>③ <b>旧谱写法自动折算</b>——以前写的「原配 / 正室 / 续弦 / 填房 / 侧室 / 妾 / 改嫁 / 守寡 / 和离」等，读谱时统一折算进这五种（原配→元配、续弦填房侧室→继配、离婚和离→离异、守寡孀居→丧偶、改嫁再醮→再婚，认不出的按位次：首配元配、其余继配），折算幂等、反复打开不会变；旧原词另存进「配偶称谓」只作存档，不参与排版；<br>④ <b>婚姻状况自动汇总</b>——成员「婚姻状况」不再手填：还有元配 / 继配 / 再婚→显示「已婚」，只剩丧偶→「丧偶」，只剩离异→「离异」；<br>⑤ <b>新增子女挂对位置</b>——新添子女优先挂在「当前婚姻」（元配 / 继配 / 再婚）的配偶名下，只有配偶是离异或丧偶时才挂在那段婚姻上；<br>⑥ <b>排版导出同步</b>——世系表配偶称谓只印这五种，离异 / 丧偶 / 再婚在姓名后加「（状态）」，元配 / 继配只写姓名；导出 CSV 的配偶关系列与婚姻状况列同步，成员详情新增「婚姻状况」一行。</p>' +
 '<p><b>V4.16 大外框双线一粗一细并默认红色，线条花纹选择器带样式缩略图</b>：<br>① <b>外框双线一粗一细</b>——大外框双线改为外线粗、内线细（0.35mm）两线紧靠的传统双线，默认红色，可在外框颜色、内框颜色与外框线宽里调整；<br>② <b>样式选择器看图选</b>——边框类型、装订线、世系连线、页面边框、底纹图案、名称边框花纹六组选择器，小下拉直接显示纹样缩略图与名称；位置太窄或点「大窗浏览全部样式」时弹大窗，卡片逐张展示缩略图、名称与说明，不再只给文字选项。</p>' +
 '<p><b>V4.15 书脊与世系图连线细节修复，大外框线宽可调</b>：<br>① <b>书脊鱼尾与堂号留间距</b>——书脊下鱼尾与堂号之间按鱼尾实际高度预留固定间距，鱼尾图再高也不会贴住堂号；<br>② <b>跨栏连线贯通到栏边</b>——世系图跨栏、跨列的横线端点锚到整栏栏边，稀疏分页时不再把横线截在人物墨迹处；同时修复 A3 预览合版时右半栏裁切框未随合版平移，导致右栏成员不显示、连接线交叉错位的问题；<br>③ <b>外框线宽可设置</b>——「页面外框」新增「外框线宽」（0.2–5mm，默认 0.95mm），内线保持 0.5mm，可按谱书需要加粗外框。</p>' +
 '<p><b>V4.14 新增「软件图标」图形库：鱼尾、名称边框、底纹、封面背景都能自己加图</b>：<br>① <b>一个文件夹管全部图片</b>——安装目录根下新建「软件图标」，下面按类别分「鱼尾 / 名称边框 / 底纹 / 封面背景」四个子文件夹，另附说明.txt；软件启动时自动补齐这些目录，各设置按类别到对应文件夹取图，卸载不动这里；<br>② <b>各设置自动调取</b>——「设置 → 书脊」的上鱼尾样式、下鱼尾样式下拉，封面与封底的「名称边框花纹」「底纹图案」，封面背景的选图面板，都直接列出对应文件夹里的图，选中即用；面板里另有「＋ 添加图片」「刷新图形库」「打开文件夹」三颗按钮；<br>③ <b>自制图形进样式库</b>——自己做好的图（PNG/JPG/WEBP/GIF/BMP/SVG）拷进对应文件夹，或点「＋ 添加图片」选本地图，即刻出现在下拉里；内容完全相同的图重复添加会自动跳过，同名不同图自动存成「（2）」，绝不覆盖已有纹样；<br>④ <b>鱼尾按上下认朝向</b>——文件名带「上」只进上鱼尾、带「下」只进下鱼尾、不带上下两边都列；图片鱼尾按原图比例缩放，宽度默认铺满书脊，用设置里的颜色统一着色，选到另一头时自动上下翻转保证鱼尾朝版芯；纹样文件被删时退回内置纹样，不留空；<br>⑤ <b>新收 17 款鱼尾纹样</b>——把「族谱排版式样\\鱼尾式样」里的 18 张逐张比对后导入：白鱼尾上/下样式一至四、黑鱼尾上样式一至四、黑鱼尾下样式一至四（其中「三_」「四_」两款照原样保留），加双横线一款；「双横线鱼尾下样式五」与上样式五内容完全相同，只收一份并改名「双横线鱼尾样式五」，上下两端都能选；<br>⑥ <b>安装包自带默认纹样</b>——首次运行从程序自带的 assets\\软件图标 播种到安装目录，装完即见这 17 款鱼尾；升级只补缺、不覆盖用户自己加的图。</p>' +
@@ -21291,6 +21471,11 @@ async function boot() {
   try { if (typeof seedDefaultSettingsOnce === 'function') seedDefaultSettingsOnce(); } catch (e) {}
   const cleaned = typeof sanitizePersonTextValues === 'function' ? sanitizePersonTextValues() : 0;
   if (cleaned && typeof flushSave === 'function') { touch(); flushSave(); }
+  /* V4.17：启动补一次婚姻状态折算（换谱时已折算过，这里兜住直接进入的老库） */
+  try {
+    const mChanged = typeof normalizeMarriageStatuses === 'function' ? normalizeMarriageStatuses() : 0;
+    if (mChanged) { touch(); if (typeof flushSave === 'function') flushSave(); }
+  } catch (e) { console.warn('婚姻状态折算失败', e); }
   /* V3.43：谱头里的始祖指针若指向不存在的成员（外部导入遗留），开谱时先认回来，
      否则世系图会从半途开始，甚至一片空白 */
   try { if (typeof ensureTreeRoot === 'function') ensureTreeRoot(); } catch (e) {}
@@ -21449,6 +21634,8 @@ async function loadBook(id) {
     });
     /* 老库（逐条存的）打开一次后就顺手写成快照，下次打开快几十倍 */
     _SNAP_OK_BOOK = fromSnap ? id : '';
+    /* V4.17：婚姻状态统一折算——旧写法折成五种之一、空值按位次补默认、夫妻两边写同一个值 */
+    try { if (typeof normalizeMarriageStatuses === 'function') normalizeMarriageStatuses(); } catch (e) { console.warn('婚姻状态折算失败', e); }
     if (!fromSnap && ps.length >= SNAP_MIN) {
       const rows = ps.map(p => { const o = slimPerson(p); o.bookId = id; return o; });
       writePersonsSnapshot(id, rows).then(ok => { if (ok && S.bookId === id) _SNAP_OK_BOOK = id; });
@@ -27717,7 +27904,8 @@ function aiCommitRelatives(parent, spList, kidList) {
     const sp = addPerson({ name: item.name, sex: item.sex === 'F' ? 'F' : 'M', gen: parentGen, surname: '', inLaw: true });
     assignNoIfEmpty(sp);
     addSpouse(parent.id, sp.id);
-    if (item.type) { setSpouseType(parent.id, sp.id, item.type); sp.spouseRelType = item.type; markDirty(sp.id); }
+    /* V4.17：只写婚姻状态（侧室、改嫁等旧写法在这里就折算掉，不再塞进配偶称谓） */
+    if (item.type) { setSpouseType(parent.id, sp.id, item.type); markDirty(sp.id); }
     res.sp++; res.lastId = sp.id;
   });
   const base = coupleChildren(parent).length;
@@ -27750,9 +27938,12 @@ function aiAddRelatives(parent) {
   const spGrid = 'display:grid;grid-template-columns:96px minmax(120px,1fr) 84px 52px;gap:6px;align-items:center;margin-top:6px';
   const kidGrid = 'display:grid;grid-template-columns:74px 62px minmax(120px,1fr) 84px 52px;gap:6px;align-items:center;margin-top:6px';
   const sexOpts = v => '<option value="M"' + (v !== 'F' ? ' selected' : '') + '>男</option><option value="F"' + (v === 'F' ? ' selected' : '') + '>女</option>';
-  const typeOpts = v => MARRIAGE_TYPE_OPTIONS.map(t => '<option value="' + esc(t) + '"' + ((v || '') === t ? ' selected' : '') + '>' + (t || '不填') + '</option>').join('');
+  const typeOpts = v => {
+    const cur = normalizeMarriageStatus(v, 0);
+    return MARRIAGE_STATUS_OPTIONS.map(t => '<option value="' + esc(t) + '"' + (cur === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+  };
   const spRow = it => '<div data-ai-sp style="' + spGrid + '">' +
-    '<select data-ai-sptype title="婚配类型">' + typeOpts(it && it.type) + '</select>' +
+    '<select data-ai-sptype title="婚姻状态">' + typeOpts(it && it.type) + '</select>' +
     '<input data-ai-spname value="' + esc((it && it.name) || '') + '" placeholder="配偶姓名（如 王氏）">' +
     '<select data-ai-spsex title="配偶性别">' + sexOpts(it && it.sex) + '</select>' +
     '<button class="btn sm" data-ai-del title="移除这一行">移除</button></div>';

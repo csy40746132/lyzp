@@ -1,0 +1,78 @@
+流云族谱 V4.17 源码说明
+========================
+
+一、本版改了什么
+----------------
+1. 离婚不再删除配偶关系：新增「标记离异（保留配偶关系）」，只把婚姻状态标为「离异」，
+   配偶关系与二人所生子女照旧保留，世系不断；
+2. 新增「婚姻状态」字段，取值固定为 元配 / 继配 / 离异 / 丧偶 / 再婚 五种，
+   夫妻两侧同值写入、绝不置空；旧谱的各种旧写法读谱时自动折算。
+
+二、婚姻状态的数据模型（前端 流云族谱.html）
+------------------------------------------
+1. 常量 MARRIAGE_STATUS_OPTIONS = ['元配','继配','离异','丧偶','再婚']，
+   定义在原 MARRIAGE_TYPE_OPTIONS 的位置，旧常量（['','原配','继配','侧室','离异']）已删除。
+2. 状态存在 person.spouseTypes[配偶id]，夫妻两边写同一个值，任何路径都不写空串；
+   旧写的原词转存 person.spouseTitles[配偶id]，只作存档，不参与排版。
+3. 函数（集中在原 spouseTypeOf / setSpouseType 一带）：
+   - marriageStatusDefault(p, sp)：按位次给默认（首配元配、其余继配）；
+   - marriageStatusRaw / normalizeMarriageStatus：读取与折算，返回五种之一；
+   - spouseTypeOf：对外统一出口，返回折算后的五种之一；
+   - setSpouseType：旧名沿用，语义升级为写婚姻状态，传空时按位次落默认；
+   - setMarriageStatus：显式写状态（带 touch 提交）；
+   - seedMarriageStatus：新增配偶时按血脉方位次落默认；
+   - normalizeMarriageStatuses：读谱时全谱统一折算，幂等，返回改动条数；
+   - marriageTextOf：个人婚姻状况自动汇总。
+4. 折算对照：
+   元配／原配／正室／嫡配／发妻／初配／首配／结发 → 元配
+   继配／继室／续弦／续配／填房／再娶／改娶／侧室／副室／妾／平妻 → 继配
+   离异／离婚／和离／下堂／休妻 → 离异
+   丧偶／守寡／孀居／寡／丧夫／丧妻 → 丧偶
+   再婚／再醮／改嫁／改适／再适 → 再婚
+   认不出的与空值 → 按位次（首配元配、其余继配）
+5. 调用点：loadBook 里 S.persons 填完后、媒体加载前折算一次；
+   启动流程 sanitizePersonTextValues() 之后折算一次。两处都幂等，反复打开不会漂移。
+
+三、离异入口与录入界面
+----------------------
+1. 成员右键菜单新增「标记离异（保留配偶关系）…」→ doPersonAction 的 'divorce' 分支
+   → divorceDialog(p)：列出配偶、当前状态与共同子女数（unionChildren()），二次确认后写入；
+   删除成员弹窗 deletePersonLineage 加黄底提示：离婚请改用「标记离异」，删除会连配偶后代一起删。
+2. renderEditor 的 spouseLines：「婚配类型」下拉改为「婚姻状态」下拉（仅五种、无「不填」）；
+   选离异时行内红字提示「已离异：配偶关系与二人所生子女仍保留」；
+   有旧称谓时灰字提示「旧谱写作「侧室」」。
+3. 个人「婚姻状况」由手填下拉改为只读自动汇总 input：
+   还有元配/继配/再婚 → 已婚，只剩丧偶 → 丧偶，只剩离异 → 离异，无配偶沿用原 p.marriage。
+4. 「配偶关系类型」下拉（编辑页与弹出字段编辑两处）改为自由文本，标签更名「配偶称谓」，
+   与婚姻状态两套枚举彻底分开，不再混用。
+5. addSpouse 里原来写死的 spouseRelType='原配' 两行删除，改调 seedMarriageStatus(a,b)；
+   newChildOf 新增子女优先挂「当前婚姻」配偶（元配/继配/再婚），只有离异/丧偶配偶时才用它。
+
+四、排版与导出
+--------------
+1. chronSpouseLabel 只输出五种，旧写法不印进谱；
+2. spouseText 与世系图 spText 对离异/丧偶/再婚缀「（状态）」，元配/继配只写姓名；
+3. exportCSV 的 spouseTypes 走 spouseTypeOf、婚姻状况列走 marriageTextOf；
+4. ptValuesOf.marriage 走 marriageTextOf；personDetail 增加「婚姻状况」行；
+5. 字段名 spouseType →「婚姻状态」、spouseRelType →「配偶称谓」，
+   IMPORT_ALIASES、字段说明与导入模板说明同步。
+
+五、验证
+--------
+1. 内联脚本语法校验：约 355.8 万字符，0 语法错误；
+2. 婚姻状态逻辑单测 54 项全过（折算对照、位次默认、幂等、汇总、子女挂点、导出取值）；
+3. 无头 Edge 界面回归 26 项全过（标记离异后关系仍在、保存后重开数据仍在、再娶后新子女挂现任）。
+
+六、发布要点
+------------
+1. 版本号唯一来源 version.txt（V4.17），页面标题兜底同步 V4.17，
+   版权说明与更新说明弹窗新增 V4.17 条目。
+2. 同步 src/update.json（version/date/notes）、src/update清单_4.17.txt。
+3. jsDelivr 缓存：推送后清一次
+   https://purge.jsdelivr.net/gh/csy40746132/lyzp@main/src/update.json
+4. 打包：先 python -m PyInstaller _build\流云族谱.spec（产物 dist\流云族谱.exe），
+   再 installer\build_setup.ps1 -Version 4.17
+   产物：发布包\流云族谱_V4.17_安装包.exe（同时复制到桌面，桌面只留最新一份）。
+5. 安装：覆盖安装到 D:\liuyunsoft\lyzp，保留 bak 数据与 软件图标 内自制纹样；
+   装完把 src\update.json 复制为安装目录 update.json、清单复制为 update.txt。
+6. 云盘《流云谱》上传「安装包 + 项目源码 zip」一对，同文件夹最多保留 5 对。
